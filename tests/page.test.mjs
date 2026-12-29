@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aktienrechnung, datumText, grenze, gruppengroesse, rueckruf } from "../public/logic.js";
+import { aktienrechnung, datumText, grenze, gruppengroesse, mitGebuehr, rueckruf } from "../public/logic.js";
 
 const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
 const { ergebnis: e, register, spuren, angebote, meldungen, plan } = JSON.parse(lies("data.json"));
@@ -64,11 +64,12 @@ test("limits in the proposals come from the same calculation", () => {
   assert.ok(aktienrechnung({ ...vorgabe, bleiben: 40 }).sofort.nach5 < 0);
   assert.equal(aktienrechnung({ ...vorgabe, orders: 10 }).mindestens, null);
   hat("Bei 10 Orders bringt keine der beiden Varianten in fünf Jahren Geld");
+  hat(`bringt rund ${Math.round((mitGebuehr(vorgabe.orders) * vorgabe.preis) / 10) * 10} Euro Gebühren im Jahr`);
   hat(`Ist ein Umzug nur 100 Euro wert, sind es ${grenze(25, 100)}`);
   assert.equal(Math.round(gruppengroesse(0.5, 0.024) / 100) * 100, 6800);
-  assert.equal(Math.round(gruppengroesse(0.5, 0.065) / 100) * 100, 900);
-  hat(`müssen 100 Gespräche mindestens ${grenze(25, 200)} zusätzliche Umzüge bringen`);
-  hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, vorgabe.orders * vorgabe.preis)} zusätzlich bleiben`);
+  assert.equal(Math.round(gruppengroesse(0.5, 0.085) / 100) * 100, 500);
+  hat(`müssen 100 Gespräche mindestens ${grenze(25, 150)} zusätzliche Umzüge bringen`);
+  hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, mitGebuehr(vorgabe.orders) * vorgabe.preis)} zusätzlich bleiben`);
 });
 
 test("schedule: only the callback is decided in 2027, and steps match the phases", () => {

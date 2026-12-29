@@ -40,7 +40,7 @@ def rechnung(ws, F):
     k, o, p0, m0, p1, bl, ho = 300, 18, 0, 13, 9.95, 50, 70
     for r, (t, w, q) in enumerate([
         ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie beim Start der Aktion laut Computerbild, knapp 300 Euro. Ende Dezember 2026 rund 323 Euro."),
-        ("Orders je Kunde im Jahr", o, "Öffentlich. 33,8 Mio. Trades 2025 auf 1,84 Mio. Depots. Vieltrader ziehen den Schnitt hoch."),
+        ("Orders je Kunde im Jahr", o, "Öffentlich. 33,8 Mio. Trades 2025 auf 1,84 Mio. Depots. Was die Bank mitzählt, steht dort nicht genau. Vieltrader ziehen den Schnitt hoch."),
         ("Gebühr je Order im Rabattjahr in Euro", p0, "Öffentlich. Die 0,95 Euro für Neukunden sind Kosten des Handelsplatzes, eine Ordergebühr gibt es nicht. Behält die Bank davon etwas, hier eintragen."),
         ("Dauer des Rabatts in Monaten", m0, "Öffentlich. Eröffnungsmonat und zwölf Monate danach."),
         ("Gebühr je Order danach in Euro", p1, "Öffentlich. Mindestpreis im Standard, ohne Kosten des Handelsplatzes. Manche ETFs und Derivate kosten nichts, große Orders mehr."),
@@ -48,8 +48,12 @@ def rechnung(ws, F):
         ("Von 100 neuen Kunden holen die spätere Aktie ab", ho, "Annahme. Manche bleiben nur bis zur Buchung."),
     ], 4):
         ws.write(r, 0, t, F["text"]); ws.write_number(r, 1, w, F["ein"]); ws.write(r, 3, q, F["klein"])
+    bez = o - sum(o > n for n in (10, 100, 250))
+    ws.write(11, 0, "Davon mit Ordergebühr", F["text"])
+    ws.write_formula(11, 1, "=B6-IF(B6>10,1,0)-IF(B6>100,1,0)-IF(B6>250,1,0)", F["zahl"], bez)
+    ws.write(11, 3, "Nach der 10., 100. und 250. Order im Kalenderjahr gibt es je einen Freetrade. Ab der 26. Order sinkt der Mindestpreis auf 8,95 Euro, das ist nicht eingerechnet.", F["klein"])
     ws.write_row(12, 0, ["Ergebnis je neuem Depot", "Aktie sofort", "Aktie nach dem Rabatt", ""], F["kopf"])
-    rab, danach, k2 = o / 12 * p0 * m0, bl / 100 * o / 12 * p1, k * max(bl, ho) / 100
+    rab, danach, k2 = o / 12 * p0 * m0, bl / 100 * bez / 12 * p1, k * max(bl, ho) / 100
     mon = lambda x: m0 if x <= rab else auf(m0 + (x - rab) / danach)
     fuenf = lambda x: rab + danach * (60 - m0) - x
     ws.write(13, 0, "Kosten in Euro", F["text"])
@@ -61,20 +65,20 @@ def rechnung(ws, F):
     ws.write(17, 0, "Übrig nach fünf Jahren in Euro", F["fett"])
     for c, s, x in ((1, "B", k), (2, "C", k2)):
         ws.write_formula(14, c, "=$B$6/12*$B$7*$B$8", F["geld"], rab)
-        ws.write_formula(15, c, "=$B$10/100*$B$6/12*$B$9", F["geld"], danach)
+        ws.write_formula(15, c, "=$B$10/100*$B$12/12*$B$9", F["geld"], danach)
         ws.write_formula(16, c, f'=IF({s}14<={s}15,$B$8,IF({s}16>0,ROUNDUP(ROUND($B$8+({s}14-{s}15)/{s}16,6),0),"nie"))', F["erg"], mon(x))
         ws.write_formula(17, c, f"=ROUND({s}15+{s}16*(60-$B$8)-{s}14,2)", F["erg"], round(fuenf(x), 2))
     ws.write(18, 0, "Von 100 müssen weiter handeln, damit die sofortige Aktie nach drei Jahren bezahlt ist", F["fett"])
-    ws.write_formula(18, 1, '=IF(B6*B9>0,MAX(0,ROUNDUP(ROUND((B14-B15)/(B6/12*B9*(36-B8))*100,6),0)),"nie")', F["erg"], auf((k - rab) / (o / 12 * p1 * (36 - m0)) * 100))
+    ws.write_formula(18, 1, '=IF(B12*B9>0,MAX(0,ROUNDUP(ROUND((B14-B15)/(B12/12*B9*(36-B8))*100,6),0)),"nie")', F["erg"], auf((k - rab) / (bez / 12 * p1 * (36 - m0)) * 100))
     ws.write(19, 0, "Grenze: So viel Prozent der Depots reichen, damit die spätere Aktie gleich viel bringt", F["fett"])
     ws.write_formula(19, 1, '=IF(C18>0,MAX(0,ROUNDUP(ROUND(B18/C18*100,6),0)),"keine")', F["erg"], auf(fuenf(k) / fuenf(k2) * 100))
 
     ws.write_row(21, 0, ["Girokonto, wenn der Orderpreis steigt", "Wert", "", "Herkunft"], F["kopf"])
     ws.write(22, 0, "Kosten je Girokonto im Jahr in Euro", F["text"]); ws.write_number(22, 1, 20, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
     ws.write(23, 0, "Gebühren eines Kunden, der weiter handelt, im Jahr in Euro", F["text"])
-    ws.write_formula(23, 1, "=B6*B9", F["geld"], o * p1); ws.write(23, 3, "Orders mal Gebühr aus der Rechnung zur Apple-Aktie.", F["klein"])
+    ws.write_formula(23, 1, "=B12*B9", F["geld"], bez * p1); ws.write(23, 3, "Orders mit Gebühr mal Gebühr aus der Rechnung zur Apple-Aktie.", F["klein"])
     ws.write(24, 0, "Grenze: So viele von 100 neuen Kontokunden müssen zusätzlich bleiben", F["fett"])
-    ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(20 / (o * p1) * 100))
+    ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(20 / (bez * p1) * 100))
     ws.write(25, 0, "Von 100 Kunden handeln ohne Angebot weiter", F["text"]); ws.write_number(25, 1, 50, F["ein"]); ws.write(25, 3, "Annahme.", F["klein"])
     ws.write(26, 0, "Von 100 Kunden nehmen das Girokonto an", F["text"]); ws.write_number(26, 1, 20, F["ein"]); ws.write(26, 3, "Annahme.", F["klein"])
     ws.write(27, 0, "Unterschied in der ganzen Gruppe, Kunden von 100", F["text"])
@@ -85,8 +89,8 @@ def rechnung(ws, F):
 
     ws.write_row(30, 0, ["Wie die Grenze bei der Apple-Aktie davon abhängt, wie viele bleiben", "Grenze in Prozent", "", "Lesehilfe"], F["kopf"])
     for r, b in enumerate((40, 50, 60, 70), 31):
-        z, m = r + 1, f"$B$6/12*$B$9*(60-$B$8)"
-        d5 = b / 100 * o / 12 * p1 * (60 - m0)
+        z, m = r + 1, f"$B$12/12*$B$9*(60-$B$8)"
+        d5 = b / 100 * bez / 12 * p1 * (60 - m0)
         s5, p5 = rab + d5 - k, rab + d5 - k * max(b, ho) / 100
         ws.write_number(r, 0, b, F["ein"])
         ws.write_formula(r, 1, f'=IF($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100>0,MAX(0,ROUNDUP(ROUND(($B$15+A{z}/100*{m}-$B$5)/($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100)*100,6),0)),"keine")', F["erg"], max(0, auf(s5 / p5 * 100)))
@@ -102,18 +106,18 @@ def rueckruf(ws, F):
     ws.write_row(3, 0, ["Eingaben", "Wert", "Herkunft"], F["kopf"])
     for r, (t, w, q) in enumerate([
         ("Kosten je Gespräch in Euro", 25, "Annahme. Eine halbe Stunde, wenn die Stunde 50 Euro kostet."),
-        ("Wert eines Umzugs für die Bank in Euro", 200, "Annahme, kann zu hoch sein. Für den Umzug nimmt die Bank nichts. Zum Vergleich, für einen neuen Kunden mit UpTrade gab sie zuletzt eine Aktie für rund 300 Euro aus."),
+        ("Wert eines Umzugs für die Bank in Euro", 150, "Annahme. So viel zahlt Scalable im Höchstfall, wenn es die Gebühr des alten Anbieters übernimmt. Für die Consorsbank kann ein Umzug weniger wert sein, denn sie nimmt dafür nichts."),
         ("Von 100 Umzügen werden heute fertig", 50, "Annahme."),
         ("Von 100 Kunden nehmen den Rückruf an", 50, "Annahme."),
     ], 4):
         ws.write(r, 0, t, F["text"]); ws.write_number(r, 1, w, F["ein"]); ws.write(r, 2, q, F["klein"])
     ws.write_row(9, 0, ["Ergebnis", "Wert", ""], F["kopf"])
     ws.write(10, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
-    ws.write_formula(10, 1, '=IF(B6>0,ROUNDUP(ROUND(B5/B6*100,6),0),"keine")', F["erg"], 13)
+    ws.write_formula(10, 1, '=IF(B6>0,ROUNDUP(ROUND(B5/B6*100,6),0),"keine")', F["erg"], 17)
     ws.write(11, 0, "Unterschied in der ganzen Gruppe, Umzüge von 100", F["text"])
-    ws.write_formula(11, 1, "=B8/100*B11", F["geld"], 6.5)
+    ws.write_formula(11, 1, "=B8/100*B11", F["geld"], 8.5)
     ws.write(12, 0, "Kunden je Gruppe", F["fett"])
-    ws.write_formula(12, 1, '=IF(B11>100-B7,"lohnt sich nicht",' + GRUPPE.format(p="B7", d="B12")[1:] + ")", F["erg"], gruppe(0.5, 0.065))
+    ws.write_formula(12, 1, '=IF(B11>100-B7,"lohnt sich nicht",' + GRUPPE.format(p="B7", d="B12")[1:] + ")", F["erg"], gruppe(0.5, 0.085))
     ws.write(12, 2, FAUST, F["klein"])
     ws.write_row(14, 0, ["Wert eines Umzugs in Euro", "Nötige Umzüge je 100 Gespräche", "Lesehilfe"], F["kopf"])
     for r, w in enumerate((100, 150, 200, 300), 15):

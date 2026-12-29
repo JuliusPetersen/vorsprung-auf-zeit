@@ -121,7 +121,11 @@ export const RABATTMONATE = 13;
  * kosten: euros per share, orders: per customer and year, preis: fee per order after the discount,
  * bleiben: of 100 new customers, how many keep trading, abholen: how many collect the share if it is booked after the discount.
  */
-export function aktienrechnung({ kosten, orders, preis, bleiben, abholen }) {
+// the bank gives one order without a fee after the 10th, 100th and 250th order of a calendar year
+export const mitGebuehr = (orders) => orders - [10, 100, 250].filter((n) => orders > n).length;
+
+export function aktienrechnung({ kosten, orders: alle, preis, bleiben, abholen }) {
+  const orders = mitGebuehr(alle);
   const danach = (bleiben / 100) * (orders / 12) * preis;
   const nachJahren = (jahre, k) => danach * (jahre * 12 - RABATTMONATE) - k;
   const variante = (k) => ({
