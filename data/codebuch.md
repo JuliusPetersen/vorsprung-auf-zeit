@@ -1,0 +1,70 @@
+# Codebuch
+
+Festgelegt am 29.12.2026, bevor die Daten gesammelt wurden.
+
+## Liste A: Was die Consorsbank anbietet
+
+Grundlage ist das Hauptmenü von consorsbank.de, abgerufen am 29.12.2026. Ein Eintrag zählt, wenn Privatkunden ihn eröffnen, kaufen oder nutzen können.
+
+| ID | Angebot | Zählt als vorhanden, wenn |
+|---|---|---|
+| A01 | Aktien und ETFs handeln | Privatkunden Aktien und ETFs einzeln kaufen können |
+| A02 | Wertpapiersparpläne | regelmäßige Käufe von ETFs oder Aktien automatisch laufen |
+| A03 | Derivate | verbriefte Derivate wie Optionsscheine oder Zertifikate handelbar sind |
+| A04 | Anleihen | einzelne Anleihen handelbar sind |
+| A05 | Aktive Investmentfonds | aktiv gemanagte Publikumsfonds gekauft werden können |
+| A06 | Krypto-Wertpapiere | Krypto-ETNs oder ETPs im Depot handelbar sind |
+| A07 | Handel an US-Börsen | Orders direkt an eine Börse in den USA gehen |
+| A08 | Neuemissionen | Aktien vor dem Börsengang gezeichnet werden können |
+| A09 | Optionen und Futures | Kontrakte einer Terminbörse handelbar sind |
+| A10 | Prämie auf eigene Aktien | Kunden für das Bereitstellen eigener Aktien eine Optionsprämie bekommen |
+| A11 | Handelssoftware am Desktop | es eine eigene Handelsanwendung oder Weboberfläche für den Computer gibt |
+| A12 | Junior-Depot | Eltern ein Depot auf den Namen des Kindes eröffnen können |
+| A13 | Gemeinschaftsdepot | zwei Erwachsene ein Depot gemeinsam führen können |
+| A14 | Digitale Vermögensverwaltung | ein Anbieter das Geld nach Risikoprofil laufend verwaltet |
+| A15 | Persönliche Anlageberatung | ein fester Ansprechpartner zur Anlage berät |
+| A16 | Altersvorsorgedepot | das geförderte Depot ab 1.1.2027 verbindlich angekündigt oder eröffnet ist |
+| A17 | Verzinstes täglich verfügbares Guthaben | Guthaben verzinst wird und täglich verfügbar ist |
+| A18 | Festgeld | eine Einlage mit fester Laufzeit und festem Zins angeboten wird |
+| A19 | Girokonto | ein Konto mit eigener IBAN Gehalt, Überweisungen und Lastschriften annimmt |
+| A20 | Zahlungskarte | es eine Debit- oder Kreditkarte gibt |
+| A21 | Dispokredit | das Girokonto überzogen werden kann |
+| A22 | Wero | Kunden über Wero Geld senden können |
+| A23 | Überschuss-Sparen | Geld über einer Grenze automatisch vom Giro- aufs Sparkonto geht |
+| A24 | Wertpapierkredit | das Depot als Sicherheit für einen Kredit dient |
+| A25 | Ratenkredit | ein Kredit ohne Depot als Sicherheit angeboten oder vermittelt wird |
+| A26 | Baufinanzierung | Immobilienkredite angeboten oder vermittelt werden |
+| A27 | Autoleasing | Leasing angeboten oder vermittelt wird |
+| A28 | Telefonische Betreuung | Kunden einen Menschen direkt anrufen können |
+
+### Bewusst nicht gezählt
+- Gesetzlich vorgeschrieben: Kontowechsel, Basiskonto.
+- Aktionen, Bündel und Preismodelle: Topzins, Festgeld & Fonds, Top-Fonds des Monats, RISE Young Trading, Freunde werben.
+- Themenseiten ohne eigenes Produkt: Dividende, Gold, Nachhaltige Anlagen, Anlagetrends, Immobilien, Das kauften Kunden.
+- Teil eines anderen Eintrags: Aktienanleihen (A03), Modernisierung (A26).
+- Kurse, Wissen, Community, Formulare, Hilfeseiten.
+
+A13 steht nicht im Menü, sondern auf der Neuheiten-Seite der Bank. A28 steht dort unter Hilfe & Kontakt.
+
+## Liste B: Was Neobroker zuerst hatten
+
+| ID | Angebot | Zählt als vorhanden, wenn |
+|---|---|---|
+| B01 | ETF-Sparpläne dauerhaft ohne Gebühr | alle angebotenen ETF-Sparpläne ohne Sparplangebühr laufen, ohne Befristung |
+| B02 | Order zum festen Preis um 1 Euro | Bestandskunden dauerhaft höchstens rund 1 Euro je Order zahlen |
+| B03 | Flatrate für Orders | ein Monatspreis Orders abdeckt |
+| B04 | Kryptowährungen direkt | Coins selbst gekauft werden können, nicht nur Wertpapiere darauf |
+| B05 | Zins für alle auf Guthaben | Bestandskunden ohne Aktion einen Zins nahe am EZB-Einlagensatz bekommen |
+| B06 | Bruchstücke in Echtzeit | Bruchteile von Aktien außerhalb eines Sparplans gekauft werden können |
+| B07 | Sparplan ab 1 Euro | die Mindestrate bei 1 Euro liegt |
+| B08 | Karte mit Sparprämie | Kartenzahlungen automatisch eine Prämie ins Depot bringen |
+| B09 | Private Markets für Kleinanleger | Private-Equity- oder ähnliche Fonds mit kleinen Beträgen kaufbar sind |
+| B10 | KI-Analysen für Kunden | Kunden in App oder Web KI-gestützte Auswertungen zu Wertpapieren sehen |
+| B11 | Handel über KI-Assistenten | Kunden einen externen KI-Assistenten mit dem Depot verbinden können |
+
+## Regeln
+- **Datum** ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Bei schrittweisem Start zählt der offizielle Beginn. Eine Ankündigung zählt nicht.
+- **ja, teilweise, nein, unklar.** Teilweise heißt, dass ein wichtiger Teil fehlt. Teilweise zählt nicht als gleichgezogen. Die Seite zeigt, wie sich das Ergebnis ändert, wenn es doch zählt.
+- **vor 2021** steht für Angebote, die am 1.1.2021 schon liefen.
+- **Beleg** ist zuerst der Anbieter selbst, sonst eine datierte Meldung. Findet sich nichts, steht unklar da.
+- Verglichen wird, ob es ein Angebot gibt. Preis und Qualität sind nicht Teil des Registers.
