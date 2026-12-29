@@ -1,0 +1,217 @@
+import {
+  NAMEN, BLOECKE, absatz, bewegungen, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
+} from "./logic.js";
+
+const $ = (s) => document.querySelector(s);
+
+/** Small element builder. Text always goes through textContent, so data can't inject markup. */
+function el(tag, props = {}, ...kinder) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null) continue;
+    if (k === "class") n.className = v;
+    else if (k === "style") n.style.cssText = v;
+    else n.setAttribute(k, v);
+  }
+  n.append(...kinder.filter((k) => k !== null && k !== undefined));
+  return n;
+}
+
+const STATUS = { ja: "ja", teilweise: "teilweise", nein: "nein", unklar: "unklar", angekuendigt: "angekündigt" };
+
+function quelle(url, text, label) {
+  return url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", "aria-label": label }, text) : document.createTextNode(text);
+}
+
+function start(data) {
+  const { ergebnis, spuren } = data;
+  const angebot = Object.fromEntries(data.angebote.map((a) => [a.id, a]));
+  const zelle = (id, wer) => data.register.find((r) => r.id === id && r.anbieter === wer);
+
+  zeichneSpuren();
+  zeichneTabelle($("#restliste tbody"), ergebnis.vorsprung_heute, ["trade_republic", "scalable", "comdirect", "ing"]);
+  zeichneGegenrichtung();
+  verdrahteRegister();
+  verdrahteSitzung();
+
+  // ---- lanes ----
+  function zeichneSpuren() {
+    const t0 = Date.parse(ergebnis.start), t1 = Date.parse(ergebnis.stichtag);
+    const x = (d) => ((Date.parse(d) - t0) / (t1 - t0)) * 100;
+    const box = $("#spuren");
+    const regler = el("input", { type: "range", id: "monat", min: "0", max: "72", step: "1", value: "72" });
+    const skala = el("div", { class: "skala", "aria-hidden": "true" });
+    for (let j = 2021; j <= 2026; j++) skala.append(el("span", { style: `left:${x(`${j}-01-01`)}%` }, String(j)));
+    const achse = el("div", { class: "achse" }, el("label", { for: "monat" }, "Zeitpunkt ziehen"), el("div", {}, regler, skala));
+    const liste = el("ol", { class: "lanes" });
+
+    const zeilen = spuren.map((s) => {
+      const nach = s.bis ? zelle(s.id, s.wer) : null;
+      const eigene = zelle(s.id, "consorsbank");
+      const a = x(s.von), b = s.bis ? x(s.bis) : 100;
+      const farbig = el("b", { class: "voll" });
+      const balken = el("div", { class: "balken", style: `left:${a}%;width:${b - a}%` }, farbig);
+      const spur = el("div", { class: "spur" }, balken);
+      if (s.bis) spur.append(el("i", { class: `marke-punkt ${s.wer === "scalable" ? "p-sc" : "p-tr"}`, style: `left:${b}%` }));
+      const ende = nach
+        ? el("span", { class: "ende" }, `${NAMEN[s.wer]}, `, quelle(nach.quelle, monatText(ersterTag(nach.datum)), `Quelle: ${angebot[s.id].name} bei ${NAMEN[s.wer]}, ${datumText(nach.datum)}`))
+        : el("span", { class: "ende" }, s.von > ergebnis.start ? "seit " : "",
+          quelle(eigene.quelle, s.von > ergebnis.start ? monatText(s.von) : "keiner von beiden", `Quelle: ${angebot[s.id].name} bei der Consorsbank`));
+      const name = el("button", { type: "button", class: "name", title: "Im Register zeigen" }, angebot[s.id].name);
+      name.addEventListener("click", () => zeigeImRegister(s.id));
+      const li = el("li", {}, name, spur, ende);
+      tippFuer(spur, () => [
+        `${angebot[s.id].name}`,
+        `Consorsbank: ${eigene.notiz}`,
+        ...["trade_republic", "scalable"].map((w) => `${NAMEN[w]}: ${zelle(s.id, w).notiz}`),
+      ]);
+      liste.append(li);
+      return { s, li, farbig, a, b };
+    });
+    const linie = el("div", { class: "ziel", "aria-hidden": "true" }, el("i"));
+    box.append(achse, el("div", { class: "feld" }, liste, linie));
+
+    const zeige = () => {
+      const tag = reglertag(Number(regler.value), ergebnis.stichtag);
+      const jetzt = vorsprungAm(spuren, tag);
+      const p = x(tag);
+      box.style.setProperty("--ziel", p / 100);
+      for (const { s, li, farbig, a, b } of zeilen) {
+        farbig.style.width = `${Math.max(0, Math.min(100, ((p - a) / (b - a)) * 100))}%`;
+        li.dataset.zustand = s.von > tag ? "spaeter" : jetzt.includes(s) ? "vorn" : "weg";
+      }
+      const wann = tag === ergebnis.stichtag ? "Heute" : tag === ergebnis.start ? datumText(tag) : `Ende ${monatText(tag)}`;
+      const text = `${wann}: ${jetzt.length} Angebote`;
+      $("#stand").textContent = text;
+      regler.setAttribute("aria-valuetext", text);
+    };
+    regler.addEventListener("input", zeige);
+    zeige();
+  }
+
+  // ---- matrix tables ----
+  function statuszelle(r) {
+    const s = r?.status ?? "unklar";
+    const inhalt = el("span", { class: `status s-${s}` }, STATUS[s]);
+    const td = el("td", {}, r?.quelle ? quelle(r.quelle, "", `${STATUS[s]}, Quelle öffnen`) : inhalt);
+    if (r?.quelle) td.firstChild.append(inhalt);
+    if (r?.datum && s === "ja") td.append(el("small", {}, `seit ${datumText(r.datum)}`));
+    if (r?.notiz) tippFuer(td, () => [r.notiz], td.querySelector("a") ?? undefined);
+    return td;
+  }
+  function zeichneTabelle(ziel, ids, wer) {
+    for (const id of ids) {
+      const tr = el("tr", {}, el("th", { scope: "row" }, angebot[id].name), ...wer.map((w) => statuszelle(zelle(id, w))));
+      if (ergebnis.allein.includes(id)) tr.className = "allein";
+      ziel.append(tr);
+    }
+  }
+  function zeichneGegenrichtung() {
+    const ids = Object.values(ergebnis.gegenrichtung).flat().sort();
+    for (const id of ids) {
+      const [erster] = ["trade_republic", "scalable"].map((w) => zelle(id, w)).filter((r) => r.status === "ja")
+        .sort((a, b) => ersterTag(a.datum).localeCompare(ersterTag(b.datum)));
+      $("#gegenliste tbody").append(el("tr", {},
+        el("th", { scope: "row" }, angebot[id].name),
+        el("td", {}, quelle(erster.quelle, NAMEN[erster.anbieter], `${NAMEN[erster.anbieter]}, Quelle öffnen`), el("small", {}, datumText(erster.datum))),
+        ...["consorsbank", "comdirect", "ing"].map((w) => statuszelle(zelle(id, w)))));
+    }
+  }
+
+  // ---- register ----
+  function verdrahteRegister() {
+    const wer = $("#f-anbieter"), status = $("#f-status"), text = $("#f-text");
+    for (const [k, v] of Object.entries(NAMEN)) wer.append(el("option", { value: k }, v));
+    for (const [k, v] of Object.entries(STATUS)) status.append(el("option", { value: k }, v));
+    const seit = (r) => (r.vor_2021 === "ja" && !r.datum ? "vor 2021" : r.datum ? datumText(r.datum) : ["ja", "teilweise"].includes(r.status) ? "offen" : "");
+    const zeige = () => {
+      const q = text.value.trim().toLowerCase();
+      const treffer = data.register.filter((r) => (!wer.value || r.anbieter === wer.value) && (!status.value || r.status === status.value)
+        && (!q || `${r.id} ${angebot[r.id].name} ${r.notiz ?? ""}`.toLowerCase().includes(q)));
+      $("#registerliste tbody").replaceChildren(...treffer.map((r) => el("tr", {},
+        el("th", { scope: "row" }, `${r.id} ${angebot[r.id].name}`), el("td", {}, NAMEN[r.anbieter]),
+        el("td", {}, el("span", { class: `status s-${r.status}` }, STATUS[r.status])), el("td", {}, seit(r)), el("td", {}, r.notiz ?? ""),
+        el("td", {}, r.sicherheit ?? ""),
+        el("td", {}, r.quelle ? quelle(r.quelle, new URL(r.quelle).hostname.replace("www.", ""), `Quelle zu ${angebot[r.id].name}, ${NAMEN[r.anbieter]}`) : "keine"))));
+      $("#treffer").textContent = treffer.length ? `${treffer.length} von ${data.register.length} Angaben` : "Nichts gefunden. Nimm einen Filter heraus oder ändere die Suche.";
+    };
+    for (const n of [wer, status, text]) n.addEventListener("input", zeige);
+    zeige();
+  }
+  function zeigeImRegister(id) {
+    $("#f-anbieter").value = "";
+    $("#f-status").value = "";
+    $("#f-text").value = id;
+    $("#f-text").dispatchEvent(new Event("input"));
+    $("#register").scrollIntoView();
+    $("#f-text").focus({ preventScroll: true });
+  }
+
+  // ---- briefing ----
+  function verdrahteSitzung() {
+    const feld = $("#seit"), blatt = $("#absatz"), knopf = $("#kopieren"), meldung = $("#kopiert");
+    const zeige = () => {
+      meldung.textContent = "";
+      const seit = feld.value;
+      const gut = istDatum(seit) && seit >= feld.min && seit <= feld.max;
+      knopf.disabled = !gut;
+      if (!gut) {
+        blatt.replaceChildren(el("p", {}, `Bitte ein Datum zwischen ${datumText(feld.min)} und ${datumText(feld.max)} wählen.`));
+        return;
+      }
+      const b = bewegungen(data, seit);
+      blatt.replaceChildren(
+        el("h3", {}, `Wettbewerb seit dem ${datumText(seit)}`),
+        el("p", { class: "klein" }, `Stand ${datumText(ergebnis.stichtag)}`),
+        el("p", {}, kurzfassung(data, seit, b)),
+        ...BLOECKE.filter(([k]) => b[k].length).flatMap(([k, titel]) => [
+          el("h4", {}, titel),
+          el("ul", {}, ...b[k].map((e) => el("li", {}, k === "eigene" ? "" : `${NAMEN[e.anbieter]}: `, `${e.text}, `,
+            quelle(e.quelle, datumText(e.datum), `${datumText(e.datum)}, Quelle öffnen`)))),
+        ]));
+    };
+    feld.addEventListener("input", zeige);
+    document.querySelectorAll("[data-seit]").forEach((k) => k.addEventListener("click", () => { feld.value = k.dataset.seit; zeige(); }));
+    knopf.addEventListener("click", async () => {
+      const text = absatz(data, feld.value, { quellen: $("#mitquellen").checked });
+      try {
+        await navigator.clipboard.writeText(text);
+        meldung.textContent = "Kopiert.";
+      } catch {
+        const auswahl = getSelection();
+        auswahl.selectAllChildren(blatt);
+        meldung.textContent = "Der Browser erlaubt das Kopieren nicht. Der Text ist markiert, drücke Strg+C oder Cmd+C.";
+      }
+    });
+    zeige();
+  }
+}
+
+// ---- tooltip, for mouse and keyboard ----
+const tipp = $("#tipp");
+function tippFuer(n, zeilen, fokus) {
+  const auf = (r) => {
+    tipp.replaceChildren(...zeilen().map((z, i, alle) => el(i === 0 && alle.length > 1 ? "strong" : "p", {}, z)));
+    tipp.hidden = false;
+    const b = tipp.getBoundingClientRect();
+    tipp.style.left = `${Math.max(8, Math.min(innerWidth - b.width - 8, r.x - b.width / 2))}px`;
+    tipp.style.top = `${r.y + b.height + 24 > innerHeight ? r.y - b.height - 12 : r.y + 16}px`;
+  };
+  n.addEventListener("pointermove", (e) => e.pointerType === "mouse" && auf({ x: e.clientX, y: e.clientY }));
+  n.addEventListener("pointerleave", () => { tipp.hidden = true; });
+  if (fokus) {
+    fokus.addEventListener("focus", () => { if (fokus.matches(":focus-visible")) { const r = fokus.getBoundingClientRect(); auf({ x: r.left + r.width / 2, y: r.bottom }); } });
+    fokus.addEventListener("blur", () => { tipp.hidden = true; });
+  }
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape") tipp.hidden = true; });
+addEventListener("scroll", () => { tipp.hidden = true; }, { passive: true });
+
+try {
+  const antwort = await fetch("data.json");
+  if (!antwort.ok) throw new Error(String(antwort.status));
+  start(await antwort.json());
+} catch (fehler) {
+  console.error(fehler);
+  $("#spuren").textContent = "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.";
+}

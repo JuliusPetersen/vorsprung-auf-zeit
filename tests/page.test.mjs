@@ -1,0 +1,54 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
+const { ergebnis: e, register, spuren, angebote, meldungen } = JSON.parse(lies("data.json"));
+const html = lies("index.html");
+const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+const hat = (s) => assert.ok(text.includes(s), `fehlt im Text: ${s}`);
+const WORT = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"];
+const gross = (w) => w[0].toUpperCase() + w.slice(1);
+
+test("headline numbers in the text match the data", () => {
+  hat(`Von ${e.vorsprung_2021.length} Vorsprüngen der Consorsbank sind ${e.aufgeholt.length} aufgeholt`);
+  hat(`${gross(WORT[e.neu.length])} neue sind dazugekommen, heute sind es ${e.vorsprung_heute.length}`);
+  assert.equal(e.vorsprung_2021.length - e.aufgeholt.length + e.neu.length, e.vorsprung_heute.length);
+});
+
+test("2026 lost the most leads of any year", () => {
+  const jahre = {};
+  for (const s of spuren) if (s.bis) jahre[s.bis.slice(0, 4)] = (jahre[s.bis.slice(0, 4)] ?? 0) + 1;
+  hat(`2026 war das schnellste Jahr mit ${WORT[jahre[2026]]} verlorenen Vorsprüngen`);
+  for (const [j, n] of Object.entries(jahre)) if (j !== "2026") assert.ok(n < jahre[2026]);
+});
+
+test("direct bank and reverse numbers match", () => {
+  assert.equal(e.banken.comdirect.ja.length, 4);
+  assert.equal(e.banken.ing.ja.length, 4);
+  hat("haben comdirect und ING je vier auch");
+  assert.deepEqual(e.allein.map((i) => angebote.find((a) => a.id === i).name.replace(/ \(.*/, "")), ["UpTrade", "Überschuss-Sparen", "Autoleasing"]);
+  hat(`Bei ${WORT[e.gezaehlt_b]} Angeboten waren die Neobroker vorn. ${gross(WORT[e.gegenrichtung.ja.length])}s davon`);
+  hat(`${gross(WORT[e.gegenrichtung.nein.length])} hat sie nicht. Bei ${WORT[e.gegenrichtung.unklar.length]} habe ich`);
+});
+
+test("rules section adds up", () => {
+  hat(`So bleiben ${e.gezaehlt_a}. Bei ${e.beide} davon haben beide`);
+  hat(`bei ${e.einer} einer von beiden, bei ${e.keiner} keiner`);
+  assert.equal(e.beide + e.einer + e.keiner, e.gezaehlt_a);
+});
+
+test("every counted cell has a source and every link is https", () => {
+  for (const r of register) {
+    if (r.status === "ja" || r.status === "nein" || r.status === "teilweise") assert.ok(r.quelle, `${r.id} ${r.anbieter}`);
+    for (const q of [r.quelle, r.quelle_2]) if (q) assert.match(q, /^https:\/\//);
+  }
+  for (const m of meldungen) assert.match(m.quelle, /^https:\/\//);
+});
+
+test("page keeps its promises: noindex, author, independence, no foreign requests", () => {
+  assert.match(html, /name="robots" content="noindex/);
+  assert.match(html, /linkedin\.com\/in\/julius-petersen-is/);
+  hat("Es besteht keine Verbindung zu BNP Paribas");
+  assert.doesNotMatch(html + lies("style.css"), /(src|url\()\s*=?\s*["']?https?:/);
+});

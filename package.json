@@ -1,0 +1,7 @@
+{
+  "name": "vorsprung-auf-zeit",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/" },
+  "devDependencies": { "pptxgenjs": "^4.0.1" }
+}
