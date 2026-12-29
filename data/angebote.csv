@@ -1,0 +1,40 @@
+id,liste,name,gruppe
+A01,A,Aktien und ETFs handeln,Anlegen
+A02,A,Wertpapiersparpläne,Anlegen
+A03,A,Derivate,Anlegen
+A04,A,Anleihen,Anlegen
+A05,A,Aktive Fonds,Anlegen
+A06,A,Krypto-Wertpapiere,Anlegen
+A07,A,Handel an US-Börsen,Anlegen
+A08,A,Neuemissionen zeichnen,Anlegen
+A09,A,Optionen und Futures,Anlegen
+A10,A,UpTrade (Prämie auf eigene Aktien),Anlegen
+A11,A,Handel am Computer,Anlegen
+A12,A,Junior-Depot,Anlegen
+A13,A,Gemeinschaftsdepot,Anlegen
+A14,A,Digitale Vermögensverwaltung,Anlegen
+A15,A,Persönliche Anlageberatung,Betreuung
+A16,A,Altersvorsorgedepot,Anlegen
+A17,A,Verzinstes Guthaben,Sparen
+A18,A,Festgeld,Sparen
+A19,A,Girokonto,Konto und Karte
+A20,A,Zahlungskarte,Konto und Karte
+A21,A,Dispokredit,Konto und Karte
+A22,A,Wero,Konto und Karte
+A23,A,Überschuss-Sparen,Sparen
+A24,A,Wertpapierkredit,Kredit
+A25,A,Ratenkredit,Kredit
+A26,A,Baufinanzierung,Kredit
+A27,A,Autoleasing,Kredit
+A28,A,Betreuung am Telefon,Betreuung
+B01,B,ETF-Sparpläne ohne Gebühr,Preis
+B02,B,Order um 1 Euro,Preis
+B03,B,Flatrate für Orders,Preis
+B04,B,Kryptowährungen direkt,Anlegen
+B05,B,Zins nahe am EZB-Satz für alle,Sparen
+B06,B,Bruchstücke in Echtzeit,Anlegen
+B07,B,Sparplan ab 1 Euro,Sparen
+B08,B,Karte mit Sparprämie,Konto und Karte
+B09,B,Private Markets für Kleinanleger,Anlegen
+B10,B,KI-Analysen für Kunden,Anlegen
+B11,B,Handel über KI-Assistenten,Anlegen

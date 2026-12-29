@@ -68,3 +68,13 @@ A13 steht nicht im Menü, sondern auf der Neuheiten-Seite der Bank. A28 steht do
 - **vor 2021** steht für Angebote, die am 1.1.2021 schon liefen.
 - **Beleg** ist zuerst der Anbieter selbst, sonst eine datierte Meldung. Findet sich nichts, steht unklar da.
 - Verglichen wird, ob es ein Angebot gibt. Preis und Qualität sind nicht Teil des Registers.
+
+## Abweichungen nach der Datensammlung
+
+Diese Punkte standen am Anfang nicht fest. Sie sind hier notiert, damit man sieht, was nachträglich entschieden wurde.
+
+1. **A16 zählt nicht mit.** Das Altersvorsorgedepot gibt es ab dem 1.1.2027 bei allen gleichzeitig. Am Stichtag konnte es noch niemand nutzen, und die eigene Regel lautet, dass eine Ankündigung nicht zählt. Es steht als angekündigt im Register. Damit bleiben 27 Angebote.
+2. **A15 zählt bei der Consorsbank als teilweise.** Die eigene Beratung endete am 31.12.2020. Persönliche Beratung gibt es im selben Geschäftsbereich ab 250.000 Euro.
+3. **A18 beginnt mit dem frühesten sicheren Beleg.** Reines Festgeld ist ab September 2022 belegt. Die Geschäftsbedingungen von 2019 nennen schon ein Festgeldkonto. Der wahre Beginn kann also vor 2021 liegen. Dann wären es am 1.1.2021 nicht 14, sondern 15 Angebote gewesen, und 10 statt 9 davon hätten die Neobroker aufgeholt.
+4. **B07 ist kein Neobroker-Erstling.** Die ING bot Sparpläne ab 1 Euro im Oktober 2020 an, vor Trade Republic und Scalable. Der Eintrag bleibt im Register, zählt aber nicht in der Gegenrichtung. Damit bleiben 10 Einträge.
+5. **ING und comdirect** wurden bei Liste A nur für die acht Angebote geprüft, die beide Neobroker am Stichtag nicht haben.
