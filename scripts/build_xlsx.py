@@ -177,7 +177,7 @@ def main():
         "Ein Datum ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Ist nur der Monat bekannt, steht der Monatserste.",
         "1. Januar 2021 ist der Beginn der Messung. Die 17 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
         "Vorsprung heißt, dass weder Trade Republic noch Scalable das Angebot hat. comdirect oder ING können es haben. Das zeigt das Blatt Register.",
-        "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel, Fremdwährungskonto, Leerverkäufe und Trading-API wurden nachgetragen. Orders per Telefon zählen zur telefonischen Betreuung. Als eigenes Angebot wären sie heute der zwölfte Vorsprung.",
+        "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel, Fremdwährungskonto, Leerverkäufe und Trading-API wurden nachgetragen. Orders per Telefon zählen zur telefonischen Betreuung. Als eigenes Angebot wären sie heute der zwölfte Vorsprung. Das Musterdepot zählt nicht, weil man dort nur übt.",
         "Unabhängige Arbeitsprobe von Julius Petersen, Stand 29.12.2026. Keine Verbindung zu den genannten Anbietern, keine Anlageberatung.",
     ]
     for r, t in enumerate(hinweise, 20):
