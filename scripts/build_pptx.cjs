@@ -37,7 +37,7 @@ const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, color: C.tex
 
 function folie1() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText(`Von ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, 2026 ging es am schnellsten`, { placeholder: "title" });
+  s.addText(`Von ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, mit ${e.neu.length} neuen sind es heute ${e.vorsprung_heute.length}`, { placeholder: "title" });
   // drawn as plain shapes: PowerPoint has no lane chart, and shapes also show up in mail and phone previews
   const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.248;
   const x = (tag) => X0 + ((Date.parse(tag) - Date.parse(e.start)) / (Date.parse(e.stichtag) - Date.parse(e.start))) * (X1 - X0);
@@ -45,35 +45,35 @@ function folie1() {
   d.spuren.forEach((sp, i) => {
     const y = Y0 + i * H, a = x(sp.von), b = x(sp.bis || e.stichtag), kurz = name[sp.id].replace(/ \(.*/, "");
     txt(s, kurz, { x: 0.6, y, w: 2.1, h: H, fontSize: 11, bold: !sp.bis, valign: "middle", objectName: `Angebot ${sp.id}` });
-    s.addShape(pres.shapes.RECTANGLE, { x: a, y: y + 0.055, w: Math.max(b - a, 0.03), h: H - 0.11, fill: { color: sp.bis ? C.accent2 : C.accent1 }, objectName: `Balken ${sp.id}`, altText: `${kurz}: ${sp.bis ? `aufgeholt von ${NAMEN[sp.wer]} im ${monat(sp.bis)}` : "heute nur bei der Consorsbank"}` });
+    s.addShape(pres.shapes.RECTANGLE, { x: a, y: y + 0.055, w: Math.max(b - a, 0.03), h: H - 0.11, fill: { color: sp.bis ? C.accent2 : C.accent1 }, objectName: `Balken ${sp.id}`, altText: `${kurz}: ${sp.bis ? `aufgeholt von ${NAMEN[sp.wer]} im ${monat(sp.bis)}` : "weder bei Trade Republic noch bei Scalable"}` });
     if (sp.bis) txt(s, `${NAMEN[sp.wer]} ${monat(sp.bis)}`, { x: X1 + 0.1, y, w: 1.75, h: H, fontSize: 11, color: C.text2, valign: "middle", objectName: `Aufgeholt ${sp.id}` });
   });
-  for (const [i, [farbe, t]] of [[C.accent1, "heute nur bei der Consorsbank"], [C.accent2, "von Trade Republic oder Scalable aufgeholt"]].entries()) {
-    s.addShape(pres.shapes.RECTANGLE, { x: 0.6 + i * 3.1, y: 1.63, w: 0.28, h: 0.14, fill: { color: farbe }, objectName: `Legende ${i + 1}` });
-    txt(s, t, { x: 0.98 + i * 3.1, y: 1.56, w: 3.6, h: 0.28, fontSize: 12, color: C.text2, valign: "middle", objectName: `Legendentext ${i + 1}` });
+  for (const [i, [farbe, t]] of [[C.accent1, "weder bei Trade Republic noch bei Scalable"], [C.accent2, "von einem der beiden aufgeholt"]].entries()) {
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6 + i * 4.1, y: 1.63, w: 0.28, h: 0.14, fill: { color: farbe }, objectName: `Legende ${i + 1}` });
+    txt(s, t, { x: 0.98 + i * 4.1, y: 1.56, w: 3.6, h: 0.28, fontSize: 12, color: C.text2, valign: "middle", objectName: `Legendentext ${i + 1}` });
   }
   const punkte = [
     [String(e.vorsprung_heute.length), "Angebote haben heute weder Trade Republic noch Scalable. Sechs davon gehören zu Konto, Sparen und Kredit."],
-    [String(e.allein.length), `davon haben auch comdirect und ING nicht: ${e.allein.map((i) => name[i].replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " und $1")}.`],
-    ["2027", "will Trade Republic persönliche Betreuung für 0,30 Prozent im Jahr anbieten, angekündigt am 15. Dezember 2026. Bei Personal Investors beginnt Beratung bei 250.000 Euro."],
+    [String(e.allein.length), `davon haben auch comdirect und ING nicht oder nur teilweise: ${e.allein.map((i) => name[i].replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " und $1")}.`],
+    ["2027", "bietet Trade Republic im Altersvorsorgedepot Fachleute am Telefon und im Chat, für 0,30 Prozent im Jahr. Auf der Produktseite der Consorsbank steht dazu nichts."],
   ];
   punkte.forEach(([z, t], i) => {
     const y = 1.62 + i * 1.72;
     txt(s, z, { x: 8.95, y, w: 3.8, h: 0.62, fontSize: 36, bold: true, objectName: `Zahl ${i + 1}` });
     txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 0.95, fontSize: 14, objectName: `Aussage ${i + 1}` });
   });
-  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 27 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.", { placeholder: "quelle" });
+  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 27 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist. Festgeld ist der zehnte aufgeholte Balken. Es zählt nicht zu den 14, weil sein Beginn vor 2021 nicht sicher belegt ist.", { placeholder: "quelle" });
   s.addNotes("Beginn der Messung ist der 1. Januar 2021. Festgeld ist erst ab September 2022 sicher belegt. Gab es das schon Anfang 2021, waren es 15 Vorsprünge und 10 davon sind aufgeholt. Der Vorsprung bei Festgeld zählt bei den vier Verlusten 2026 mit.");
 }
 
 function folie2() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText("Vorschlag: UpTrade nach vorn stellen, Betreuung unter 250.000 Euro testen, Alltagsbank nicht als Premium verkaufen", { placeholder: "title" });
+  s.addText("Vorschlag: UpTrade nach vorn stellen und Fachleute für die Altersvorsorge ans Telefon holen", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["UpTrade in die erste Reihe stellen", "Einziges Angebot für Anleger, das ich bei keinem der vier Wettbewerber gefunden habe.", "Wie viele Kunden halten mindestens eine der mehr als 100 passenden Aktien? Wie viele haben UpTrade seit September genutzt?"],
-    ["Betreuung unter 250.000 Euro testen", "Trade Republic will 2027 persönliche Betreuung für 0,30 Prozent anbieten. Ein fester Ansprechpartner ohne Anlageberatung reicht für den Test.", "Wie viele Kunden haben 100.000 bis 250.000 Euro, und wie viel ziehen sie im Jahr ab?"],
-    ["Mit Konto und Kredit nicht mehr als Premium werben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch.", "Bleiben Depotkunden mit Girokonto länger, und handeln sie mehr?"],
+    ["UpTrade in die erste Reihe stellen", "Einziges Angebot für Anleger, das ich in dieser Form bei keinem der vier Wettbewerber gefunden habe.", "Wie viele Kunden halten mindestens eine der mehr als 100 passenden Aktien? Wie viele haben UpTrade seit September genutzt?"],
+    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic hat das am 15. Dezember 2026 für 0,30 Prozent im Jahr angekündigt. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welche Fragen kommen heute am Telefon an, und welche darf der Service ohne Anlageberatung beantworten?"],
+    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben Depotkunden mit Girokonto länger, und handeln sie mehr?"],
   ];
   s.addTable([["Entscheidung", "Warum", "Vorher intern prüfen"].map(kopf),
     ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 15 } })))],
@@ -81,7 +81,7 @@ function folie2() {
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 5.45, w: 12.1, h: 1.15, fill: { color: C.background2 }, objectName: "Fläche Gegenargument" });
   txt(s, [
     { text: "Was dagegen spricht  ", options: { bold: true } },
-    { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Register misst auch nicht, wer es besser macht." },
+    { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
   s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
   s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte.");

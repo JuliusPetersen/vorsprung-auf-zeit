@@ -19,7 +19,7 @@ test("headline numbers in the text match the data", () => {
 test("2026 lost the most leads of any year", () => {
   const jahre = {};
   for (const s of spuren) if (s.bis) jahre[s.bis.slice(0, 4)] = (jahre[s.bis.slice(0, 4)] ?? 0) + 1;
-  hat(`2026 war das schnellste Jahr mit ${WORT[jahre[2026]]} verlorenen Vorsprüngen`);
+  hat(`2026 sind ${WORT[jahre[2026]]} Vorsprünge weggefallen, Festgeld mitgezählt`);
   for (const [j, n] of Object.entries(jahre)) if (j !== "2026") assert.ok(n < jahre[2026]);
 });
 
@@ -29,6 +29,7 @@ test("direct bank and reverse numbers match", () => {
   hat("haben comdirect und ING je vier auch");
   assert.deepEqual(e.allein.map((i) => angebote.find((a) => a.id === i).name.replace(/ \(.*/, "")), ["UpTrade", "Überschuss-Sparen", "Autoleasing"]);
   hat(`Bei ${WORT[e.gezaehlt_b]} Angeboten waren die Neobroker vorn. ${gross(WORT[e.gegenrichtung.ja.length])}s davon`);
+  assert.deepEqual(e.gegenrichtung.teilweise, ["B02"]);
   hat(`${gross(WORT[e.gegenrichtung.nein.length])} hat sie nicht. Bei ${WORT[e.gegenrichtung.unklar.length]} habe ich`);
 });
 
@@ -44,6 +45,12 @@ test("every counted cell has a source and every link is https", () => {
     for (const q of [r.quelle, r.quelle_2]) if (q) assert.match(q, /^https:\/\//);
   }
   for (const m of meldungen) assert.match(m.quelle, /^https:\/\//);
+});
+
+test("number of double-checked entries is right, and every lead rests on checked ones", () => {
+  hat(`${register.filter((r) => r.geprueft === "ja").length} der ${register.length} Angaben`);
+  const kern = new Set([...e.vorsprung_2021, ...e.vorsprung_heute]);
+  assert.deepEqual(register.filter((r) => kern.has(r.id) && r.geprueft !== "ja").map((r) => r.id + r.anbieter), []);
 });
 
 test("page keeps its promises: noindex, author, independence, no foreign requests", () => {

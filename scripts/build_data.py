@@ -85,7 +85,7 @@ def main():
         "neu": [i for i in heute if i not in damals],
         "beide": n.count(2), "einer": n.count(1), "keiner": n.count(0),
         "banken": {b: split(heute, b) for b in BANKEN},
-        "allein": [i for i in heute if all(cells[i, b]["status"] == "nein" for b in BANKEN)],
+        "allein": [i for i in heute if all(cells[i, b]["status"] in ("nein", "teilweise") for b in BANKEN)],
         "gegenrichtung": split(ids_b, "consorsbank"),
     }
     data = {

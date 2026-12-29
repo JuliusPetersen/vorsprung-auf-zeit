@@ -77,18 +77,22 @@
   "anbieter": "trade_republic",
   "werte": {
    "status": "nein",
-   "sicherheit": "mittel",
-   "notiz": "In keiner Produktliste und keiner Mitteilung seit 2019 zu finden."
+   "sicherheit": "niedrig",
+   "notiz": "Fehlt in einer Produktübersicht vom Dezember 2026. Eine ausdrückliche Aussage habe ich nicht gefunden.",
+   "geprueft": "ja",
+   "quelle": "https://www.neuebanken.de/trade-republic/",
+   "quelle_2": ""
   },
-  "grund": "Mitteilungen und Produktseiten durchgesehen, kein Hinweis. Als nein mit mittlerer Sicherheit geführt."
+  "grund": "Mitteilungen und Produktseiten durchgesehen, kein Hinweis. Als nein mit mittlerer Sicherheit geführt. Quelle ersetzt, Sicherheit gesenkt."
  },
  {
   "id": "A06",
   "anbieter": "trade_republic",
   "werte": {
-   "notiz": "Krypto-ETPs sind im Sparplan geführt, das Startdatum ist offen."
+   "notiz": "Krypto-ETPs stehen in der Sparplanliste, das Startdatum ist offen. Einzelne Vergleichsseiten sagen das Gegenteil.",
+   "quelle_2": "https://www.depotkonto.de/trade-republic/trade-republic-bitcoin-kaufen/"
   },
-  "grund": "Datum nicht belegt."
+  "grund": "Datum nicht belegt. Vergleichsseiten widersprechen sich."
  },
  {
   "id": "A20",
@@ -188,9 +192,11 @@
   "id": "A08",
   "anbieter": "scalable",
   "werte": {
-   "notiz": "Ausgewählte Börsengänge seit November 2026."
+   "notiz": "Ausgewählte Börsengänge seit November 2026.",
+   "sicherheit": "hoch",
+   "geprueft": "ja"
   },
-  "grund": "Tag nur aus dem Newsletter."
+  "grund": "Tag nur aus dem Newsletter. Newsletter gelesen, Start bestätigt."
  },
  {
   "id": "B06",
@@ -254,15 +260,15 @@
   "id": "A10",
   "anbieter": "comdirect",
   "werte": {
-   "status": "nein",
+   "status": "teilweise",
    "datum": "",
    "vor_2021": "nein",
    "sicherheit": "mittel",
-   "notiz": "Kein vergleichbares Angebot gefunden. Gedeckte Optionen gehen nur über das Eurex-Depot.",
+   "notiz": "Mit einem Depot für die Terminbörse können Kunden selbst Calls auf eigene Aktien verkaufen. Ein eigenes Angebot ab einer Aktie habe ich nicht gefunden.",
    "quelle": "https://www.comdirect.de/wertpapierhandel/options-and-futures-trading-vorteile.html",
    "geprueft": "ja"
   },
-  "grund": "Seite gelesen, dazu Aussage der Consorsbank zum Start von UpTrade."
+  "grund": "Seite gelesen, dazu Aussage der Consorsbank zum Start von UpTrade. Gegenlesen: Nach dem Wortlaut des Codebuchs fehlt nur ein Teil."
  },
  {
   "id": "A21",
@@ -396,13 +402,13 @@
   "anbieter": "ing",
   "werte": {
    "status": "ja",
-   "datum": "2025-08",
+   "datum": "2025-08-21",
    "vor_2021": "nein",
    "sicherheit": "hoch",
    "notiz": "Geld senden seit August 2025, Onlineshops seit Juni 2026.",
    "quelle": "https://www.ing.de/ueber-uns/presse/pressemitteilungen/ing-deutschland-startet-mit-echtzeit-zahlungsloesung-wero-in-der-banking-app/",
    "quelle_2": "https://www.it-finanzmagazin.de/ing-deutschland-erweitert-wero-um-online-zahlungen-245542/",
-   "geprueft": "nein"
+   "geprueft": "ja"
   },
   "grund": "Suchergebnisse mit Mitteilung der Bank."
  },
@@ -463,31 +469,16 @@
   "grund": "Seite gelesen."
  },
  {
-  "id": "A27",
-  "anbieter": "trade_republic",
-  "werte": {
-   "quelle": "https://finanzwissen.de/anbieter/trade-republic/erfahrungen/girokonto/"
-  },
-  "grund": "Nächste Quelle, die Kredite von Trade Republic beschreibt."
- },
- {
-  "id": "A06",
-  "anbieter": "trade_republic",
-  "werte": {
-   "notiz": "Krypto-ETPs stehen in der Sparplanliste, das Startdatum ist offen. Einzelne Vergleichsseiten sagen das Gegenteil.",
-   "quelle_2": "https://www.depotkonto.de/trade-republic/trade-republic-bitcoin-kaufen/"
-  },
-  "grund": "Vergleichsseiten widersprechen sich."
- },
- {
   "id": "A18",
   "anbieter": "consorsbank",
   "werte": {
    "datum": "2022-09",
-   "notiz": "Reines Festgeld ist spätestens im September 2022 belegt, der genaue Beginn ist offen. Anfang 2021 fand sich nur das Bündel Festgeld & Fonds.",
-   "sicherheit": "niedrig"
+   "notiz": "Reines Festgeld ist im September 2022 belegt. Die Geschäftsbedingungen von 2019 nennen schon ein Festgeldkonto, der wahre Beginn kann also früher liegen.",
+   "sicherheit": "niedrig",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Transversal/AGB/agb-verbraucherinformationen-gueltig-ab-20190914.pdf",
+   "geprueft": "ja"
   },
-  "grund": "Spätestes belegtes Datum als Beginn gesetzt."
+  "grund": "Spätestes belegtes Datum als Beginn gesetzt. AGB von 2019 enthalten Bedingungen für ein Festgeldkonto."
  },
  {
   "id": "A28",
@@ -535,9 +526,14 @@
   "id": "A23",
   "anbieter": "trade_republic",
   "werte": {
-   "notiz": "Kein getrenntes Sparkonto. Guthaben über einer persönlichen Grenze kann in Geldmarktfonds fließen."
+   "notiz": "Kein getrenntes Sparkonto, das Guthaben wird ohnehin verzinst. Über einer Grenze kann Geld automatisch in Geldmarktfonds fließen.",
+   "status": "teilweise",
+   "sicherheit": "mittel",
+   "geprueft": "ja",
+   "quelle": "https://wise.com/en-de/blog/trade-republic-cash-interest-germany",
+   "quelle_2": "https://www.geldrat.de/trade-republic-c24-girokonto/"
   },
-  "grund": "Kürzer gefasst."
+  "grund": "Kürzer gefasst. Gegenlesen: automatische Umleitung in Geldmarktfonds gibt es."
  },
  {
   "id": "B10",
@@ -551,9 +547,10 @@
   "id": "A10",
   "anbieter": "scalable",
   "werte": {
-   "notiz": "Kunden können keine Prämie für eigene Aktien verdienen."
+   "notiz": "Kunden können keine Prämie für eigene Aktien verdienen.",
+   "geprueft": "ja"
   },
-  "grund": "Kürzer gefasst."
+  "grund": "Kürzer gefasst. Quelle gelesen."
  },
  {
   "id": "B01",
@@ -567,17 +564,21 @@
   "id": "A17",
   "anbieter": "scalable",
   "werte": {
-   "notiz": "Zins auf Guthaben seit Februar 2023, zuerst nur mit PRIME+."
+   "notiz": "Zins auf Guthaben seit Februar 2023, zuerst nur mit PRIME+.",
+   "geprueft": "ja",
+   "quelle": "https://www.dasinvestment.com/scalable-zinsen-attacke-trade-republic/",
+   "quelle_2": "https://de.scalable.capital/zinsuebersicht"
   },
-  "grund": "Kürzer gefasst."
+  "grund": "Kürzer gefasst. Alte Adresse nicht mehr erreichbar. Alte Adresse nicht mehr erreichbar."
  },
  {
   "id": "A21",
   "anbieter": "scalable",
   "werte": {
-   "notiz": "Ohne Girokonto kein Dispo. Überziehen geht nur als Wertpapierkredit."
+   "notiz": "Ohne Girokonto kein Dispo. Überziehen geht nur als Wertpapierkredit.",
+   "geprueft": "ja"
   },
-  "grund": "Kürzer gefasst."
+  "grund": "Kürzer gefasst. Quelle gelesen."
  },
  {
   "id": "A05",
@@ -647,16 +648,6 @@
    "geprueft": "ja"
   },
   "grund": "Preisverzeichnis gelesen."
- },
- {
-  "id": "A18",
-  "anbieter": "consorsbank",
-  "werte": {
-   "notiz": "Reines Festgeld ist im September 2022 belegt. Die Geschäftsbedingungen von 2019 nennen schon ein Festgeldkonto, der wahre Beginn kann also früher liegen.",
-   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Transversal/AGB/agb-verbraucherinformationen-gueltig-ab-20190914.pdf",
-   "geprueft": "ja"
-  },
-  "grund": "AGB von 2019 enthalten Bedingungen für ein Festgeldkonto."
  },
  {
   "id": "A19",
@@ -761,19 +752,9 @@
   "id": "A12",
   "anbieter": "scalable",
   "werte": {
-   "geprueft": "nein"
+   "geprueft": "ja"
   },
-  "grund": "Im Bericht und bei Finanztip."
- },
- {
-  "id": "A17",
-  "anbieter": "scalable",
-  "werte": {
-   "quelle": "https://de.scalable.capital/zinsuebersicht",
-   "quelle_2": "",
-   "geprueft": "nein"
-  },
-  "grund": "Alte Adresse nicht mehr erreichbar."
+  "grund": "Im Bericht und bei Finanztip. Quelle gelesen."
  },
  {
   "id": "A19",
@@ -832,14 +813,6 @@
   "grund": "Quelle gelesen."
  },
  {
-  "id": "A10",
-  "anbieter": "scalable",
-  "werte": {
-   "geprueft": "ja"
-  },
-  "grund": "Quelle gelesen."
- },
- {
   "id": "A19",
   "anbieter": "scalable",
   "werte": {
@@ -849,14 +822,6 @@
  },
  {
   "id": "A20",
-  "anbieter": "scalable",
-  "werte": {
-   "geprueft": "ja"
-  },
-  "grund": "Quelle gelesen."
- },
- {
-  "id": "A21",
   "anbieter": "scalable",
   "werte": {
    "geprueft": "ja"
@@ -891,9 +856,9 @@
   "id": "A07",
   "anbieter": "scalable",
   "werte": {
-   "geprueft": "nein"
+   "geprueft": "ja"
   },
-  "grund": "Zweite Quelle gelesen."
+  "grund": "Zweite Quelle gelesen. Zweite Quelle gelesen."
  },
  {
   "id": "A03",
@@ -904,12 +869,57 @@
   "grund": "Alte Adresse nicht mehr erreichbar."
  },
  {
-  "id": "A17",
+  "id": "B02",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "teilweise",
+   "datum": "2025-09-02",
+   "sicherheit": "hoch",
+   "geprueft": "ja",
+   "notiz": "Nur für Neukunden von 18 bis 30 Jahren, 0,95 Euro über Tradegate für fünf Jahre. Im Standardpreis kostet eine Order mindestens 9,95 Euro.",
+   "quelle": "https://www.consorsbank.de/content/dam/de-cb/b2c/content/pdf/ueber-uns/presse/pressemitteilungen-2025/pressemitteilung-rise-250908.pdf",
+   "quelle_2": "https://www.consorsbank.de/web/Wertpapierhandel/Preismodell"
+  },
+  "grund": "Gegenlesen: RISE übersehen. Gleiche Regel wie bei comdirect."
+ },
+ {
+  "id": "A25",
+  "anbieter": "trade_republic",
+  "werte": {
+   "sicherheit": "mittel",
+   "geprueft": "ja",
+   "notiz": "Laut Test vom Dezember 2026 kann man dort keine Kredite aufnehmen.",
+   "quelle": "https://finanzwissen.de/anbieter/trade-republic/erfahrungen/girokonto/",
+   "quelle_2": "https://www.diefinanzarena.de/blog/trade-republic-girokonto-erfahrungen"
+  },
+  "grund": "Zweite Quelle ergänzt."
+ },
+ {
+  "id": "A26",
+  "anbieter": "trade_republic",
+  "werte": {
+   "sicherheit": "mittel",
+   "geprueft": "ja",
+   "notiz": "Laut Test vom Dezember 2026 kann man dort keine Kredite aufnehmen. Baufinanzierung wird nicht eigens genannt.",
+   "quelle": "https://finanzwissen.de/anbieter/trade-republic/erfahrungen/girokonto/",
+   "quelle_2": "https://www.diefinanzarena.de/blog/trade-republic-girokonto-erfahrungen"
+  },
+  "grund": "Quelle zu Spanien ersetzt."
+ },
+ {
+  "id": "A22",
   "anbieter": "scalable",
   "werte": {
-   "quelle": "https://www.dasinvestment.com/scalable-zinsen-attacke-trade-republic/",
-   "quelle_2": "https://de.scalable.capital/zinsuebersicht"
+   "geprueft": "ja"
   },
-  "grund": "Alte Adresse nicht mehr erreichbar."
+  "grund": "Quelle gegengelesen."
+ },
+ {
+  "id": "A23",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Quelle gegengelesen."
  }
 ]

@@ -39,7 +39,7 @@ def main():
         ws.hide_gridlines(2)
 
     # leads, the sheet all formulas read from
-    for c, (k, b) in enumerate([("Nr.", 6), ("Angebot", 34), ("Nur Consorsbank ab", 18), ("Aufgeholt am", 14), ("Von", 16), ("Monate Vorsprung seit 2021", 18), ("Am Stichtag", 24)]):
+    for c, (k, b) in enumerate([("Nr.", 6), ("Angebot", 34), ("Vorsprung ab", 18), ("Aufgeholt am", 14), ("Von", 16), ("Monate Vorsprung seit 2021", 18), ("Am Stichtag", 24)]):
         vo.write(0, c, k, kopf)
         vo.set_column(c, c, b, text)
     n = len(spuren) + 1
@@ -51,9 +51,9 @@ def main():
         vo.write(r, 4, NAMEN[w] if w else "", text)
         ende = min(b or stichtag, stichtag)
         vo.write_formula(r, 5, f'=IF(C{r+1}>Überblick!$B$4,0,ROUND((MIN(IF(D{r+1}="",Überblick!$B$4,D{r+1}),Überblick!$B$4)-C{r+1})/30.4375,0))', zahl, round((ende - v).days / 30.4375))
-        zustand = "nur Consorsbank" if b is None else "aufgeholt"
-        vo.write_formula(r, 6, f'=IF(C{r+1}>Überblick!$B$4,"noch nicht gestartet",IF(OR(D{r+1}="",D{r+1}>Überblick!$B$4),"nur Consorsbank","aufgeholt"))', text, zustand)
-    vo.conditional_format(1, 0, n - 1, 6, {"type": "formula", "criteria": '=$G2="nur Consorsbank"', "format": blau})
+        zustand = "Vorsprung" if b is None else "aufgeholt"
+        vo.write_formula(r, 6, f'=IF(C{r+1}>Überblick!$B$4,"noch nicht gestartet",IF(OR(D{r+1}="",D{r+1}>Überblick!$B$4),"Vorsprung","aufgeholt"))', text, zustand)
+    vo.conditional_format(1, 0, n - 1, 6, {"type": "formula", "criteria": '=$G2="Vorsprung"', "format": blau})
     vo.freeze_panes(1, 2)
 
     # overview
@@ -98,6 +98,7 @@ def main():
     hinweise = [
         "Ein Datum ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Ist nur der Monat bekannt, steht der Monatserste.",
         "1. Januar 2021 ist der Beginn der Messung. Die 14 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
+        "Vorsprung heißt, dass weder Trade Republic noch Scalable das Angebot hat. comdirect oder ING können es haben. Das zeigt das Blatt Register.",
         "Festgeld ist ab September 2022 sicher belegt. Gab es das schon Anfang 2021, waren es 15 Vorsprünge und 10 davon sind aufgeholt.",
         "Unabhängige Arbeitsprobe von Julius Petersen, Stand 29.12.2026. Keine Verbindung zu den genannten Anbietern, keine Anlageberatung.",
     ]
@@ -106,7 +107,7 @@ def main():
         ue.set_row(r, 28)
 
     # register
-    spalten = [("Nr.", 6), ("Angebot", 32), ("Anbieter", 15), ("Status", 12), ("Seit", 13), ("Schon vor 2021", 12), ("Sicherheit", 11), ("Notiz", 70), ("Quelle", 46), ("Zweite Quelle", 46)]
+    spalten = [("Nr.", 6), ("Angebot", 32), ("Anbieter", 15), ("Status", 12), ("Seit", 13), ("Schon vor 2021", 12), ("Sicherheit", 11), ("Notiz", 70), ("Quelle", 46), ("Zweite Quelle", 46), ("Zweimal geprüft", 11)]
     for c, (k, b) in enumerate(spalten):
         re_.write(0, c, k, kopf)
         re_.set_column(c, c, b, text)
@@ -117,6 +118,7 @@ def main():
         for c, q in ((8, x.get("quelle")), (9, x.get("quelle_2"))):
             if q:
                 re_.write_url(r, c, q, link, q)
+        re_.write_string(r, 10, "ja" if x.get("geprueft") == "ja" else "nein", text)
     re_.autofilter(0, 0, len(d["register"]), len(spalten) - 1)
     re_.freeze_panes(1, 2)
 

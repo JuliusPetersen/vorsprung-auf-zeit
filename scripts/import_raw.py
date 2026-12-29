@@ -1,8 +1,8 @@
 """One-off import: turns the raw research cells into data/register.csv.
 
 Raw cells hold copied evidence and stay in .cache (not in the repo). The register keeps
-only our own short note, the date and the link. Corrections made while checking the
-sources by hand sit in KORREKTUREN, each with the reason.
+only our own short note, the date and the link. Corrections made while comparing
+entries with their sources sit in data/korrekturen.json, each with the reason.
 Usage: python3 scripts/import_raw.py
 """
 import csv, json, pathlib

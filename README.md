@@ -7,9 +7,9 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 ## Ergebnis, Stand 29. Dezember 2026
 
 - Am 1. Januar 2021 hatte die Consorsbank mindestens 14 Angebote, die keiner der beiden Neobroker hatte. 9 davon sind aufgeholt. Mit drei neuen sind es heute 8.
-- 2026 war das schnellste Jahr mit vier verlorenen Vorsprüngen.
-- Von den 8 haben comdirect und ING je vier auch. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing.
-- Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen.
+- 2026 sind vier Vorsprünge weggefallen, Festgeld mitgezählt. So viele waren es in keinem Jahr davor.
+- Von den 8 haben comdirect und ING je vier auch. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
+- Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen und eins teilweise.
 
 ## Für wen
 
@@ -22,7 +22,7 @@ Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettb
 | `data/codebuch.md` | Liste der Angebote und Regeln. Steht im ersten Commit, vor der Datensammlung. Abweichungen sind am Ende vermerkt |
 | `data/register.csv` | 155 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
 | `data/meldungen.csv` | 24 weitere Starts und Ankündigungen |
-| `data/korrekturen.json` | Korrekturen von Hand, jede mit Grund |
+| `data/korrekturen.json` | Korrekturen nach dem Abgleich mit den Quellen, jede mit Grund |
 | `scripts/build_data.py` | rechnet aus den Tabellen `public/data.json` |
 | `scripts/build_xlsx.py`, `scripts/build_pptx.cjs` | Excel mit Formeln und zwei Folien aus denselben Daten |
 | `scripts/check_links.py` | prüft alle Links |
@@ -46,6 +46,10 @@ Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen i
 - **Teilweise zählt nicht als gleichgezogen.** Sonst sähe die Consorsbank schlechter aus, als sie ist.
 - **Unklar bleibt unklar.** Wo ich keinen klaren Beleg gefunden habe, steht das so da.
 - **Keine Bewertung der Qualität.** Dafür bräuchte es Kundendaten.
+
+## Wie die Belege entstanden sind
+
+Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 76 der 155 Angaben wurden ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 14 früheren und die 8 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind.
 
 ## Noch nicht geprüft
 
