@@ -2,6 +2,8 @@
 
 Welche Angebote der Consorsbank haben Trade Republic und Scalable noch nicht, und wie lange hat so ein Vorsprung bisher gehalten? Die Seite zeigt das mit Datum und Quelle und schreibt daraus den Absatz zum Wettbewerb für die nächste Vorstandssitzung.
 
+**Zur Seite:** https://vorsprung-auf-zeit.bot-pulse.workers.dev
+
 Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-petersen-is). Unabhängig, ohne Verbindung zu BNP Paribas, der Consorsbank oder den verglichenen Anbietern. Keine Anlageberatung.
 
 ## Ergebnis, Stand 29. Dezember 2026

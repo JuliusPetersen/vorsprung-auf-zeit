@@ -195,7 +195,7 @@ select, input[type=search], input[type=date], input[type=number], input[type=tex
 #tipp p { margin-top: .3rem; } #tipp p:first-child { margin-top: 0; }
 
 @media (max-width: 60rem) {
-  :root { --name: 12.5rem; --ende: 11.5rem; }
+  :root { --name: 12.5rem; --ende: 14.5rem; }
   .vorschlaege { grid-template-columns: 1fr; }
   .vorschlaege li { display: block; max-width: 42em; }
   .vorschlaege li > * + * { margin-top: .5rem; }
