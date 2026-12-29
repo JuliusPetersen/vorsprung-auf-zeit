@@ -1,5 +1,5 @@
 import {
-  NAMEN, BLOECKE, absatz, bewegungen, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
+  NAMEN, BLOECKE, absatz, aktienrechnung, bewegungen, eintragsfehler, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
 } from "./logic.js";
 
 const $ = (s) => document.querySelector(s);
@@ -32,6 +32,7 @@ function start(data) {
   zeichneTabelle($("#restliste tbody"), ergebnis.vorsprung_heute, ["trade_republic", "scalable", "comdirect", "ing"]);
   zeichneGegenrichtung();
   verdrahteRegister();
+  verdrahteRechnung();
   verdrahteSitzung();
 
   // ---- lanes ----
@@ -147,9 +148,47 @@ function start(data) {
     $("#f-text").focus({ preventScroll: true });
   }
 
+  // ---- free share calculator ----
+  function verdrahteRechnung() {
+    const felder = Object.fromEntries(["kosten", "orders", "preis", "bleiben", "abholen"].map((k) => [k, $(`#r-${k}`)]));
+    const euro = (n) => `${Math.round(n).toLocaleString("de-DE")} Euro`;
+    const setze = (id, text) => { $(id).textContent = text; };
+    const zeige = () => {
+      const werte = Object.fromEntries(Object.entries(felder).map(([k, f]) => [k, f.valueAsNumber]));
+      const gut = Object.entries(felder).every(([k, f]) => Number.isFinite(werte[k]) && werte[k] >= Number(f.min) && werte[k] <= Number(f.max));
+      if (!gut) {
+        for (const id of ["k1", "k2", "m1", "m2", "w1", "w2"]) setze(`#r-${id}`, "");
+        setze("#r-satz1", "Bitte alle fünf Felder ausfüllen, die Anteile mit Zahlen von 0 bis 100.");
+        setze("#r-satz2", "");
+        return;
+      }
+      const r = aktienrechnung(werte);
+      for (const [i, v] of [r.sofort, r.spaeter].entries()) {
+        setze(`#r-k${i + 1}`, euro(v.kosten));
+        setze(`#r-m${i + 1}`, v.monate === null ? "gar nicht" : `${v.monate} Monaten`);
+        setze(`#r-w${i + 1}`, euro(v.nach5));
+      }
+      setze("#r-satz1", r.noetig3 === null || r.noetig3 > 100
+        ? "Wird die Aktie sofort gebucht, ist sie nach drei Jahren nicht bezahlt, auch wenn alle Kunden weiter handeln."
+        : `Wird die Aktie sofort gebucht, müssen ${r.noetig3} von 100 Kunden weiter handeln, damit sie nach drei Jahren bezahlt ist.`);
+      setze("#r-satz2", r.mindestens === null
+        ? "Mit diesen Zahlen bringt nach fünf Jahren keine der beiden Varianten Geld."
+        : r.mindestens === 0 ? "Sofort gebucht bringt die Aktion nach fünf Jahren kein Geld, später gebucht schon."
+          : `Später gebucht bringt die Aktion nach fünf Jahren mehr, solange mindestens ${r.mindestens} Prozent so viele Depots zustande kommen.`);
+    };
+    for (const f of Object.values(felder)) f.addEventListener("input", zeige);
+    zeige();
+  }
+
   // ---- briefing ----
   function verdrahteSitzung() {
     const feld = $("#seit"), blatt = $("#absatz"), knopf = $("#kopieren"), meldung = $("#kopiert");
+    const jetzt = new Date();
+    const lokal = `${jetzt.getFullYear()}-${String(jetzt.getMonth() + 1).padStart(2, "0")}-${String(jetzt.getDate()).padStart(2, "0")}`;
+    const heute = lokal > ergebnis.stichtag ? lokal : ergebnis.stichtag;
+    let ergaenzt = ladeEigene(heute);
+    feld.max = heute;
+    verdrahteEintrag();
     const zeige = () => {
       meldung.textContent = "";
       const seit = feld.value;
@@ -159,10 +198,10 @@ function start(data) {
         blatt.replaceChildren(el("p", {}, `Bitte ein Datum zwischen ${datumText(feld.min)} und ${datumText(feld.max)} wählen.`));
         return;
       }
-      const b = bewegungen(data, seit);
+      const b = bewegungen(data, seit, ergaenzt);
       blatt.replaceChildren(
         el("h3", {}, `Wettbewerb seit dem ${datumText(seit)}`),
-        el("p", { class: "klein" }, `Stand ${datumText(ergebnis.stichtag)}`),
+        el("p", { class: "klein" }, `Stand des Registers ${datumText(ergebnis.stichtag)}`),
         el("p", {}, kurzfassung(data, seit, b)),
         ...BLOECKE.filter(([k]) => b[k].length).flatMap(([k, titel]) => [
           el("h4", {}, titel),
@@ -173,7 +212,7 @@ function start(data) {
     feld.addEventListener("input", zeige);
     document.querySelectorAll("[data-seit]").forEach((k) => k.addEventListener("click", () => { feld.value = k.dataset.seit; zeige(); }));
     knopf.addEventListener("click", async () => {
-      const text = absatz(data, feld.value, { quellen: $("#mitquellen").checked });
+      const text = absatz(data, feld.value, { quellen: $("#mitquellen").checked, ergaenzt });
       try {
         await navigator.clipboard.writeText(text);
         meldung.textContent = "Kopiert.";
@@ -184,7 +223,45 @@ function start(data) {
       }
     });
     zeige();
+
+    function verdrahteEintrag() {
+      const datum = $("#e-datum"), wer = $("#e-anbieter"), text = $("#e-text"), url = $("#e-quelle"), hinweis = $("#e-meldung");
+      for (const [k, v] of Object.entries(NAMEN)) wer.append(el("option", { value: k }, v));
+      datum.max = datum.value = heute;
+      $("#eintrag").addEventListener("submit", (ereignis) => {
+        ereignis.preventDefault();
+        const neu = { datum: datum.value, anbieter: wer.value, text: text.value.trim(), quelle: url.value.trim() };
+        const fehler = eintragsfehler(neu, heute);
+        if (fehler) { hinweis.textContent = fehler; return; }
+        ergaenzt = [...ergaenzt, neu];
+        text.value = url.value = "";
+        hinweis.textContent = neu.datum <= feld.value ? "Ergänzt. Der Punkt liegt vor dem gewählten Sitzungsdatum und steht darum nicht im Absatz." : "Ergänzt. Der Punkt steht jetzt im Absatz.";
+        speichere();
+      });
+      zeichneEigene();
+    }
+    function speichere() {
+      try { localStorage.setItem(SPEICHER, JSON.stringify(ergaenzt)); } catch { $("#e-meldung").textContent += " Der Browser speichert ihn nicht, er ist nach dem Schließen weg."; }
+      zeichneEigene();
+      zeige();
+    }
+    function zeichneEigene() {
+      $("#eigene").replaceChildren(...ergaenzt.map((e) => {
+        const weg = el("button", { type: "button", "aria-label": `${e.text} entfernen` }, "Entfernen");
+        weg.addEventListener("click", () => { ergaenzt = ergaenzt.filter((x) => x !== e); $("#e-meldung").textContent = "Entfernt."; speichere(); });
+        return el("li", {}, el("span", {}, `${datumText(e.datum)}, ${NAMEN[e.anbieter]}: ${e.text}`), weg);
+      }));
+    }
   }
+}
+
+// ---- the reader's own entries, kept in this browser only ----
+const SPEICHER = "vorsprung-eigene-punkte";
+function ladeEigene(heute) {
+  try {
+    const liste = JSON.parse(localStorage.getItem(SPEICHER) ?? "[]");
+    return Array.isArray(liste) ? liste.filter((e) => !eintragsfehler(e, heute)) : [];
+  } catch { return []; }
 }
 
 // ---- tooltip, for mouse and keyboard ----

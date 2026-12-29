@@ -1,5 +1,7 @@
-"""Write public/downloads/vorsprung-register.xlsx from public/data.json. Formulas stay live, cached values are included."""
+"""Write public/downloads/vorsprung-register.xlsx from public/data.json and data/abdeckung.csv. Formulas stay live, cached values are included."""
+import csv
 import json
+import math
 from datetime import date, datetime
 from pathlib import Path
 
@@ -14,6 +16,63 @@ STATUS = {"angekuendigt": "angekündigt"}
 def erster_tag(d):
     j, m, t = (d.split("-") + ["1", "1"])[:3]
     return date(int(j), int(m), int(t))
+
+
+def rechnung(ws, F):
+    """The three limits from the proposals. Same maths as aktienrechnung() and grenze() in public/logic.js."""
+    ws.set_column(0, 0, 66, F["text"])
+    ws.set_column(1, 2, 22, F["text"])
+    ws.set_column(3, 3, 70, F["text"])
+    auf = lambda x: math.ceil(x - 1e-9)
+    ws.write(0, 0, "Rechnung zu den drei Vorschlägen", F["titel"])
+    ws.write(1, 0, "Gelbe Felder sind Eingaben. Eigene Zahlen einsetzen, der Rest rechnet sich neu.", F["klein"])
+
+    ws.write_row(3, 0, ["1. Apple-Aktie sofort oder erst nach dem Rabattjahr", "Wert", "", "Herkunft"], F["kopf"])
+    k, o, p0, m0, p1, bl, ho = 300, 18, 0.95, 13, 9.95, 50, 70
+    for r, (t, w, q) in enumerate([
+        ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie laut Computerbild, knapp 300 Euro."),
+        ("Orders je Kunde im Jahr", o, "Öffentlich. 33,8 Mio. Trades 2025 auf 1,84 Mio. Depots. Vieltrader ziehen den Schnitt hoch."),
+        ("Gebühr je Order im Rabattjahr in Euro", p0, "Öffentlich. Neukundenpreis über Tradegate."),
+        ("Dauer des Rabatts in Monaten", m0, "Öffentlich. Eröffnungsmonat und zwölf Monate danach."),
+        ("Gebühr je Order danach in Euro", p1, "Öffentlich. Mindestpreis im Standard. Manche ETFs und Derivate kosten nichts, große Orders mehr."),
+        ("Von 100 neuen Kunden handeln nach dem Rabattjahr weiter", bl, "Annahme. Durch die interne Zahl ersetzen."),
+        ("Von 100 neuen Kunden holen die spätere Aktie ab", ho, "Annahme. Manche bleiben nur bis zur Buchung."),
+    ], 4):
+        ws.write(r, 0, t, F["text"]); ws.write_number(r, 1, w, F["ein"]); ws.write(r, 3, q, F["klein"])
+    ws.write_row(12, 0, ["Ergebnis je neuem Depot", "Aktie sofort", "Aktie nach dem Rabatt", ""], F["kopf"])
+    rab, danach, k2 = o / 12 * p0 * m0, bl / 100 * o / 12 * p1, k * max(bl, ho) / 100
+    mon = lambda x: m0 if x <= rab else auf(m0 + (x - rab) / danach)
+    fuenf = lambda x: rab + danach * (60 - m0) - x
+    ws.write(13, 0, "Kosten in Euro", F["text"])
+    ws.write_formula(13, 1, "=B5", F["geld"], k)
+    ws.write_formula(13, 2, "=B5*MAX(B10,B11)/100", F["geld"], k2)
+    ws.write(14, 0, "Gebühren im Rabattjahr in Euro", F["text"])
+    ws.write(15, 0, "Gebühren je Monat danach in Euro", F["text"])
+    ws.write(16, 0, "Bezahlt nach so vielen Monaten", F["fett"])
+    ws.write(17, 0, "Übrig nach fünf Jahren in Euro", F["fett"])
+    for c, s, x in ((1, "B", k), (2, "C", k2)):
+        ws.write_formula(14, c, "=$B$6/12*$B$7*$B$8", F["geld"], rab)
+        ws.write_formula(15, c, "=$B$10/100*$B$6/12*$B$9", F["geld"], danach)
+        ws.write_formula(16, c, f'=IF({s}14<={s}15,$B$8,IF({s}16>0,ROUNDUP(ROUND($B$8+({s}14-{s}15)/{s}16,6),0),"nie"))', F["erg"], mon(x))
+        ws.write_formula(17, c, f"=ROUND({s}15+{s}16*(60-$B$8)-{s}14,2)", F["erg"], round(fuenf(x), 2))
+    ws.write(18, 0, "Von 100 müssen weiter handeln, damit die sofortige Aktie nach drei Jahren bezahlt ist", F["fett"])
+    ws.write_formula(18, 1, '=IF(B6*B9>0,MAX(0,ROUNDUP(ROUND((B14-B15)/(B6/12*B9*(36-B8))*100,6),0)),"nie")', F["erg"], auf((k - rab) / (o / 12 * p1 * (36 - m0)) * 100))
+    ws.write(19, 0, "Grenze: So viel Prozent der Depots reichen, damit die spätere Aktie gleich viel bringt", F["fett"])
+    ws.write_formula(19, 1, '=IF(C18>0,MAX(0,ROUNDUP(ROUND(B18/C18*100,6),0)),"keine")', F["erg"], auf(fuenf(k) / fuenf(k2) * 100))
+
+    ws.write_row(21, 0, ["2. Fachleute am Telefon für Riester-Umzüge", "Wert", "", "Herkunft"], F["kopf"])
+    ws.write(22, 0, "Kosten je Gespräch in Euro", F["text"]); ws.write_number(22, 1, 25, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
+    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme. Hängt vom Guthaben im Vertrag ab.", F["klein"])
+    ws.write(24, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
+    ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(25 / 200 * 100))
+
+    ws.write_row(26, 0, ["3. Girokonto, wenn der Orderpreis steigt", "Wert", "", "Herkunft"], F["kopf"])
+    ws.write(27, 0, "Kosten je Girokonto im Jahr in Euro", F["text"]); ws.write_number(27, 1, 20, F["ein"]); ws.write(27, 3, "Annahme.", F["klein"])
+    ws.write(28, 0, "Gebühren eines Kunden, der weiter handelt, im Jahr in Euro", F["text"])
+    ws.write_formula(28, 1, "=B6*B9", F["geld"], o * p1); ws.write(28, 3, "Orders mal Gebühr aus Teil 1.", F["klein"])
+    ws.write(29, 0, "Grenze: So viele von 100 neuen Kontokunden müssen zusätzlich bleiben", F["fett"])
+    ws.write_formula(29, 1, '=IF(B29>0,ROUNDUP(ROUND(B28/B29*100,6),0),"keine")', F["erg"], auf(20 / (o * p1) * 100))
+    ws.write(31, 0, "Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
 
 
 def main():
@@ -34,8 +93,8 @@ def main():
     link, klein = f(font_color="#1558B0", underline=1), f(font_color="#4A5873", text_wrap=True)
     blau = f(bg_color="#DCE9FB")
 
-    ue, vo, re_, me = (wb.add_worksheet(n) for n in ("Überblick", "Vorsprünge", "Register", "Meldungen"))
-    for ws in (ue, vo, re_, me):
+    ue, vo, ra, re_, me, ab = (wb.add_worksheet(n) for n in ("Überblick", "Vorsprünge", "Rechnung", "Register", "Meldungen", "Abdeckung"))
+    for ws in (ue, vo, ra, re_, me, ab):
         ws.hide_gridlines(2)
 
     # leads, the sheet all formulas read from
@@ -106,6 +165,10 @@ def main():
         ue.merge_range(r, 0, r, 3, t, klein)
         ue.set_row(r, 28)
 
+    rechnung(ra, dict(titel=titel, text=text, fett=fett, kopf=kopf, klein=klein, zahl=zahl,
+                      ein=f(num_format="0.##", align="left", font_color="#0000FF", bg_color="#FFF9DB", border=1, border_color="#C9D5E6"),
+                      geld=f(num_format="#,##0.00", align="left"), erg=f(bold=True, num_format="#,##0", align="left")))
+
     # register
     spalten = [("Nr.", 6), ("Angebot", 32), ("Anbieter", 15), ("Status", 12), ("Seit", 13), ("Schon vor 2021", 12), ("Sicherheit", 11), ("Notiz", 70), ("Quelle", 46), ("Zweite Quelle", 46), ("Zweimal geprüft", 11)]
     for c, (k, b) in enumerate(spalten):
@@ -133,7 +196,17 @@ def main():
             me.write_url(r, 5, x["quelle"], link, x["quelle"])
     me.autofilter(0, 0, len(d["meldungen"]), 5)
     me.freeze_panes(1, 0)
-    for ws in (ue, vo, re_, me):
+    for c, (k, b) in enumerate([("Fundort", 28), ("Eintrag bei der Consorsbank", 40), ("Zählt zu", 10), ("Angebot in der Liste", 34), ("Grund oder Hinweis", 60)]):
+        ab.write(0, c, k, kopf)
+        ab.set_column(c, c, b, text)
+    with open(ROOT / "data/abdeckung.csv", newline="") as datei:
+        eintraege = list(csv.DictReader(datei))
+    for r, x in enumerate(eintraege, 1):
+        for c, w in enumerate([x["ort"], x["eintrag"], x["zaehlt_zu"] or "zählt nicht", name.get(x["zaehlt_zu"], ""), x["grund"]]):
+            ab.write_string(r, c, w, umbruch if c == 4 else text)
+    ab.autofilter(0, 0, len(eintraege), 4)
+    ab.freeze_panes(1, 0)
+    for ws in (ue, vo, ra, re_, me, ab):
         ws.set_landscape(); ws.set_paper(9); ws.fit_to_pages(1, 0)
     wb.close()
     print(ZIEL.name, ZIEL.stat().st_size)

@@ -40,8 +40,17 @@ export function istDatum(s) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 
-/** Everything that happened after `seit`, sorted into the blocks of the briefing. */
-export function bewegungen(data, seit) {
+/** What is wrong with an entry typed in by the reader? Empty string when it is fine. */
+export function eintragsfehler(e, heute) {
+  if (!istDatum(e?.datum) || e.datum < "2021-01-01" || e.datum > heute) return `Bitte ein Datum zwischen 1. Januar 2021 und ${datumText(heute)} wählen.`;
+  if (!Object.hasOwn(NAMEN, e.anbieter)) return "Bitte einen Anbieter wählen.";
+  if (typeof e.text !== "string" || e.text.trim().length < 3 || e.text.length > 160) return "Bitte 3 bis 160 Zeichen schreiben.";
+  if (e.quelle && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(e.quelle)) return "Der Link muss mit https:// anfangen.";
+  return "";
+}
+
+/** Everything that happened after `seit`, sorted into the blocks of the briefing. `ergaenzt` are the reader's own entries. */
+export function bewegungen(data, seit, ergaenzt = []) {
   const name = Object.fromEntries(data.angebote.map((a) => [a.id, a]));
   const spur = Object.fromEntries(data.spuren.map((s) => [s.id, s]));
   const out = { weg: [], neobroker: [], angekuendigt: [], eigene: [], direktbanken: [] };
@@ -56,7 +65,7 @@ export function bewegungen(data, seit) {
     else if (spur[r.id]?.bis === ersterTag(r.datum) && spur[r.id].wer === r.anbieter) out.weg.push(e);
     else out.neobroker.push(e);
   }
-  for (const m of data.meldungen) {
+  for (const m of [...data.meldungen, ...ergaenzt]) {
     if (ersterTag(m.datum) <= seit) continue;
     const e = eintrag(m, m.text);
     if (m.anbieter === "consorsbank") out.eigene.push(m.art === "ankuendigung" ? { ...e, text: `${m.text} (angekündigt)` } : e);
@@ -77,6 +86,7 @@ export const BLOECKE = [
 ];
 
 export function kurzfassung(data, seit, b) {
+  if (seit >= data.ergebnis.stichtag) return `Das Register endet am ${datumText(data.ergebnis.stichtag)}. Danach stehen hier nur Punkte, die selbst ergänzt wurden.`;
   const heute = vorsprungAm(data.spuren, data.ergebnis.stichtag).length;
   const damals = vorsprungAm(data.spuren, seit).length;
   const weg = b.weg.length === 0 ? "Seitdem ist kein Vorsprung weggefallen."
@@ -89,9 +99,9 @@ export function kurzfassung(data, seit, b) {
 }
 
 /** Plain text for a board paper. */
-export function absatz(data, seit, { quellen = true } = {}) {
-  const b = bewegungen(data, seit);
-  const zeilen = [`Wettbewerb seit dem ${datumText(seit)}`, `Stand ${datumText(data.ergebnis.stichtag)}`, "", kurzfassung(data, seit, b)];
+export function absatz(data, seit, { quellen = true, ergaenzt = [] } = {}) {
+  const b = bewegungen(data, seit, ergaenzt);
+  const zeilen = [`Wettbewerb seit dem ${datumText(seit)}`, `Stand des Registers ${datumText(data.ergebnis.stichtag)}`, "", kurzfassung(data, seit, b)];
   for (const [k, titel] of BLOECKE) {
     if (!b[k].length) continue;
     zeilen.push("", titel);
@@ -102,3 +112,34 @@ export function absatz(data, seit, { quellen = true } = {}) {
   }
   return zeilen.join("\n");
 }
+
+/** New customers pay the discount price in the opening month and the twelve months after it. */
+export const RABATTMONATE = 13;
+export const RABATTPREIS = 0.95;
+
+/**
+ * Order fees against the cost of the free share, per new account.
+ * kosten: euros per share, orders: per customer and year, preis: fee per order after the discount,
+ * bleiben: of 100 new customers, how many keep trading, abholen: how many collect the share if it is booked after the discount.
+ */
+export function aktienrechnung({ kosten, orders, preis, bleiben, abholen }) {
+  const rabatt = (orders / 12) * RABATTPREIS * RABATTMONATE;
+  const danach = (bleiben / 100) * (orders / 12) * preis;
+  const nachJahren = (jahre, k) => rabatt + danach * (jahre * 12 - RABATTMONATE) - k;
+  const variante = (k) => ({
+    kosten: k,
+    monate: k <= rabatt ? RABATTMONATE : danach > 0 ? Math.ceil(RABATTMONATE + (k - rabatt) / danach - 1e-9) : null,
+    nach5: nachJahren(5, k),
+  });
+  const sofort = variante(kosten), spaeter = variante((kosten * Math.max(bleiben, abholen)) / 100);
+  return {
+    sofort, spaeter,
+    // of 100 customers, how many have to keep trading so that a share booked at once is paid after three years
+    noetig3: orders * preis > 0 ? Math.max(0, Math.ceil(((kosten - rabatt) / ((orders / 12) * preis * (36 - RABATTMONATE))) * 100 - 1e-9)) : null,
+    // with the later booking, how many new accounts per 100 of today are enough for the same result after five years
+    mindestens: spaeter.nach5 > 0 ? Math.max(0, Math.ceil((sofort.nach5 / spaeter.nach5) * 100 - 1e-9)) : null,
+  };
+}
+
+/** How many of 100 have to react so that `kosten` per head pay off at `wert` per success. */
+export const grenze = (kosten, wert) => Math.ceil((kosten / wert) * 100 - 1e-9);

@@ -98,13 +98,24 @@ tr.allein th { font-weight: 700; }
 .filter { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; margin-top: 1.4rem; font-size: .92rem; }
 .filter label { display: grid; gap: .2rem; color: var(--tinte-2); }
 .filter p { color: var(--tinte-2); }
-select, input[type=search], input[type=date] { font: inherit; font-size: 1rem; color: var(--tinte); background: var(--blatt); border: 1px solid #7f8fa9; border-radius: 6px; padding: .5rem .65rem; min-height: 2.75rem; }
+select, input[type=search], input[type=date], input[type=number], input[type=text], input[type=url] { font: inherit; font-size: 1rem; color: var(--tinte); background: var(--blatt); border: 1px solid #7f8fa9; border-radius: 6px; padding: .5rem .65rem; min-height: 2.75rem; }
 
 /* proposal */
 .vorschlaege { list-style: none; counter-reset: v; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
 .vorschlaege li { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: .7rem; align-content: start; }
-.pruefen { font-size: .97rem; color: var(--tinte-2); }
-.pruefen strong { color: var(--tinte); font-weight: 620; }
+.versuch { margin: 0; padding: 1rem 1.1rem; background: var(--bahn); border-radius: 6px; font-size: .97rem; align-self: stretch; }
+.versuch dt { font-weight: 620; }
+.versuch dt:not(:first-child) { margin-top: .6rem; }
+.versuch dd { margin: 0; }
+.rechnung { margin-top: 2.75rem; }
+.rechner { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 1.5rem 3.5rem; margin-top: 1.25rem; align-items: start; }
+.eingaben { display: grid; grid-template-columns: 1fr 7rem; gap: .15rem 1rem; align-items: center; }
+.eingaben p { grid-column: 1 / -1; font-size: .9rem; color: var(--tinte-2); margin-bottom: .8rem; }
+.eingaben input { width: 100%; text-align: right; }
+.ausgabe table { width: 100%; }
+.ausgabe td, .ausgabe thead th { text-align: right; }
+.ausgabe tbody td { font-size: 1.2rem; font-weight: 640; white-space: nowrap; }
+.ausgabe p { margin-top: .9rem; max-width: 40em; }
 .vorschlaege li div > * + * { margin-top: .6rem; }
 .dagegen { margin-top: 2.25rem; max-width: 46em; }
 .dagegen p { margin-top: .5rem; }
@@ -125,6 +136,16 @@ select, input[type=search], input[type=date] { font: inherit; font-size: 1rem; c
 .schnell button { font: inherit; font-size: .92rem; color: #fff; background: transparent; border: 1px solid #7f93bb; border-radius: 6px; padding: .5rem .75rem; min-height: 2.75rem; cursor: pointer; }
 .schnell button:hover { background: #26385f; }
 .sitzung .haken { display: flex; gap: .6rem; align-items: center; }
+.ergaenzen { margin-top: 1.5rem; border-block: 1px solid #7f93bb; }
+.ergaenzen summary { padding-block: .75rem; font-weight: 620; cursor: pointer; }
+.ergaenzen a { color: #a9cdfb; }
+.ergaenzen p { font-size: .95rem; }
+.ergaenzen > p:last-child { margin-bottom: 1rem; }
+.sitzung .ergaenzen label { margin-top: .8rem; }
+.ergaenzen :is(input, select) { margin-top: .3rem; width: 100%; max-width: none; border-color: #fff; }
+#eigene { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; font-size: .95rem; }
+#eigene li { display: flex; gap: 1rem; justify-content: space-between; align-items: center; overflow-wrap: anywhere; }
+#eigene button { font: inherit; color: #fff; background: transparent; border: 1px solid #7f93bb; border-radius: 6px; padding: .35rem .6rem; min-height: 2.75rem; cursor: pointer; }
 .haken input { width: 1.2rem; height: 1.2rem; accent-color: var(--vorn); }
 .sitzung .knopf { margin-top: 1.1rem; background: #fff; color: var(--tinte); border-color: #fff; }
 .sitzung .knopf:hover { background: #dfe8f4; }
@@ -154,7 +175,7 @@ select, input[type=search], input[type=date] { font: inherit; font-size: 1rem; c
   .vorschlaege { grid-template-columns: 1fr; }
   .vorschlaege li { display: block; max-width: 42em; }
   .vorschlaege li > * + * { margin-top: .5rem; }
-  .zwei { grid-template-columns: 1fr; }
+  .zwei, .rechner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
   .schieben { display: block; margin: 1.2rem 0 -.8rem; font-size: .9rem; }

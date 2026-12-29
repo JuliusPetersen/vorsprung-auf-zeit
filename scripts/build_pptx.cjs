@@ -68,23 +68,23 @@ function folie1() {
 
 function folie2() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText("Vorschlag: UpTrade nach der Apple-Aktion prüfen, Fachleute zur Altersvorsorge ans Telefon holen", { placeholder: "title" });
+  s.addText("Vorschlag: die Apple-Aktie erst nach 13 Monaten buchen, Fachleute am Telefon zuerst für Riester-Umzüge", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["Nach der Apple-Aktion entscheiden, wie es mit UpTrade weitergeht", "Eine Apple-Aktie kostet rund 300 Euro. Nur über die Gebühr von 1,5 Prozent braucht es dafür rund 20.000 Euro Prämien je Kunde. Andere Einnahmen sind nicht gerechnet.", "Wie viele neue Kunden starten einen zweiten UpTrade ohne Geschenk? Unter einem Viertel nicht wiederholen."],
-    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic plant das für Kunden der Vermögensverwaltung. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welchen Anteil der Fragen darf der Service ohne Anlageberatung beantworten? Unter der Hälfte lassen oder Beratung anbieten."],
-    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben vergleichbare Depotkunden mit Girokonto länger? Unter fünf Prozentpunkten nach einem Jahr nicht ausbauen."],
+    ["Apple-Aktie erst buchen, wenn Kunden bleiben", "Eine Aktie kostet rund 300 Euro. Handelt die Hälfte der Kunden nach dem Rabattjahr weiter, ist sie nach 51 Monaten bezahlt, bei späterer Buchung nach 39.", "Beide Varianten per Zufall zeigen. Kommen mit der späteren Aktie weniger als 44 Prozent so viele Depots, bleibt es bei der sofortigen."],
+    ["Fachleute am Telefon zuerst für Riester-Umzüge", "Trade Republic plant das für 0,30 Prozent im Jahr. Bei 1.800 Euro sind das 5,40 Euro. Bezahlen lässt es sich nur mit größeren Guthaben.", "Der Hälfte einen Rückruf anbieten. Bringen 100 Gespräche weniger als 13 zusätzliche Umzüge, wieder lassen."],
+    ["Girokonto anbieten, wenn der Orderpreis steigt", "Drei der zehn Vorsprünge gibt es nur mit Girokonto. Das hat etwa jeder fünfte Kunde. Nach dem Rabattjahr steigt der Orderpreis von 0,95 auf 9,95 Euro.", "Der Hälfte das Konto anbieten. Bleiben von 100 neuen Kontokunden weniger als 12 zusätzlich, nicht ausbauen."],
   ];
-  s.addTable([["Entscheidung", "Warum", "Vorher intern prüfen, Grenze als Annahme"].map(kopf),
-    ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 15 } })))],
-  { x: 0.6, y: 1.65, w: 12.1, colW: [3.3, 4.5, 4.3], rowH: [0.45, 1.0, 1.3, 0.75], margin: [0.1, 0.14, 0.1, 0.14], valign: "top", border: { type: "solid", pt: 0.75, color: "C9D5E6" }, objectName: "Entscheidungen" });
+  s.addTable([["Entscheidung", "Warum", "Versuch und Grenze"].map(kopf),
+    ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 14 } })))],
+  { x: 0.6, y: 1.65, w: 12.1, colW: [2.9, 4.7, 4.5], rowH: [0.42, 1.05, 1.05, 1.05], margin: [0.1, 0.14, 0.1, 0.14], valign: "top", border: { type: "solid", pt: 0.75, color: "C9D5E6" }, objectName: "Entscheidungen" });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 5.45, w: 12.1, h: 1.15, fill: { color: C.background2 }, objectName: "Fläche Gegenargument" });
   txt(s, [
     { text: "Was dagegen spricht  ", options: { bold: true } },
     { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
   s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
-  s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte. Die Grenzwerte sind meine Annahmen und müssten vor der Messung festgelegt werden. Rechnung zu UpTrade: 300 Euro geteilt durch 1,5 Prozent sind 20.000 Euro Prämien. Dazu kommen der Spread, andere Orders und 9,95 Euro, wenn ein Kunde seine Aktien am Ende abgeben muss. Wie oft das passiert, ist von außen nicht zu sehen. Trade Republic hat die Betreuung am 15. Dezember 2026 angekündigt. Der Wert der Aktie stammt aus Computerbild, die Gebühr von der Produktseite.");
+  s.addNotes("Alle drei Vorschläge sind Versuche mit einer Grenze, die vorher feststeht. Die Rechnung steht im Excel-Register im Blatt Rechnung und lässt sich dort mit internen Zahlen füllen. Vorschlag 1: 18 Orders im Jahr sind der Schnitt aus 33,8 Mio. Trades 2025 und 1,84 Mio. Depots. Annahmen sind, dass 50 von 100 Kunden nach dem Rabattjahr weiter handeln und 70 die spätere Aktie abholen. Neue Kunden zahlen im Eröffnungsmonat und zwölf Monate danach 0,95 Euro je Order. Wer im September 2026 anfing, zahlt erst ab Oktober 2027 mindestens 9,95 Euro. Zinsen, Spread und Werbekosten fehlen. Vorschlag 2: 25 Euro je Gespräch und 200 Euro je Umzug sind Annahmen. 1.800 Euro ist die höchste geförderte Einzahlung im Jahr. Vorschlag 3: 0,40 Mio. Girokonten bei 1,90 Mio. Kunden. 18 Orders zu 9,95 Euro sind rund 180 Euro im Jahr, 20 Euro Kosten je Girokonto sind eine Annahme. Im Blick behalten: Beschwerden, Kunden, die bei UpTrade ihre Aktien abgeben mussten, Gespräche, die zur Anlageberatung werden, Ausfälle beim Dispo.");
 }
 
 (async () => {

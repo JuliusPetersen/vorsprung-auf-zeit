@@ -54,9 +54,50 @@ test("lead count before and after matches the lost and new leads in between", ()
   }
 });
 
+test("free share: default case, checked by hand", () => {
+  const r = L.aktienrechnung({ kosten: 300, orders: 18, preis: 9.95, bleiben: 50, abholen: 70 });
+  // 1.5 orders a month: 13 x 1.5 x 0.95 = 18.525, afterwards 0.5 x 1.5 x 9.95 = 7.4625 a month
+  assert.equal(r.sofort.monate, 51); // 13 + 281.475 / 7.4625 = 50.7
+  assert.equal(r.spaeter.kosten, 210);
+  assert.equal(r.spaeter.monate, 39); // 13 + 191.475 / 7.4625 = 38.7
+  assert.equal(r.sofort.nach5.toFixed(2), "69.26");
+  assert.equal(r.spaeter.nach5.toFixed(2), "159.26");
+  assert.equal(r.noetig3, 82);
+  assert.equal(r.mindestens, 44);
+});
+
+test("free share: edge cases stay honest", () => {
+  const basis = { kosten: 300, orders: 18, preis: 9.95, bleiben: 50, abholen: 70 };
+  assert.equal(L.aktienrechnung({ ...basis, bleiben: 0 }).sofort.monate, null);
+  assert.equal(L.aktienrechnung({ ...basis, orders: 0 }).noetig3, null);
+  assert.equal(L.aktienrechnung({ ...basis, kosten: 0 }).sofort.monate, L.RABATTMONATE);
+  assert.ok(L.aktienrechnung({ ...basis, orders: 6 }).noetig3 > 100);
+  assert.equal(L.aktienrechnung({ ...basis, orders: 6 }).mindestens, null);
+  // whoever keeps trading also collects the share
+  assert.equal(L.aktienrechnung({ ...basis, bleiben: 90 }).spaeter.kosten, 270);
+  // paid means paid: the balance is negative one month earlier
+  const { sofort } = L.aktienrechnung(basis);
+  const stand = (m) => 18.525 + 7.4625 * (m - 13) - 300;
+  assert.ok(stand(sofort.monate) >= 0 && stand(sofort.monate - 1) < 0);
+});
+
+test("own entries are checked and land in the right block", () => {
+  const heute = "2027-02-10", gut = { datum: "2027-01-01", anbieter: "scalable", text: "Altersvorsorgedepot gestartet", quelle: "" };
+  assert.equal(L.eintragsfehler(gut, heute), "");
+  for (const falsch of [{ datum: "2027-02-11" }, { datum: "2020-12-31" }, { anbieter: "toString" }, { text: "x" }, { text: "y".repeat(161) }, { quelle: "javascript:alert(1)" }])
+    assert.notEqual(L.eintragsfehler({ ...gut, ...falsch }, heute), "", JSON.stringify(falsch));
+  const b = L.bewegungen(data, "2026-12-30", [gut, { ...gut, anbieter: "consorsbank" }, { ...gut, anbieter: "ing" }]);
+  assert.deepEqual([b.neobroker.length, b.eigene.length, b.direktbanken.length, b.weg.length], [1, 1, 1, 0]);
+  const text = L.absatz(data, "2026-12-30", { ergaenzt: [gut] });
+  assert.match(text, /Das Register endet am 29\. Dezember 2026/);
+  assert.match(text, /- Scalable: Altersvorsorgedepot gestartet, 1\. Januar 2027/);
+  assert.doesNotMatch(text, /Weiterhin gibt es/);
+});
+
 test("text version says so when nothing happened, and can leave out links", () => {
   const leer = L.absatz(data, ergebnis.stichtag);
-  assert.match(leer, /kein Vorsprung weggefallen/);
+  assert.match(leer, /Das Register endet am 29\. Dezember 2026/);
+  assert.match(L.absatz(data, "2026-12-20"), /kein Vorsprung weggefallen/);
   assert.doesNotMatch(leer, /\n- /);
   assert.doesNotMatch(L.absatz(data, "2026-06-30", { quellen: false }), /https?:/);
   assert.match(L.absatz(data, "2026-06-30"), /https?:/);

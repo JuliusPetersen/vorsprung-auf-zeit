@@ -11,9 +11,19 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 - Von den 10 hat comdirect sechs auch, die ING vier. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
 - Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen. Den Orderpreis von rund 1 Euro gibt es nur für Neukunden.
 
+## Vorschläge
+
+Drei Versuche, jeder mit einer Zahl, an der er gemessen wird, und einer Grenze, die vorher feststeht.
+
+1. Die Apple-Aktie zu UpTrade erst nach 13 Monaten buchen, wenn neue Kunden den vollen Orderpreis zahlen.
+2. Fachleute am Telefon zum Altersvorsorgedepot zuerst für Kunden, die einen Riester-Vertrag umziehen.
+3. Das Girokonto in dem Monat anbieten, in dem der Orderpreis steigt.
+
+Die Beträge ohne öffentliche Quelle sind Annahmen und so genannt. Auf der Seite und im Excel-Blatt Rechnung lassen sie sich austauschen.
+
 ## Für wen
 
-Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettbewerb schreiben muss. Heute heißt das, Pressemeldungen und Vergleichsseiten einzeln zu lesen. Die zeigen den Stand, aber nicht die Zeit. Hier wählt man das Datum der letzten Sitzung und kopiert den Absatz mit Quellen. Woran ich den Nutzen messen würde: Zeit bis zum fertigen Absatz und Zahl der Korrekturen durch die Fachabteilung.
+Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettbewerb schreiben muss. Heute heißt das, Pressemeldungen und Vergleichsseiten einzeln zu lesen. Die zeigen den Stand, aber nicht die Zeit. Hier wählt man das Datum der letzten Sitzung und kopiert den Absatz mit Quellen. Was nach dem Stand des Registers passiert, trägt man selbst nach. Es bleibt im eigenen Browser. Woran ich den Nutzen messen würde: Zeit bis zum fertigen Absatz und Zahl der Korrekturen durch die Fachabteilung.
 
 ## Dateien und Skripte
 
@@ -23,6 +33,7 @@ Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettb
 | `data/register.csv` | 165 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
 | `data/meldungen.csv` | 24 weitere Starts und Ankündigungen |
 | `data/korrekturen.json` | Korrekturen nach dem Abgleich mit den Quellen, jede mit Grund |
+| `data/abdeckung.csv` | 99 Einträge aus Menü und Übersichtsseiten der Consorsbank, jeder einem Angebot zugeordnet oder mit Grund weggelassen |
 | `scripts/build_data.py` | rechnet aus den Tabellen `public/data.json` |
 | `scripts/build_xlsx.py`, `scripts/build_pptx.cjs` | Excel mit Formeln und zwei Folien aus denselben Daten |
 | `scripts/check_links.py` | prüft alle Links |
@@ -49,7 +60,7 @@ Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen i
 
 ## Wie die Belege entstanden sind
 
-Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 86 der 165 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 15 früheren und die 10 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Zwei unabhängige Prüfläufe haben danach Fehler gefunden. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin. Und CFD-Handel und Fremdwährungskonto fehlten in der Liste, weil sie nicht im Hauptmenü der Bank stehen.
+Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 158 der 165 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 15 früheren und die 10 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Dabei sind mehrere Fehler aufgefallen, sie stehen in `data/korrekturen.json`. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin. Und CFD-Handel und Fremdwährungskonto fehlten in der Liste, weil sie nicht im Hauptmenü der Bank stehen.
 
 ## Noch nicht geprüft
 

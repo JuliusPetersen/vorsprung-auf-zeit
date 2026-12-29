@@ -1,11 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { aktienrechnung, grenze } from "../public/logic.js";
 
 const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
 const { ergebnis: e, register, spuren, angebote, meldungen } = JSON.parse(lies("data.json"));
 const html = lies("index.html");
 const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+const csv = (p) => readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8").trim().split(/\r?\n/).slice(1)
+  .map((z) => z.match(/("([^"]*)"|[^,]*)(,|$)/g).slice(0, 4).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
 const hat = (s) => assert.ok(text.includes(s), `fehlt im Text: ${s}`);
 const WORT = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"];
 const gross = (w) => w[0].toUpperCase() + w.slice(1);
@@ -46,9 +49,27 @@ test("every counted cell has a source and every link is https", () => {
 });
 
 test("number of double-checked entries is right, and every lead rests on checked ones", () => {
-  hat(`${register.filter((r) => r.geprueft === "ja").length} der ${register.length} Angaben`);
+  const offen = register.filter((r) => r.geprueft !== "ja");
+  hat(`${register.length - offen.length} der ${register.length} Angaben`);
+  hat(`${gross(WORT[offen.length])} ließen sich nicht prüfen, ${WORT[offen.filter((r) => r.status === "unklar").length]} davon stehen als unklar`);
   const kern = new Set([...e.vorsprung_2021, ...e.vorsprung_heute]);
   assert.deepEqual(register.filter((r) => kern.has(r.id) && r.geprueft !== "ja").map((r) => r.id + r.anbieter), []);
+});
+
+test("limits in the proposals come from the same calculation", () => {
+  const vorgabe = Object.fromEntries(["kosten", "orders", "preis", "bleiben", "abholen"].map((k) => [k, Number(html.match(new RegExp(`id="r-${k}"[^>]*value="([^"]+)"`))[1])]));
+  hat(`weniger als ${aktienrechnung(vorgabe).mindestens} Prozent so viele Depots`);
+  hat(`müssen 100 Gespräche mindestens ${grenze(25, 200)} zusätzliche Umzüge bringen`);
+  hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, vorgabe.orders * vorgabe.preis)} zusätzlich bleiben`);
+});
+
+test("coverage table: every entry is mapped or has a reason, and the counts in the text are right", () => {
+  const zeilen = csv("abdeckung.csv"), ids = new Set(angebote.filter((a) => a.liste === "A").map((a) => a.id));
+  for (const [, eintrag, zu, grund] of zeilen) assert.ok(zu ? ids.has(zu) : grund, eintrag);
+  assert.deepEqual([...ids].filter((i) => !zeilen.some((z) => z[2] === i)), []);
+  const drin = zeilen.filter((z) => z[2]).length;
+  hat(`${zeilen.length} Einträge aus dem Menü`);
+  hat(`${drin} gehören zu einem der ${ids.size} Angebote. Bei den anderen ${zeilen.length - drin} steht`);
 });
 
 test("page keeps its promises: noindex, author, independence, no foreign requests", () => {

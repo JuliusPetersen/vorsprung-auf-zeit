@@ -1085,5 +1085,660 @@
    "geprueft": "ja"
   },
   "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A01",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://broker-test.de/trading-news/interview-consorsbank-young-trader-zero-rainer-hohenberger-depot-junge-trader/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Ueber-uns/Presse/pressemitteilungen-2020/pressemitteilung-sparplaene-millionen-200806.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "A01",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A01",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A02",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://broker-test.de/trading-news/interview-consorsbank-young-trader-zero-rainer-hohenberger-depot-junge-trader/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Ueber-uns/Presse/pressemitteilungen-2020/pressemitteilung-sparplaene-millionen-200806.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "A02",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A02",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A03",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://broker-test.de/trading-news/interview-consorsbank-young-trader-zero-rainer-hohenberger-depot-junge-trader/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Transversal/AGB/agb-verbraucherinformationen-gueltig-ab-20190914.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "A03",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A03",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A05",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://broker-test.de/trading-news/interview-consorsbank-young-trader-zero-rainer-hohenberger-depot-junge-trader/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Service-Beratung/Preise-Zinsen/preisleistungsverzeichnis-wertpapierdepot-20201205.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "A05",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A05",
+  "anbieter": "trade_republic",
+  "werte": {
+   "status": "teilweise",
+   "notiz": "Nur zwei Private-Market-Fonds von Apollo und EQT, keine klassischen aktiven Fonds. Im Altersvorsorgedepot sind Fonds für 2027 angekündigt.",
+   "quelle": "https://assets.traderepublic.com/assets/files/250915_Facts&Figures_DE_DE.pdf",
+   "quelle_2": "https://www.handelsblatt.com/vergleich/trade-republic-vergleich/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die Faktenseite nennt zwei aktive Fonds, das pauschale Nein war zu hart."
+ },
+ {
+  "id": "A06",
+  "anbieter": "consorsbank",
+  "werte": {
+   "vor_2021": "unklar",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Der Stand am 1.1.2021 ist nicht belegt."
+ },
+ {
+  "id": "A06",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A11",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A11",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A11",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A14",
+  "anbieter": "consorsbank",
+  "werte": {
+   "datum": "2024-04",
+   "quelle_2": "https://www.fundresearch.de/banken/consorsbank-startet-vermoegensverwaltung.php",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Meldungen nennen den April, nicht den Tag."
+ },
+ {
+  "id": "A14",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A15",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A15",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A16",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja",
+   "quelle_2": "https://www.bnpparibas.de/de/das-consorsbank-altersvorsorgedepot-vermoegen-aufbauen-mit-einem-vertrauensvollen-erfahrenen-und-starken-partner-und-das-kostenlos-1/"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A16",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A16",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A18",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A28",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://depotstudent.de/meine-erfahrungen-consorsbank-depot/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/editorial/PDF/Service-Beratung/Preise-Zinsen/preisleistungsverzeichnis-wertpapierdepot-20201205.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "A28",
+  "anbieter": "scalable",
+  "werte": {
+   "datum": "2020-06-15",
+   "sicherheit": "hoch",
+   "notiz": "Der Kundenservice ist seit dem Start des Brokers im Juni 2020 auch telefonisch erreichbar.",
+   "quelle": "https://broker-test.de/trading-news/scalable-capital-startet-neo-broker-scalable-broker/",
+   "quelle_2": "https://www.test.de/Depotkosten-im-Vergleich-4864312-detail/340000038900!O26/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Direkter Beleg vom Juni 2020 gefunden."
+ },
+ {
+  "id": "B01",
+  "anbieter": "comdirect",
+  "werte": {
+   "quelle": "https://www.finanzvorteile.net/blog/comdirect-pure-depot",
+   "quelle_2": "https://www.comdirect.de/cms/ueberuns/de/presse/comdirect-praesentiert-neues-depotmodell-fuer-wertpapiereinsteiger.html",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B01",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://broker-test.de/trading-news/alle-sparplaene-gebuehrenfrei-consorsbank-macht-investments-in-etfs-noch-attraktiver/",
+   "quelle_2": "https://www.consorsbank.de/content/dam/de-cb/b2c/content/pdf/ueber-uns/presse/pressemitteilungen-2025/pressemitteilung-consorsbank-streicht-gebuehren-fuer-etf-sparplaene-251001.pdf",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B01",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B01",
+  "anbieter": "scalable",
+  "werte": {
+   "datum": "2021-08-27",
+   "notiz": "Seit Ende August 2021 für alle Kunden, im Abo PRIME schon seit 2020.",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die Quelle nennt den Tag."
+ },
+ {
+  "id": "B01",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B02",
+  "anbieter": "comdirect",
+  "werte": {
+   "quelle": "https://www.finanzvorteile.net/blog/comdirect-pure-depot",
+   "quelle_2": "https://www.comdirect.de/cms/ueberuns/de/presse/comdirect-praesentiert-neues-depotmodell-fuer-wertpapiereinsteiger.html",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B02",
+  "anbieter": "ing",
+  "werte": {
+   "notiz": "Eine Order kostet 4,90 Euro plus 0,25 Prozent. Nur ausgewählte Aktions-ETFs gibt es ab 1.000 Euro ohne Kaufgebühr.",
+   "quelle_2": "https://www.ing.de/wertpapiere/etf/aktion/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Ausnahme ergänzt."
+ },
+ {
+  "id": "B02",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B02",
+  "anbieter": "trade_republic",
+  "werte": {
+   "quelle": "https://assets.traderepublic.com/assets/files/2019-02-04_Trade%20Republic_Pressemitteilung_Kundenentwicklung.pdf",
+   "quelle_2": "https://www.fintechfutures.com/fintech/trade-republic-launches-share-savings-plan-to-rival-incumbents",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B03",
+  "anbieter": "comdirect",
+  "werte": {
+   "quelle": "https://www.finanzvorteile.net/blog/comdirect-pure-depot",
+   "quelle_2": "https://www.comdirect.de/geldanlage/etf-sparplan.html",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B03",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B03",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B03",
+  "anbieter": "scalable",
+  "werte": {
+   "notiz": "Ein Monatspreis deckt Orders ab, heute PRIME+ für 4,99 Euro ab 250 Euro je Order, aber nur über den eigenen Handelsplatz EIX.",
+   "quelle_2": "https://www.neuebanken.de/trade-republic-vs-scalable-capital/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Einschränkung seit September 2026 ergänzt."
+ },
+ {
+  "id": "B03",
+  "anbieter": "trade_republic",
+  "werte": {
+   "quelle": "https://verbraucherschutz.tv/verbraucherschutzpruefung/trade-republic/",
+   "quelle_2": "https://www.kagels-trading.de/scalablecapital-vs-traderepublic/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B04",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B04",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B04",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B04",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B05",
+  "anbieter": "comdirect",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B05",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B05",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B05",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B05",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B06",
+  "anbieter": "comdirect",
+  "werte": {
+   "sicherheit": "mittel",
+   "notiz": "Bruchstücke gibt es nur im Sparplan. Teilaktien waren 2025 angekündigt, ein Start ist nicht belegt.",
+   "quelle": "https://finjou.de/depotanbieter/comdirect-depot/",
+   "quelle_2": "https://www.dasinvestment.com/commerzbank-tochter-comdirect-krypto-privatkunden/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Aktuellere Quelle."
+ },
+ {
+  "id": "B06",
+  "anbieter": "consorsbank",
+  "werte": {
+   "quelle": "https://finjou.de/depotanbieter/consorsbank-wertpapierdepot/",
+   "quelle_2": "https://finjou.de/bruchstuecke/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die alte Quelle sagte nichts zu Bruchstücken."
+ },
+ {
+  "id": "B06",
+  "anbieter": "ing",
+  "werte": {
+   "sicherheit": "mittel",
+   "notiz": "Bruchstücke gibt es nur im Sparplan.",
+   "quelle": "https://finjou.de/depotanbieter/ing-direkt-depot/",
+   "quelle_2": "https://finjou.de/bruchstuecke/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Aktuellere Quelle."
+ },
+ {
+  "id": "B06",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B07",
+  "anbieter": "comdirect",
+  "werte": {
+   "quelle": "https://www.justetf.com/de/etf-sparplan/comdirect-etf-sparplan-test.html",
+   "quelle_2": "https://www.comdirect.de/geldanlage/wertpapier-sparplan.html",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B07",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B07",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B07",
+  "anbieter": "scalable",
+  "werte": {
+   "datum": "2021-08-27",
+   "notiz": "Sparpläne starten seit Ende August 2021 ab 1 Euro, vorher höher.",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die Quelle nennt den Tag."
+ },
+ {
+  "id": "B07",
+  "anbieter": "trade_republic",
+  "werte": {
+   "notiz": "Alle Sparpläne ab 1 Euro seit dem 28. Oktober 2022.",
+   "quelle": "https://assets.ctfassets.net/vkizfq3pbtzc/40XSa3ExKShkI2bOSYBqDF/ac481db9201ada9d17cdb8c114834e41/221028_TradeRepublic_PressRelease_WorldSavingsDay.pdf",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die Mitteilung nennt kein späteres Ausrollen."
+ },
+ {
+  "id": "B08",
+  "anbieter": "comdirect",
+  "werte": {
+   "quelle": "https://www.finalarm.de/kreditkarte/bank-kreditkarten/comdirect-kreditkarte-bonus-programm",
+   "quelle_2": "https://www.comdirect.de/cms/lp/giro_praemie_media_wm282-sea.html",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Bestätigt, mit frei zugänglicher Quelle."
+ },
+ {
+  "id": "B08",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B08",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B09",
+  "anbieter": "comdirect",
+  "werte": {
+   "notiz": "Ob solche Fonds dort einfach kaufbar sind, ist nicht belegt."
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Notiz auf den Beleg gekürzt."
+ },
+ {
+  "id": "B09",
+  "anbieter": "consorsbank",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B09",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B09",
+  "anbieter": "scalable",
+  "werte": {
+   "datum": "2025-04",
+   "quelle_2": "https://www.roboadvisor-portal.com/scalable-capital-private-equity-eltif/",
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die neue Quelle nennt April 2025."
+ },
+ {
+  "id": "B09",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B10",
+  "anbieter": "comdirect",
+  "werte": {
+   "status": "unklar",
+   "notiz": "Hinweise auf KI-Zusammenfassungen von Nachrichten, aber kein geprüfter Beleg."
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Die Quellen ließen sich nicht prüfen."
+ },
+ {
+  "id": "B10",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B10",
+  "anbieter": "scalable",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B10",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B11",
+  "anbieter": "comdirect",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B11",
+  "anbieter": "ing",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "B11",
+  "anbieter": "trade_republic",
+  "werte": {
+   "geprueft": "ja"
+  },
+  "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
  }
 ]
