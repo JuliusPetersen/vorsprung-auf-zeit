@@ -113,9 +113,8 @@ export function absatz(data, seit, { quellen = true, ergaenzt = [] } = {}) {
   return zeilen.join("\n");
 }
 
-/** New customers pay the discount price in the opening month and the twelve months after it. */
+/** New customers pay no order fee in the opening month and the twelve months after it, only 0.95 euros for the trading venue. */
 export const RABATTMONATE = 13;
-export const RABATTPREIS = 0.95;
 
 /**
  * Order fees against the cost of the free share, per new account.
@@ -123,19 +122,18 @@ export const RABATTPREIS = 0.95;
  * bleiben: of 100 new customers, how many keep trading, abholen: how many collect the share if it is booked after the discount.
  */
 export function aktienrechnung({ kosten, orders, preis, bleiben, abholen }) {
-  const rabatt = (orders / 12) * RABATTPREIS * RABATTMONATE;
   const danach = (bleiben / 100) * (orders / 12) * preis;
-  const nachJahren = (jahre, k) => rabatt + danach * (jahre * 12 - RABATTMONATE) - k;
+  const nachJahren = (jahre, k) => danach * (jahre * 12 - RABATTMONATE) - k;
   const variante = (k) => ({
     kosten: k,
-    monate: k <= rabatt ? RABATTMONATE : danach > 0 ? Math.ceil(RABATTMONATE + (k - rabatt) / danach - 1e-9) : null,
+    monate: k === 0 ? RABATTMONATE : danach > 0 ? Math.ceil(RABATTMONATE + k / danach - 1e-9) : null,
     nach5: nachJahren(5, k),
   });
   const sofort = variante(kosten), spaeter = variante((kosten * Math.max(bleiben, abholen)) / 100);
   return {
     sofort, spaeter,
     // of 100 customers, how many have to keep trading so that a share booked at once is paid after three years
-    noetig3: orders * preis > 0 ? Math.max(0, Math.ceil(((kosten - rabatt) / ((orders / 12) * preis * (36 - RABATTMONATE))) * 100 - 1e-9)) : null,
+    noetig3: orders * preis > 0 ? Math.ceil((kosten / ((orders / 12) * preis * (36 - RABATTMONATE))) * 100 - 1e-9) : null,
     // with the later booking, how many new accounts per 100 of today are enough for the same result after five years
     mindestens: spaeter.nach5 > 0 ? Math.max(0, Math.ceil((sofort.nach5 / spaeter.nach5) * 100 - 1e-9)) : null,
   };

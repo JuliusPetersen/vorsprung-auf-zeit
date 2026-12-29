@@ -62,6 +62,8 @@ test("limits in the proposals come from the same calculation", () => {
   hat(`weniger als ${aktienrechnung(vorgabe).mindestens} Prozent so viele Depots`);
   hat(`Sind es 60 Prozent, liegt die Grenze bei ${aktienrechnung({ ...vorgabe, bleiben: 60 }).mindestens}`);
   assert.ok(aktienrechnung({ ...vorgabe, bleiben: 40 }).sofort.nach5 < 0);
+  assert.equal(aktienrechnung({ ...vorgabe, orders: 10 }).mindestens, null);
+  hat("Bei 10 Orders bringt keine der beiden Varianten in fünf Jahren Geld");
   hat(`Ist ein Umzug nur 100 Euro wert, sind es ${grenze(25, 100)}`);
   assert.equal(Math.round(gruppengroesse(0.5, 0.024) / 100) * 100, 6800);
   assert.equal(Math.round(gruppengroesse(0.5, 0.065) / 100) * 100, 900);

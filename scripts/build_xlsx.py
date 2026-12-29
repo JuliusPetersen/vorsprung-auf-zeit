@@ -28,11 +28,11 @@ def rechnung(ws, F):
     ws.write(1, 0, "Gelbe Felder sind Eingaben. Eigene Zahlen einsetzen, der Rest rechnet sich neu.", F["klein"])
 
     ws.write_row(3, 0, ["1. Apple-Aktie sofort oder erst nach dem Rabattjahr", "Wert", "", "Herkunft"], F["kopf"])
-    k, o, p0, m0, p1, bl, ho = 300, 18, 0.95, 13, 9.95, 50, 70
+    k, o, p0, m0, p1, bl, ho = 300, 18, 0, 13, 9.95, 50, 70
     for r, (t, w, q) in enumerate([
         ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie beim Start der Aktion laut Computerbild, knapp 300 Euro. Ende Dezember 2026 rund 323 Euro."),
         ("Orders je Kunde im Jahr", o, "Öffentlich. 33,8 Mio. Trades 2025 auf 1,84 Mio. Depots. Vieltrader ziehen den Schnitt hoch."),
-        ("Gebühr je Order im Rabattjahr in Euro", p0, "Öffentlich. Neukundenpreis über Tradegate."),
+        ("Gebühr je Order im Rabattjahr in Euro", p0, "Öffentlich. Die 0,95 Euro für Neukunden sind Kosten des Handelsplatzes, eine Ordergebühr gibt es nicht. Behält die Bank davon etwas, hier eintragen."),
         ("Dauer des Rabatts in Monaten", m0, "Öffentlich. Eröffnungsmonat und zwölf Monate danach."),
         ("Gebühr je Order danach in Euro", p1, "Öffentlich. Mindestpreis im Standard, ohne Kosten des Handelsplatzes. Manche ETFs und Derivate kosten nichts, große Orders mehr."),
         ("Von 100 neuen Kunden handeln nach dem Rabattjahr weiter", bl, "Annahme. Durch die interne Zahl ersetzen."),
@@ -62,7 +62,7 @@ def rechnung(ws, F):
 
     ws.write_row(21, 0, ["2. Fachleute am Telefon für Riester-Umzüge", "Wert", "", "Herkunft"], F["kopf"])
     ws.write(22, 0, "Kosten je Gespräch in Euro", F["text"]); ws.write_number(22, 1, 25, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
-    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme. Für den Umzug nimmt die Bank nichts. Verdienen kann sie später an Zuwendungen der Fondsanbieter und an anderen Geschäften.", F["klein"])
+    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme, kann zu hoch sein. Für den Umzug nimmt die Bank nichts. Verdienen kann sie vor allem an anderen Geschäften dieser Kunden.", F["klein"])
     ws.write(24, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
     ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(25 / 200 * 100))
 
@@ -91,7 +91,7 @@ def rechnung(ws, F):
     q = 0.524
     ws.write_formula(41, 1, '=IF(B41>0,ROUNDUP((1.959964+0.841621)^2*(B39/100*(1-B39/100)+(B39+B41)/100*(1-(B39+B41)/100))/(B41/100)^2,0),"keine")', F["erg"], math.ceil((1.959964 + 0.841621) ** 2 * (0.25 + q * (1 - q)) / 0.024 ** 2))
     ws.write(41, 3, "Übliche Faustformel für zwei Anteile, 5 Prozent Irrtum, 80 Prozent Wahrscheinlichkeit, den Unterschied zu erkennen.", F["klein"])
-    ws.write(43, 0, "Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
+    ws.write(43, 0, "Erträge aus UpTrade, Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
 
 
 def main():
@@ -177,7 +177,7 @@ def main():
         "Ein Datum ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Ist nur der Monat bekannt, steht der Monatserste.",
         "1. Januar 2021 ist der Beginn der Messung. Die 17 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
         "Vorsprung heißt, dass weder Trade Republic noch Scalable das Angebot hat. comdirect oder ING können es haben. Das zeigt das Blatt Register.",
-        "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel und Fremdwährungskonto wurden nachgetragen.",
+        "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel, Fremdwährungskonto, Leerverkäufe und Trading-API wurden nachgetragen. Orders per Telefon zählen zur telefonischen Betreuung. Als eigenes Angebot wären sie heute der zwölfte Vorsprung.",
         "Unabhängige Arbeitsprobe von Julius Petersen, Stand 29.12.2026. Keine Verbindung zu den genannten Anbietern, keine Anlageberatung.",
     ]
     for r, t in enumerate(hinweise, 20):

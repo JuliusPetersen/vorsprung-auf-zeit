@@ -56,14 +56,14 @@ test("lead count before and after matches the lost and new leads in between", ()
 
 test("free share: default case, checked by hand", () => {
   const r = L.aktienrechnung({ kosten: 300, orders: 18, preis: 9.95, bleiben: 50, abholen: 70 });
-  // 1.5 orders a month: 13 x 1.5 x 0.95 = 18.525, afterwards 0.5 x 1.5 x 9.95 = 7.4625 a month
-  assert.equal(r.sofort.monate, 51); // 13 + 281.475 / 7.4625 = 50.7
+  // 1.5 orders a month: no order fee for 13 months, afterwards 0.5 x 1.5 x 9.95 = 7.4625 a month
+  assert.equal(r.sofort.monate, 54); // 13 + 300 / 7.4625 = 53.2
   assert.equal(r.spaeter.kosten, 210);
-  assert.equal(r.spaeter.monate, 39); // 13 + 191.475 / 7.4625 = 38.7
-  assert.equal(r.sofort.nach5.toFixed(2), "69.26");
-  assert.equal(r.spaeter.nach5.toFixed(2), "159.26");
-  assert.equal(r.noetig3, 82);
-  assert.equal(r.mindestens, 44);
+  assert.equal(r.spaeter.monate, 42); // 13 + 210 / 7.4625 = 41.1
+  assert.equal(r.sofort.nach5.toFixed(2), "50.74");
+  assert.equal(r.spaeter.nach5.toFixed(2), "140.74");
+  assert.equal(r.noetig3, 88);
+  assert.equal(r.mindestens, 37);
 });
 
 test("free share: edge cases stay honest", () => {
@@ -77,7 +77,7 @@ test("free share: edge cases stay honest", () => {
   assert.equal(L.aktienrechnung({ ...basis, bleiben: 90 }).spaeter.kosten, 270);
   // paid means paid: the balance is negative one month earlier
   const { sofort } = L.aktienrechnung(basis);
-  const stand = (m) => 18.525 + 7.4625 * (m - 13) - 300;
+  const stand = (m) => 7.4625 * (m - 13) - 300;
   assert.ok(stand(sofort.monate) >= 0 && stand(sofort.monate - 1) < 0);
 });
 
