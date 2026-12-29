@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aktienrechnung, grenze } from "../public/logic.js";
+import { aktienrechnung, grenze, gruppengroesse } from "../public/logic.js";
 
 const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
 const { ergebnis: e, register, spuren, angebote, meldungen } = JSON.parse(lies("data.json"));
@@ -10,7 +10,7 @@ const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>
 const csv = (p) => readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8").trim().split(/\r?\n/).slice(1)
   .map((z) => z.match(/("([^"]*)"|[^,]*)(,|$)/g).slice(0, 4).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
 const hat = (s) => assert.ok(text.includes(s), `fehlt im Text: ${s}`);
-const WORT = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"];
+const WORT = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 const gross = (w) => w[0].toUpperCase() + w.slice(1);
 
 test("headline numbers in the text match the data", () => {
@@ -28,7 +28,8 @@ test("2026 lost the most leads of any year", () => {
 
 test("direct bank and reverse numbers match", () => {
   hat(`Von den ${WORT[e.vorsprung_heute.length]} Angeboten hat comdirect ${WORT[e.banken.comdirect.ja.length]} auch, die ING ${WORT[e.banken.ing.ja.length]}`);
-  assert.deepEqual(e.allein.map((i) => angebote.find((a) => a.id === i).name.replace(/ \(.*/, "")), ["UpTrade", "Überschuss-Sparen", "Autoleasing"]);
+  assert.deepEqual(e.allein.map((i) => angebote.find((a) => a.id === i).name.replace(/ \(.*/, "")), ["UpTrade", "Überschuss-Sparen", "Autoleasing", "Leerverkäufe"]);
+  hat(`Gegen comdirect und ING bleiben ${WORT[e.allein.length]}`);
   hat(`Bei ${WORT[e.gezaehlt_b]} Angeboten waren die Neobroker vorn. ${gross(WORT[e.gegenrichtung.ja.length])}s davon`);
   assert.deepEqual(e.gegenrichtung.teilweise, ["B02"]);
   hat(`${gross(WORT[e.gegenrichtung.nein.length])} hat sie nicht. Bei ${WORT[e.gegenrichtung.unklar.length]} habe ich`);
@@ -59,6 +60,11 @@ test("number of double-checked entries is right, and every lead rests on checked
 test("limits in the proposals come from the same calculation", () => {
   const vorgabe = Object.fromEntries(["kosten", "orders", "preis", "bleiben", "abholen"].map((k) => [k, Number(html.match(new RegExp(`id="r-${k}"[^>]*value="([^"]+)"`))[1])]));
   hat(`weniger als ${aktienrechnung(vorgabe).mindestens} Prozent so viele Depots`);
+  hat(`Sind es 60 Prozent, liegt die Grenze bei ${aktienrechnung({ ...vorgabe, bleiben: 60 }).mindestens}`);
+  assert.ok(aktienrechnung({ ...vorgabe, bleiben: 40 }).sofort.nach5 < 0);
+  hat(`Ist ein Umzug nur 100 Euro wert, sind es ${grenze(25, 100)}`);
+  assert.equal(Math.round(gruppengroesse(0.5, 0.024) / 100) * 100, 6800);
+  assert.equal(Math.round(gruppengroesse(0.5, 0.065) / 100) * 100, 900);
   hat(`müssen 100 Gespräche mindestens ${grenze(25, 200)} zusätzliche Umzüge bringen`);
   hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, vorgabe.orders * vorgabe.preis)} zusätzlich bleiben`);
 });
@@ -68,8 +74,11 @@ test("coverage table: every entry is mapped or has a reason, and the counts in t
   for (const [, eintrag, zu, grund] of zeilen) assert.ok(zu ? ids.has(zu) : grund, eintrag);
   assert.deepEqual([...ids].filter((i) => !zeilen.some((z) => z[2] === i)), []);
   const drin = zeilen.filter((z) => z[2]).length;
-  hat(`${zeilen.length} Einträge aus dem Menü`);
+  hat(`habe ich ${zeilen.length} Einträge einzeln zugeordnet`);
+  hat(`alle ${zeilen.filter((z) => z[0] === "Sitemap").length} Seiten aus der Sitemap der Bank`);
   hat(`${drin} gehören zu einem der ${ids.size} Angebote. Bei den anderen ${zeilen.length - drin} steht`);
+  const spaet = ["A29", "A30", "A31", "A32"], ohne = (l) => l.filter((i) => !spaet.includes(i)).length;
+  hat(`wären es ${ohne(e.vorsprung_2021)} frühere und ${ohne(e.vorsprung_heute)} heutige Vorsprünge`);
 });
 
 test("page keeps its promises: noindex, author, independence, no foreign requests", () => {

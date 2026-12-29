@@ -158,6 +158,10 @@ select, input[type=search], input[type=date], input[type=number], input[type=tex
 .blatt ul { margin: .35rem 0 0; padding-left: 1.15rem; }
 .blatt li { margin-top: .25rem; }
 
+.groesse { margin-top: 1.5rem; max-width: 52em; }
+.groesse summary { font-weight: 620; cursor: pointer; }
+.groesse p { margin-top: .6rem; }
+
 .regeln details { border-bottom: 1px solid var(--linie); max-width: 52em; }
 .regeln h2 { margin-bottom: .75rem; }
 .regeln summary { font-weight: 620; padding-block: .85rem; cursor: pointer; }

@@ -30,11 +30,11 @@ def rechnung(ws, F):
     ws.write_row(3, 0, ["1. Apple-Aktie sofort oder erst nach dem Rabattjahr", "Wert", "", "Herkunft"], F["kopf"])
     k, o, p0, m0, p1, bl, ho = 300, 18, 0.95, 13, 9.95, 50, 70
     for r, (t, w, q) in enumerate([
-        ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie laut Computerbild, knapp 300 Euro."),
+        ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie beim Start der Aktion laut Computerbild, knapp 300 Euro. Ende Dezember 2026 rund 323 Euro."),
         ("Orders je Kunde im Jahr", o, "Öffentlich. 33,8 Mio. Trades 2025 auf 1,84 Mio. Depots. Vieltrader ziehen den Schnitt hoch."),
         ("Gebühr je Order im Rabattjahr in Euro", p0, "Öffentlich. Neukundenpreis über Tradegate."),
         ("Dauer des Rabatts in Monaten", m0, "Öffentlich. Eröffnungsmonat und zwölf Monate danach."),
-        ("Gebühr je Order danach in Euro", p1, "Öffentlich. Mindestpreis im Standard. Manche ETFs und Derivate kosten nichts, große Orders mehr."),
+        ("Gebühr je Order danach in Euro", p1, "Öffentlich. Mindestpreis im Standard, ohne Kosten des Handelsplatzes. Manche ETFs und Derivate kosten nichts, große Orders mehr."),
         ("Von 100 neuen Kunden handeln nach dem Rabattjahr weiter", bl, "Annahme. Durch die interne Zahl ersetzen."),
         ("Von 100 neuen Kunden holen die spätere Aktie ab", ho, "Annahme. Manche bleiben nur bis zur Buchung."),
     ], 4):
@@ -62,7 +62,7 @@ def rechnung(ws, F):
 
     ws.write_row(21, 0, ["2. Fachleute am Telefon für Riester-Umzüge", "Wert", "", "Herkunft"], F["kopf"])
     ws.write(22, 0, "Kosten je Gespräch in Euro", F["text"]); ws.write_number(22, 1, 25, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
-    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme. Hängt vom Guthaben im Vertrag ab.", F["klein"])
+    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme. Für den Umzug nimmt die Bank nichts. Verdienen kann sie später an Zuwendungen der Fondsanbieter und an anderen Geschäften.", F["klein"])
     ws.write(24, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
     ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(25 / 200 * 100))
 
@@ -72,7 +72,26 @@ def rechnung(ws, F):
     ws.write_formula(28, 1, "=B6*B9", F["geld"], o * p1); ws.write(28, 3, "Orders mal Gebühr aus Teil 1.", F["klein"])
     ws.write(29, 0, "Grenze: So viele von 100 neuen Kontokunden müssen zusätzlich bleiben", F["fett"])
     ws.write_formula(29, 1, '=IF(B29>0,ROUNDUP(ROUND(B28/B29*100,6),0),"keine")', F["erg"], auf(20 / (o * p1) * 100))
-    ws.write(31, 0, "Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
+
+    ws.write_row(31, 0, ["Wie die Grenze aus Teil 1 davon abhängt, wie viele bleiben", "Grenze in Prozent", "", "Lesehilfe"], F["kopf"])
+    for r, b in enumerate((40, 50, 60, 70), 32):
+        z, m = r + 1, f"$B$6/12*$B$9*(60-$B$8)"
+        d5 = b / 100 * o / 12 * p1 * (60 - m0)
+        s5, p5 = rab + d5 - k, rab + d5 - k * max(b, ho) / 100
+        ws.write_number(r, 0, b, F["ein"])
+        ws.write_formula(r, 1, f'=IF($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100>0,MAX(0,ROUNDUP(ROUND(($B$15+A{z}/100*{m}-$B$5)/($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100)*100,6),0)),"keine")', F["erg"], max(0, auf(s5 / p5 * 100)))
+    ws.write(32, 3, "Links steht, wie viele von 100 Kunden nach dem Rabattjahr weiter handeln. 0 heißt, dass die sofortige Aktie nach fünf Jahren noch nicht bezahlt ist.", F["klein"])
+
+    ws.write_row(37, 0, ["Wie groß die Gruppen in Teil 3 sein müssten", "Wert", "", "Herkunft"], F["kopf"])
+    ws.write(38, 0, "Von 100 Kunden handeln ohne Angebot weiter", F["text"]); ws.write_number(38, 1, 50, F["ein"]); ws.write(38, 3, "Annahme.", F["klein"])
+    ws.write(39, 0, "Von 100 Kunden nehmen das Girokonto an", F["text"]); ws.write_number(39, 1, 20, F["ein"]); ws.write(39, 3, "Annahme.", F["klein"])
+    ws.write(40, 0, "Unterschied in der ganzen Gruppe, Kunden von 100", F["text"])
+    ws.write_formula(40, 1, "=B40/100*B30", F["geld"], 2.4)
+    ws.write(41, 0, "Kunden je Gruppe", F["fett"])
+    q = 0.524
+    ws.write_formula(41, 1, '=IF(B41>0,ROUNDUP((1.959964+0.841621)^2*(B39/100*(1-B39/100)+(B39+B41)/100*(1-(B39+B41)/100))/(B41/100)^2,0),"keine")', F["erg"], math.ceil((1.959964 + 0.841621) ** 2 * (0.25 + q * (1 - q)) / 0.024 ** 2))
+    ws.write(41, 3, "Übliche Faustformel für zwei Anteile, 5 Prozent Irrtum, 80 Prozent Wahrscheinlichkeit, den Unterschied zu erkennen.", F["klein"])
+    ws.write(43, 0, "Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
 
 
 def main():
@@ -156,7 +175,7 @@ def main():
     ue.insert_chart("F4", ch, {"description": "Säulen: Vorsprünge der Consorsbank am Ende der Jahre 2021 bis 2026"})
     hinweise = [
         "Ein Datum ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Ist nur der Monat bekannt, steht der Monatserste.",
-        "1. Januar 2021 ist der Beginn der Messung. Die 15 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
+        "1. Januar 2021 ist der Beginn der Messung. Die 17 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
         "Vorsprung heißt, dass weder Trade Republic noch Scalable das Angebot hat. comdirect oder ING können es haben. Das zeigt das Blatt Register.",
         "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel und Fremdwährungskonto wurden nachgetragen.",
         "Unabhängige Arbeitsprobe von Julius Petersen, Stand 29.12.2026. Keine Verbindung zu den genannten Anbietern, keine Anlageberatung.",

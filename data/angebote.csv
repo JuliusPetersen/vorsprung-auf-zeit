@@ -29,6 +29,8 @@ A27,A,Autoleasing,Kredit
 A28,A,Betreuung am Telefon,Betreuung
 A29,A,CFD-Handel,Anlegen
 A30,A,Fremdwährungskonto,Anlegen
+A31,A,Leerverkäufe,Anlegen
+A32,A,Trading-API (für eigene Programme),Anlegen
 B01,B,ETF-Sparpläne ohne Gebühr,Preis
 B02,B,Order um 1 Euro,Preis
 B03,B,Flatrate für Orders,Preis

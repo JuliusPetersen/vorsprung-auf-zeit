@@ -1740,5 +1740,140 @@
    "geprueft": "ja"
   },
   "grund": "Zweite Prüfung am 29.12.2026, Rest der Angaben. Mit der Quelle verglichen und bestätigt."
+ },
+ {
+  "id": "A31",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Leerverkäufe von Aktien gibt es seit dem 25.8.2011, die Bank führt sie auch heute auf ihrer Seite.",
+   "quelle": "https://www.consorsbank.de/web/Wertpapierhandel/Boersen-und-Handelsplaetze/Deutschland",
+   "quelle_2": "https://broker-test.de/trading-news/von-fallenden-kursen-profitieren-cortal-consors-bietet-leerverkaeufe-an-14186",
+   "geprueft": "ja"
+  },
+  "grund": "Vierte Prüfung: Leerverkäufe stehen nur auf der Unterseite zu den deutschen Börsen und fehlten deshalb in Liste A."
+ },
+ {
+  "id": "A31",
+  "anbieter": "trade_republic",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Ein Ratgeber vom 16.11.2026 nennt ausdrücklich keine echten Leerverkäufe, nur Derivate.",
+   "quelle": "https://www.kagels-trading.de/short-positionen-trading/",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Vierte Prüfung: Leerverkäufe stehen nur auf der Unterseite zu den deutschen Börsen und fehlten deshalb in Liste A."
+ },
+ {
+  "id": "A31",
+  "anbieter": "scalable",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Ein Ratgeber vom 16.11.2026 nennt ausdrücklich keine echten Leerverkäufe, nur Derivate.",
+   "quelle": "https://www.kagels-trading.de/short-positionen-trading/",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Vierte Prüfung: Leerverkäufe stehen nur auf der Unterseite zu den deutschen Börsen und fehlten deshalb in Liste A."
+ },
+ {
+  "id": "A31",
+  "anbieter": "comdirect",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Ein Vergleich vom Dezember 2026 nennt ausdrücklich keine Aktien-Leerverkäufe.",
+   "quelle": "https://www.brokerexperte.de/vergleich-universal-broker/",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Vierte Prüfung: Leerverkäufe stehen nur auf der Unterseite zu den deutschen Börsen und fehlten deshalb in Liste A."
+ },
+ {
+  "id": "A31",
+  "anbieter": "ing",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Ein Vergleich vom Dezember 2026 nennt ausdrücklich keine Aktien-Leerverkäufe.",
+   "quelle": "https://www.brokerexperte.de/vergleich-universal-broker/",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Vierte Prüfung: Leerverkäufe stehen nur auf der Unterseite zu den deutschen Börsen und fehlten deshalb in Liste A."
+ },
+ {
+  "id": "A32",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Trading-API zum ActiveTrader. Ein Forumsbeitrag vom 24.9.2020 verweist schon auf die Anleitung bei der Bank.",
+   "quelle": "https://www.consorsbank.de/web/Wertpapierhandel/Trading-Software/ActiveTrader",
+   "quelle_2": "https://forum.portfolio-performance.info/t/import-von-consors/720",
+   "geprueft": "ja"
+  },
+  "grund": "Abgleich mit der Sitemap der Bank: Die Trading-API steht nur auf der Seite des ActiveTrader und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A32",
+  "anbieter": "trade_republic",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Es gibt keine offizielle Schnittstelle, nur nachgebaute Werkzeuge von Dritten.",
+   "quelle": "https://parqet.com/de/blog/trade-republic-mit-chatgpt-verbinden",
+   "quelle_2": "https://finolia.de/broker-mit-ki-anbindung-mcp/",
+   "geprueft": "ja"
+  },
+  "grund": "Abgleich mit der Sitemap der Bank: Die Trading-API steht nur auf der Seite des ActiveTrader und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A32",
+  "anbieter": "scalable",
+  "werte": {
+   "status": "ja",
+   "datum": "2026-08-25",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Seit Agentic Investing gibt es eine Kommandozeile und einen MCP-Server. Orders gibt der Kunde vor der Ausführung frei.",
+   "quelle": "https://de.scalable.capital/newsroom/agentic-investing",
+   "quelle_2": "https://finolia.de/broker-mit-ki-anbindung-mcp/",
+   "geprueft": "ja"
+  },
+  "grund": "Abgleich mit der Sitemap der Bank: Die Trading-API steht nur auf der Seite des ActiveTrader und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "B11",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "mittel",
+   "notiz": "Zwei Übersichten vom Dezember 2026 fanden keine Anbindung für KI-Assistenten. Eine Trading-API für eigene Programme gibt es.",
+   "quelle": "https://finolia.de/broker-mit-ki-anbindung-mcp/",
+   "quelle_2": "https://moneda.com/blog/connect-claude-or-chatgpt-to-your-investments-in-germany",
+   "geprueft": "ja"
+  },
+  "grund": "Beim Prüfen von A32 fanden sich zwei Übersichten, die die Consorsbank nennen. Vorher stand unklar da."
  }
 ]

@@ -6,9 +6,9 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 ## Ergebnis, Stand 29. Dezember 2026
 
-- Am 1. Januar 2021 hatte die Consorsbank mindestens 15 Angebote, die keiner der beiden Neobroker hatte. 8 davon sind aufgeholt. Mit drei neuen sind es heute 10.
-- 2026 sind drei Vorsprünge weggefallen. So viele waren es in keinem Jahr davor.
-- Von den 10 hat comdirect sechs auch, die ING vier. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
+- Am 1. Januar 2021 hatte die Consorsbank mindestens 17 Angebote, die keiner der beiden Neobroker hatte. 9 davon sind aufgeholt. Mit drei neuen sind es heute 11.
+- 2026 sind vier Vorsprünge weggefallen. So viele waren es in keinem Jahr davor.
+- Von den 11 hat comdirect sechs auch, die ING vier. Übrig bleiben UpTrade, Überschuss-Sparen, Autoleasing und Leerverkäufe. UpTrade gibt es bei comdirect teilweise.
 - Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen. Den Orderpreis von rund 1 Euro gibt es nur für Neukunden.
 
 ## Vorschläge
@@ -19,7 +19,7 @@ Drei Versuche, jeder mit einer Zahl, an der er gemessen wird, und einer Grenze, 
 2. Fachleute am Telefon zum Altersvorsorgedepot zuerst für Kunden, die einen Riester-Vertrag umziehen.
 3. Das Girokonto in dem Monat anbieten, in dem der Orderpreis steigt.
 
-Die Beträge ohne öffentliche Quelle sind Annahmen und so genannt. Auf der Seite und im Excel-Blatt Rechnung lassen sie sich austauschen.
+Die Beträge ohne öffentliche Quelle sind Annahmen und so genannt. Auf der Seite und im Excel-Blatt Rechnung lassen sie sich austauschen. Die Grenze im ersten Vorschlag hängt stark davon ab, wie viele Kunden nach dem Rabattjahr weiter handeln. Diese Zahl kennt nur die Bank.
 
 ## Für wen
 
@@ -30,10 +30,10 @@ Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettb
 | Pfad | Inhalt |
 |---|---|
 | `data/codebuch.md` | Liste der Angebote und Regeln. Steht im ersten Commit, vor der Datensammlung. Abweichungen sind am Ende vermerkt |
-| `data/register.csv` | 165 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
+| `data/register.csv` | 173 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
 | `data/meldungen.csv` | 24 weitere Starts und Ankündigungen |
 | `data/korrekturen.json` | Korrekturen nach dem Abgleich mit den Quellen, jede mit Grund |
-| `data/abdeckung.csv` | 99 Einträge aus Menü und Übersichtsseiten der Consorsbank, jeder einem Angebot zugeordnet oder mit Grund weggelassen |
+| `data/abdeckung.csv` | 330 Einträge aus Menü, Preisseiten und Sitemap der Consorsbank, jeder einem Angebot zugeordnet oder mit Grund weggelassen |
 | `scripts/build_data.py` | rechnet aus den Tabellen `public/data.json` |
 | `scripts/build_xlsx.py`, `scripts/build_pptx.cjs` | Excel mit Formeln und zwei Folien aus denselben Daten |
 | `scripts/check_links.py` | prüft alle Links |
@@ -60,7 +60,7 @@ Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen i
 
 ## Wie die Belege entstanden sind
 
-Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 158 der 165 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 15 früheren und die 10 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Dabei sind mehrere Fehler aufgefallen, sie stehen in `data/korrekturen.json`. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin. Und CFD-Handel und Fremdwährungskonto fehlten in der Liste, weil sie nicht im Hauptmenü der Bank stehen.
+Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 167 der 173 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 17 früheren und die 11 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Dabei sind mehrere Fehler aufgefallen, sie stehen in `data/korrekturen.json`. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin. Und CFD-Handel, Fremdwährungskonto, Leerverkäufe und die Trading-API fehlten in der Liste, weil sie nicht im Hauptmenü der Bank stehen. Darum sind jetzt alle 222 Seiten aus der Sitemap der Bank zugeordnet.
 
 ## Noch nicht geprüft
 

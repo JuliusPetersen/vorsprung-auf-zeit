@@ -1,17 +1,17 @@
 ort,eintrag,zaehlt_zu,grund
 Menü Girokonto,Consorsbank! Girokonto,A19,
-Menü Girokonto,Unsere Karten,A20,"Debit- und Kreditkarten zählen zusammen als Zahlungskarte"
-Menü Girokonto,Kontowechsel,,"Gesetzlich vorgeschrieben"
+Menü Girokonto,Unsere Karten,A20,Debit- und Kreditkarten zählen zusammen als Zahlungskarte
+Menü Girokonto,Kontowechsel,,Gesetzlich vorgeschrieben
 Menü Girokonto,Überschuss-Sparen,A23,
 Menü Girokonto,Dispokredit,A21,
-Menü Girokonto,Basiskonto,,"Gesetzlich vorgeschrieben"
+Menü Girokonto,Basiskonto,,Gesetzlich vorgeschrieben
 Menü Girokonto,Wero,A22,
 Menü Girokonto,Zur App,,"Zugang, kein eigenes Angebot"
-Menü Sparen & Anlegen,Topzins für frisches Geld,,"Befristete Aktion zu A17"
+Menü Sparen & Anlegen,Topzins für frisches Geld,,Befristete Aktion zu A17
 Menü Sparen & Anlegen,Tagesgeld für Neukunden,A17,
 Menü Sparen & Anlegen,Tagesgeld für Bestandskunden,A17,
 Menü Sparen & Anlegen,Festgeld,A18,
-Menü Sparen & Anlegen,Festgeld & Fonds,,"Bündel aus A18 und A05"
+Menü Sparen & Anlegen,Festgeld & Fonds,,Bündel aus A18 und A05
 Menü Sparen & Anlegen,Wertpapiersparpläne,A02,
 Menü Sparen & Anlegen,ETF-Sparpläne,A02,
 Menü Sparen & Anlegen,Investmentkonto,A14,
@@ -21,13 +21,13 @@ Menü Sparen & Anlegen,ETFs,A01,
 Menü Sparen & Anlegen,Aktien,A01,
 Menü Sparen & Anlegen,Fonds,A05,
 Menü Sparen & Anlegen,Anleihen,A04,
-Menü Sparen & Anlegen,Top-Fonds des Monats,,"Befristete Aktion zu A05"
-Menü Sparen & Anlegen,Freunde werben,,"Werbeaktion"
+Menü Sparen & Anlegen,Top-Fonds des Monats,,Befristete Aktion zu A05
+Menü Sparen & Anlegen,Freunde werben,,Werbeaktion
 Menü Sparen & Anlegen,Gold,,"Themenseite, gekauft werden Wertpapiere aus A01 und A03"
 Menü Sparen & Anlegen,Nachhaltige Anlagen,,"Themenseite, gekauft werden Wertpapiere aus A01 und A05"
-Menü Sparen & Anlegen,Dividende,,"Themenseite zu A01"
-Menü Sparen & Anlegen,Anlagetrends,,"Themenseite"
-Menü Sparen & Anlegen,Das kauften Kunden,,"Themenseite"
+Menü Sparen & Anlegen,Dividende,,Themenseite zu A01
+Menü Sparen & Anlegen,Anlagetrends,,Themenseite
+Menü Sparen & Anlegen,Das kauften Kunden,,Themenseite
 Menü Wertpapierhandel,Depot für Neukunden,A01,
 Menü Wertpapierhandel,Depot für Bestandskunden,A01,
 Menü Wertpapierhandel,UpTrade,A10,
@@ -40,61 +40,292 @@ Menü Wertpapierhandel,Optionen & Futures,A09,
 Menü Wertpapierhandel,ETNs mit Krypto-Basiswert,A06,
 Menü Wertpapierhandel,Neuemissionen,A08,
 Menü Wertpapierhandel,Handel in den USA,A07,
-Menü Wertpapierhandel,Aktien & Märkte,,"Kurse und Listen"
-Menü Wertpapierhandel,Indizes,,"Kurse und Listen"
-Menü Wertpapierhandel,Tops & Flops,,"Kurse und Listen"
-Menü Wertpapierhandel,Rohstoffe,,"Kurse und Listen"
-Menü Wertpapierhandel,Währungen,,"Kurse und Listen"
-Menü Wertpapierhandel,Basisinformationsblätter,,"Gesetzlich vorgeschrieben"
+Menü Wertpapierhandel,Aktien & Märkte,,Kurse und Listen
+Menü Wertpapierhandel,Indizes,,Kurse und Listen
+Menü Wertpapierhandel,Tops & Flops,,Kurse und Listen
+Menü Wertpapierhandel,Rohstoffe,,Kurse und Listen
+Menü Wertpapierhandel,Währungen,,Kurse und Listen
+Menü Wertpapierhandel,Basisinformationsblätter,,Gesetzlich vorgeschrieben
 Menü Finanzieren,Baufinanzierung,A26,
 Menü Finanzieren,Modernisierung,A26,
 Menü Finanzieren,Ratenkredit Consors Finanz,A25,
 Menü Finanzieren,Leasingangebote von Arval,A27,
 Menü Finanzieren,Wertpapierkredit,A24,
 Menü Finanzieren,Investieren in Immobilien,,"Themenseite, gekauft werden Fonds und ETFs aus A01 und A05"
-Menü Hilfe und Wissen,Hilfe & Kontakt,A28,"Telefon"
-Menü Hilfe und Wissen,Online Services & Formulare,,"Hilfe"
-Menü Hilfe und Wissen,Beschwerden,,"Hilfe"
-Menü Hilfe und Wissen,Consorsbank App aktivieren,,"Hilfe"
-Menü Hilfe und Wissen,Steuer,,"Hilfe"
-Menü Hilfe und Wissen,Sicherheitstipps,,"Hilfe"
-Menü Hilfe und Wissen,Erben & Schenken,,"Hilfe"
-Menü Hilfe und Wissen,Geldanlage erklärt,,"Wissen"
-Menü Hilfe und Wissen,Clever investieren fürs Kind,,"Wissen zu A12"
-Menü Hilfe und Wissen,Derivate einfach erklärt,,"Wissen"
-Menü Hilfe und Wissen,Finanznews,,"Wissen"
-Menü Hilfe und Wissen,Newsletter,,"Wissen"
-Menü Hilfe und Wissen,FinanzCoach,,"Wissen"
-Menü Hilfe und Wissen,Community,,"Wissen"
-Menü Hilfe und Wissen,Finanzwissen,,"Wissen"
+Menü Hilfe und Wissen,Hilfe & Kontakt,A28,Telefon
+Menü Hilfe und Wissen,Online Services & Formulare,,Hilfe
+Menü Hilfe und Wissen,Beschwerden,,Hilfe
+Menü Hilfe und Wissen,Consorsbank App aktivieren,,Hilfe
+Menü Hilfe und Wissen,Steuer,,Hilfe
+Menü Hilfe und Wissen,Sicherheitstipps,,Hilfe
+Menü Hilfe und Wissen,Erben & Schenken,,Hilfe
+Menü Hilfe und Wissen,Geldanlage erklärt,,Wissen
+Menü Hilfe und Wissen,Clever investieren fürs Kind,,Wissen zu A12
+Menü Hilfe und Wissen,Derivate einfach erklärt,,Wissen
+Menü Hilfe und Wissen,Finanznews,,Wissen
+Menü Hilfe und Wissen,Newsletter,,Wissen
+Menü Hilfe und Wissen,FinanzCoach,,Wissen
+Menü Hilfe und Wissen,Community,,Wissen
+Menü Hilfe und Wissen,Finanzwissen,,Wissen
 Preisseite Wertpapiere,Wertpapierhandel,A01,
 Preisseite Wertpapiere,Orderaufgabe via Betreuungsteam (Telefon),A28,
 Preisseite Wertpapiere,Handel mit Fonds,A05,
 Preisseite Wertpapiere,Handel mit ETFs,A01,
 Preisseite Wertpapiere,Neuemissionen,A08,
-Preisseite Wertpapiere,Wertpapierverwaltung,,"Nebenleistung zum Depot"
-Preisseite Wertpapiere,Verrechnungskonto,,"Teil des Depots"
+Preisseite Wertpapiere,Wertpapierverwaltung,,Nebenleistung zum Depot
+Preisseite Wertpapiere,Verrechnungskonto,,Teil des Depots
 Preisseite Wertpapiere,Wertpapierdepot,A01,
 Preisseite Wertpapiere,Margin-Konto mit EUREX-Handel,A09,
 Preisseite Wertpapiere,US-Handel mit Optionen und Futures,A09,
 Preisseite Wertpapiere,UpTrade,A10,
 Preisseite Konten,Tagesgeldkonto,A17,
 Preisseite Konten,Festgeldkonto,A18,
-Preisseite Konten,Verrechnungskonto,,"Teil des Depots"
-Preisseite Konten,Fremdwährungskonto,A30,"Steht nicht im Menü"
+Preisseite Konten,Verrechnungskonto,,Teil des Depots
+Preisseite Konten,Fremdwährungskonto,A30,Steht nicht im Menü
 Preisseite Sparen,Fonds-Sparplan,A02,
 Preisseite Sparen,ETF-Sparplan,A02,
 Preisseite Sparen,Zertifikate-Sparplan,A02,
 Preisseite Sparen,Aktien-Sparplan,A02,
 Preisseite Girokonto,Consorsbank! Girokonto,A19,
-Preisseite Girokonto,Girokonto Unlimited,A19,"Teureres Kontomodell"
-Preisseite Girokonto,Basiskonto,,"Gesetzlich vorgeschrieben"
+Preisseite Girokonto,Girokonto Unlimited,A19,Teureres Kontomodell
+Preisseite Girokonto,Basiskonto,,Gesetzlich vorgeschrieben
 Preisseite Sonstiges,girocard,A20,
 Preisseite Sonstiges,Visa Card Debit,A20,
 Preisseite Sonstiges,Credit Card Gold Light,A20,
 Preisseite Sonstiges,Visa Card Gold,A20,"Mit Versicherungen, 9 Euro im Monat"
-Preisseite Sonstiges,Devisenkurse und Währungstausch,,"Nebenleistung"
-Übersicht Wertpapierhandel,CFDs,A29,"Steht nicht im Menü"
-Übersicht Wertpapierhandel,Smart Order,,"Orderart zu A01"
+Preisseite Sonstiges,Devisenkurse und Währungstausch,,Nebenleistung
+Übersicht Wertpapierhandel,CFDs,A29,Steht nicht im Menü
+Übersicht Wertpapierhandel,Smart Order,,Orderart zu A01
 Übersicht Wertpapierhandel,Consorsbank Pro App,A11,
-Seite Neuheiten,Gemeinschaftsdepot,A13,"Steht nicht im Menü"
+Seite Neuheiten,Gemeinschaftsdepot,A13,Steht nicht im Menü
+Sitemap,home,,Startseite
+Sitemap,Finanzieren,,"Übersichtsseite, die Angebote darunter sind einzeln zugeordnet"
+Sitemap,Finanzieren/Baufinanzierung,A26,
+Sitemap,Finanzieren/Baufinanzierung/Antragsstrecke,A26,Antrag
+Sitemap,Finanzieren/Dispokredit,A21,
+Sitemap,Finanzieren/Modernisierung,A26,
+Sitemap,Finanzieren/Wertpapierkredit,A24,
+Sitemap,Girokonto,A19,
+Sitemap,Girokonto/Basiskonto,,Gesetzlich vorgeschrieben
+Sitemap,Girokonto/Karten,A20,Debit- und Kreditkarten zählen zusammen
+Sitemap,Girokonto/Kontaktloses-Bezahlen,A20,Bezahlen mit dem Handy ist eine Funktion der Karte
+Sitemap,Girokonto/Kontowechsel,,Gesetzlich vorgeschrieben
+Sitemap,Girokonto/Ueberschuss-Sparen,A23,
+Sitemap,Girokonto/Wero,A22,
+Sitemap,Mein-Konto-und-Depot/Betragsorder/Anlegen,A01,"Orderart, der Betrag wird in Stückzahlen umgerechnet"
+Sitemap,Mein-Konto-und-Depot/Depot/Depotuebertrag,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Depot/Hauptversammlung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Depot/Kapitalmassnahmen,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Depot/Wertlosausbuchung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Depot/Wertpapierkredit,A24,Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/AGB-Zustimmung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Aboservice,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Aboservice/ATWEB,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Aboservice/FT,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Aboservice/Kundigung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Aboservice/Newsletter,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Benachrichtigungen,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/BenachrichtigungenAendern,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Berechtigungen,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/OTC,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/SMSaendern,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/SMSeinrichten,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/SMSloeschen,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Stammdaten,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Stammdaten/Aendern,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Einstellungen/Vollmachtloeschen,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Karten,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Kontodetails,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Kontouebersicht,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Meine-Karten,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Statusvorteile,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Umsaetze-und-Zahlungsverkehr,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/Umsaetze-und-Zahlungsverkehr/Umsaetze,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Konto/consent-dashboard,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Online-Archiv,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/App,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Datenschutz,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Datenschutz/ARUG,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Datenschutz/Produkte,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Generator,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Login,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/PIN,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Pin,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/SMS-Service,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/SMSservices,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/SecurePlus-Generator-Registrieren,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/SecurePlus-Migration,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Sicherheit/Uebersicht,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Freistellung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/IBANuebermitteln,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Kirchensteuer,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Orderdaten,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Steuerbescheinigung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Steueruebersicht,,Verwaltung im Kundenbereich
+Sitemap,Mein-Konto-und-Depot/Steuern/Verlustverrechnung,,Verwaltung im Kundenbereich
+Sitemap,Mein-Profil/Einstellungen/Passwort-Aendern,,Verwaltung im Kundenbereich
+Sitemap,Mein-Profil/Einstellungen/Stammdaten,,Verwaltung im Kundenbereich
+Sitemap,Service-Beratung/Mobile-App/App,,"Zugang, kein eigenes Angebot"
+Sitemap,Service-Beratung/Mobile-App/App-aktivieren,,"Zugang, kein eigenes Angebot"
+Sitemap,Service-Beratung/Mobile-App/Pro-App,A11,
+Sitemap,Service/AGB,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Barrierefreiheit,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Beschwerden,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Datenschutz,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Disclaimer,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Erben-und-Schenken,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Formular,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Formulare/Kontakt,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Formulare/Kontakt-Young-Trader,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Formulare/Widerruf,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Freunde-werben,,Werbeaktion
+Sitemap,Service/Freundschaftswerbung/Empfehlung,,Werbeaktion
+Sitemap,Service/Impressum,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Kontoaufloesung,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Newsletterangebot,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Preise-Zinsen,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Girokonto,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Konten,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Sonstiges,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Sparen,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Wertpapiere,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/Preise-Zinsen/Preise-Zinsen-Wertpapiere.html,,"Preisseite, oben einzeln zugeordnet"
+Sitemap,Service/SecurePlus,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Sicherheit,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Steuer,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/Whistleblowing-Website,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Service/XS2A,,"Hilfe, Formulare und Rechtliches"
+Sitemap,Sparen-Anlegen,,"Übersichtsseite, die Angebote darunter sind einzeln zugeordnet"
+Sitemap,Sparen-Anlegen/Anlegen/Aktien-Einmalanlage,A01,
+Sitemap,Sparen-Anlegen/Anlegen/Altersvorsorgedepot,A16,
+Sitemap,Sparen-Anlegen/Anlegen/Anlagetrends,,Themenseite
+Sitemap,Sparen-Anlegen/Anlegen/Anleihen,A04,
+Sitemap,Sparen-Anlegen/Anlegen/BNP-Paribas-Wealth-Management,A15,
+Sitemap,Sparen-Anlegen/Anlegen/Dividende,,Themenseite zu A01
+Sitemap,Sparen-Anlegen/Anlegen/ETF-Einmalanlage,A01,
+Sitemap,Sparen-Anlegen/Anlegen/Fonds-Einmalanlage,A05,
+Sitemap,Sparen-Anlegen/Anlegen/Gold,,"Themenseite, gekauft werden Wertpapiere aus A01 und A03"
+Sitemap,Sparen-Anlegen/Anlegen/Immobilien,,"Themenseite, gekauft werden Fonds und ETFs aus A01 und A05"
+Sitemap,Sparen-Anlegen/Anlegen/Investmentkonto,A14,
+Sitemap,Sparen-Anlegen/Anlegen/Investmentkonto/Investmentkonto-eroeffnen,A14,Antrag
+Sitemap,Sparen-Anlegen/Anlegen/Nachhaltig-Investieren,,"Themenseite, gekauft werden Wertpapiere aus A01 und A05"
+Sitemap,Sparen-Anlegen/Anlegen/Sparplaene,A02,
+Sitemap,Sparen-Anlegen/Anlegen/Sparplaene/ETF-Sparplan,A02,
+Sitemap,Sparen-Anlegen/Anlegen/Sparplaene/Fonds-Sparplan,A02,
+Sitemap,Sparen-Anlegen/Sparen/Festgeld,A18,
+Sitemap,Sparen-Anlegen/Sparen/Festgeld-und-Fonds,,Bündel aus A18 und A05
+Sitemap,Sparen-Anlegen/Sparen/Festgeld/Festgeldkonto-eroeffnen,A18,Antrag
+Sitemap,Sparen-Anlegen/Sparen/Sparen-fuer-Kinder,A12,Depot oder Investmentkonto für Kinder
+Sitemap,Sparen-Anlegen/Sparen/Tagesgeld,A17,
+Sitemap,Sparen-Anlegen/Sparen/Tagesgeld-Bestandskunden,A17,
+Sitemap,Sparen-Anlegen/Sparen/Tagesgeld-Topzins,,Befristete Aktion zu A17
+Sitemap,Sparen-Anlegen/Sparen/USD-Festgeld,A18,"Festgeld in Dollar, dafür braucht es das Fremdwährungskonto A30"
+Sitemap,Suche/Wertpapier,,Suche
+Sitemap,System/Sicherheit/Login,,Anmeldung
+Sitemap,System/Sicherheit/PIN-Anfordern/Dateneingabe,,Anmeldung
+Sitemap,Transversal/Beliebteste-Angebote,,"Übersichtsseite, die Angebote darunter sind einzeln zugeordnet"
+Sitemap,Transversal/Visa-Aktionen,,Werbeaktion zu A20
+Sitemap,Ueber-uns,,Über das Unternehmen
+Sitemap,Ueber-uns/Auszeichnungen,,Über das Unternehmen
+Sitemap,Ueber-uns/Karriere,,Über das Unternehmen
+Sitemap,Ueber-uns/Karriere/Ansprechpartner,,Über das Unternehmen
+Sitemap,Ueber-uns/Karriere/Bildung,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse/Gebaeude-Produkte,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse/Management,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse/News-Archiv,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse/Studien-Archiv,,Über das Unternehmen
+Sitemap,Ueber-uns/Presse/Zahlen-Fakten,,Über das Unternehmen
+Sitemap,Ueber-uns/Unternehmen,,Über das Unternehmen
+Sitemap,Ueber-uns/Unternehmen/Einlagensicherung,,Über das Unternehmen
+Sitemap,Ueber-uns/Unternehmen/Procurement-Germany,,Über das Unternehmen
+Sitemap,Wertpapierhandel,,"Übersichtsseite, die Angebote darunter sind einzeln zugeordnet"
+Sitemap,Wertpapierhandel/Aktienanleihen,A03,
+Sitemap,Wertpapierhandel/Boersen-und-Handelsplaetze/Ausserboerslich,A01,Handelsplatz
+Sitemap,Wertpapierhandel/Boersen-und-Handelsplaetze/USA,A07,
+Sitemap,Wertpapierhandel/Depot-Software/cfd-handel,A29,
+Sitemap,Wertpapierhandel/Derivate,A03,
+Sitemap,Wertpapierhandel/Derivate-Einsteiger,A03,
+Sitemap,Wertpapierhandel/Junior-Depot,A12,
+Sitemap,Wertpapierhandel/Krypto-ETN,A06,
+Sitemap,Wertpapierhandel/Markt,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Aktien/Tops-Flops,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Anleihen,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Indizes/Regionen,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Rohstoffe,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Ueberblick,,Kurse und Listen
+Sitemap,Wertpapierhandel/Markt/Waehrungen,,Kurse und Listen
+Sitemap,Wertpapierhandel/Musterdepot,,Übungsdepot ohne Geld
+Sitemap,Wertpapierhandel/Neuemissionen,A08,
+Sitemap,Wertpapierhandel/Optionen-Futures,A09,
+Sitemap,Wertpapierhandel/RISE-Young-Trading,,"Preismodell für junge Kunden, steht bei B02"
+Sitemap,Wertpapierhandel/Trading-Software,A11,
+Sitemap,Wertpapierhandel/UpTrade,A10,
+Sitemap,Wertpapierhandel/UpTrade-Neukunden,A10,
+Sitemap,Wertpapierhandel/Watchlist,,Merkliste
+Sitemap,Wertpapierhandel/Wertpapierdepot,A01,
+Sitemap,Wertpapierhandel/Wertpapierdepot-Bestandskunden,A01,
+Sitemap,Wissen,,Wissen
+Sitemap,Wissen/Altersvorsorge/Sparen-mit-Plan,,Wissen
+Sitemap,Wissen/Community,,Wissen
+Sitemap,Wissen/Finanz-News,,Wissen
+Sitemap,Wissen/Finanz-News/Marktlage-aktuell-Archiv,,Wissen
+Sitemap,Wissen/FinanzCoach,,Wissen
+Sitemap,Wissen/FinanzCoach/Sicherheit,,Wissen
+Sitemap,Wissen/Geld-anlegen/Aktien-kaufen-fuer-Anfaenger,,Wissen
+Sitemap,Wissen/Geld-anlegen/Geld-anlegen-mit-ETFs,,Wissen
+Sitemap,Wissen/Geld-anlegen/Geldanlage,,Wissen
+Sitemap,Wissen/Geld-im-Alltag/Wero,,Wissen
+Sitemap,Wissen/Geldlexikon/ADR,,Wissen
+Sitemap,Wissen/Geldlexikon/Aktie,,Wissen
+Sitemap,Wissen/Geldlexikon/Ausserboerslicher-Handel,,Wissen
+Sitemap,Wissen/Geldlexikon/Bid-Ask-Kurs,,Wissen
+Sitemap,Wissen/Geldlexikon/CFD,,Wissen
+Sitemap,Wissen/Geldlexikon/Corporate-Social-Responsibility,,Wissen
+Sitemap,Wissen/Geldlexikon/ETF,,Wissen
+Sitemap,Wissen/Geldlexikon/EU-Offenlegungsverordnung,,Wissen
+Sitemap,Wissen/Geldlexikon/EU-Taxonomie-Verordnung,,Wissen
+Sitemap,Wissen/Geldlexikon/Emittent,,Wissen
+Sitemap,Wissen/Geldlexikon/Fonds,,Wissen
+Sitemap,Wissen/Geldlexikon/Green-Deal,,Wissen
+Sitemap,Wissen/Geldlexikon/IPO,,Wissen
+Sitemap,Wissen/Geldlexikon/Impact-Investments,,Wissen
+Sitemap,Wissen/Geldlexikon/Kapitalschutz-Zertifikate,,Wissen
+Sitemap,Wissen/Geldlexikon/Limit,,Wissen
+Sitemap,Wissen/Geldlexikon/Market-Order,,Wissen
+Sitemap,Wissen/Geldlexikon/MiFID,,Wissen
+Sitemap,Wissen/Geldlexikon/NFRD-und-CSRD,,Wissen
+Sitemap,Wissen/Geldlexikon/NYSE-Arca,,Wissen
+Sitemap,Wissen/Geldlexikon/Nachhaltige-Themenfonds,,Wissen
+Sitemap,Wissen/Geldlexikon/Nachhaltigkeitsrisiken,,Wissen
+Sitemap,Wissen/Geldlexikon/Next-Order,,Wissen
+Sitemap,Wissen/Geldlexikon/One-Cancels-Other,,Wissen
+Sitemap,Wissen/Geldlexikon/Orderlimit-beim-Halten,,Wissen
+Sitemap,Wissen/Geldlexikon/Orderlimit-beim-Kauf,,Wissen
+Sitemap,Wissen/Geldlexikon/Orderlimit-beim-Verkauf,,Wissen
+Sitemap,Wissen/Geldlexikon/SEPA,,Wissen
+Sitemap,Wissen/Geldlexikon/Spread,,Wissen
+Sitemap,Wissen/Geldlexikon/Staatsanleihe,,Wissen
+Sitemap,Wissen/Geldlexikon/Stop-Buy,,Wissen
+Sitemap,Wissen/Geldlexikon/Stop-Loss,,Wissen
+Sitemap,Wissen/Geldlexikon/Trailing-Stop-Buy,,Wissen
+Sitemap,Wissen/Geldlexikon/Trailing-Stop-Loss,,Wissen
+Sitemap,Wissen/Geldlexikon/UN-Sustainable-Development-Goals,,Wissen
+Sitemap,Wissen/Geldlexikon/Vorzugsaktie,,Wissen
+Sitemap,Wissen/Geldlexikon/Zertifikat,,Wissen
+Sitemap,Wissen/Steuern-Geldanlage/US-Quellensteuer,,Wissen
+Sitemap,Wissen/Trends-Innovationen,,Wissen
+Sitemap,Wissen/Vermoegen-aufbauen/asset-allocation,,Wissen
+Sitemap,aktion/Spende,,Spendenaktion
+Sitemap,aktion/Top-Fonds-des-Monats,,Befristete Aktion zu A05
+Sitemap,aktion/zukunft-selbstgemacht,,Werbeaktion
+Sitemap,home,,Startseite
+Unterseite,Boersen-und-Handelsplaetze,,"Übersichtsseite, die Angebote darunter sind einzeln zugeordnet"
+Unterseite,Boersen-und-Handelsplaetze/Deutschland,A31,Leerverkäufe stehen nur hier
+Unterseite,Boersen-und-Handelsplaetze/International,A07,Trade Republic öffnete US-Börsen und andere Auslandsbörsen am selben Tag
+Unterseite,Boersen-und-Handelsplaetze/Smart-Order,,Orderart zu A01
+Unterseite,Trading-Software/ActiveTrader,A32,"Die Trading-API steht nur hier, das Programm selbst zählt zu A11"
+Unterseite,Trading-Software/FutureTrader,A09,Handelsprogramm für A09
+Unterseite,Analysetools,,Kurse und Auswertungen zum Depot
+Unterseite,Fremdwaehrungskonto,A30,
+Unterseite,Aktien-Sparplan,A02,

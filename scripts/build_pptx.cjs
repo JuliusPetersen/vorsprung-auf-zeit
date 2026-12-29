@@ -39,7 +39,7 @@ function folie1() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
   s.addText(`Von mindestens ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, mit ${e.neu.length} neuen sind es heute ${e.vorsprung_heute.length}`, { placeholder: "title" });
   // drawn as plain shapes: PowerPoint has no lane chart, and shapes also show up in mail and phone previews
-  const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.24;
+  const X0 = 2.75, X1 = 6.75, Y0 = 2.28, H = 0.224;
   const x = (tag) => X0 + ((Date.parse(tag) - Date.parse(e.start)) / (Date.parse(e.stichtag) - Date.parse(e.start))) * (X1 - X0);
   for (let j = 2021; j <= 2026; j++) txt(s, String(j), { x: x(`${j}-01-01`), y: 1.98, w: 0.6, h: 0.24, fontSize: 11, color: C.text2, objectName: `Jahr ${j}` });
   d.spuren.forEach((sp, i) => {
@@ -58,12 +58,12 @@ function folie1() {
     ["2027", "will Trade Republic Kunden mit verwaltetem Altersvorsorgedepot Fachleute am Telefon bieten. Auf der Produktseite der Consorsbank steht dazu nichts."],
   ];
   punkte.forEach(([z, t], i) => {
-    const y = [1.55, 3.08, 4.95][i];
+    const y = [1.5, 2.92, 5.0][i];
     txt(s, z, { x: 8.95, y, w: 3.8, h: 0.62, fontSize: 36, bold: true, objectName: `Zahl ${i + 1}` });
-    txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 1.08, fontSize: 14, objectName: `Aussage ${i + 1}` });
+    txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 1.25, fontSize: 14, objectName: `Aussage ${i + 1}` });
   });
-  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 29 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.", { placeholder: "quelle" });
-  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Mindestens heißt, dass vermittelte Angebote der Neobroker aus der Zeit davor übersehen sein können. Tagesgeld und Festgeld zählen nicht mit, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel und Fremdwährungskonto stehen nicht im Hauptmenü der Bank und wurden nachgetragen.");
+  s.addText(`Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, ${e.gezaehlt_a} Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.`, { placeholder: "quelle" });
+  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Mindestens heißt, dass vermittelte Angebote der Neobroker aus der Zeit davor übersehen sein können. Tagesgeld und Festgeld zählen nicht mit, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel, Fremdwährungskonto, Leerverkäufe und die Trading-API stehen nicht im Hauptmenü der Bank und wurden nachgetragen. Geprüft sind auch alle 222 Seiten der Sitemap der Bank. Was nur nach dem Login sichtbar ist, fehlt.");
 }
 
 function folie2() {
@@ -71,9 +71,9 @@ function folie2() {
   s.addText("Vorschlag: die Apple-Aktie erst nach 13 Monaten buchen, Fachleute am Telefon zuerst für Riester-Umzüge", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["Apple-Aktie erst buchen, wenn Kunden bleiben", "Eine Aktie kostet rund 300 Euro. Handelt die Hälfte der Kunden nach dem Rabattjahr weiter, ist sie nach 51 Monaten bezahlt, bei späterer Buchung nach 39.", "Beide Varianten per Zufall zeigen. Kommen mit der späteren Aktie weniger als 44 Prozent so viele Depots, bleibt es bei der sofortigen."],
-    ["Fachleute am Telefon zuerst für Riester-Umzüge", "Trade Republic plant das für 0,30 Prozent im Jahr. Bei 1.800 Euro sind das 5,40 Euro. Bezahlen lässt es sich nur mit größeren Guthaben.", "Der Hälfte einen Rückruf anbieten. Bringen 100 Gespräche weniger als 13 zusätzliche Umzüge, wieder lassen."],
-    ["Girokonto anbieten, wenn der Orderpreis steigt", "Drei der zehn Vorsprünge gibt es nur mit Girokonto. Das hat etwa jeder fünfte Kunde. Nach dem Rabattjahr steigt der Orderpreis von 0,95 auf 9,95 Euro.", "Der Hälfte das Konto anbieten. Bleiben von 100 neuen Kontokunden weniger als 12 zusätzlich, nicht ausbauen."],
+    ["Apple-Aktie erst buchen, wenn Kunden bleiben", "Eine Aktie kostete zum Start rund 300 Euro. Handelt die Hälfte der Kunden nach dem Rabattjahr weiter, ist sie nach 51 Monaten bezahlt, bei späterer Buchung nach 39.", "Bei der nächsten Aktion beide Varianten per Zufall zeigen. Bringt die spätere Aktie weniger als 44 Prozent so viele Depots, bleibt es bei der sofortigen. Handeln 60 Prozent weiter, liegt die Grenze bei 61."],
+    ["Fachleute am Telefon zuerst für Riester-Umzüge", "Nach dem Umzug geht es nicht zurück in die alte Förderung, da hilft ein Gespräch. Für den Umzug nimmt die Bank nichts. Verdienen kann sie später an Fonds und anderen Geschäften.", "Der Hälfte einen Rückruf anbieten. Bringen 100 Gespräche weniger als 13 zusätzliche Umzüge, wieder lassen. Dabei ist ein Umzug mit 200 Euro bewertet, das ist eine Annahme."],
+    ["Girokonto anbieten, wenn der Orderpreis steigt", "Drei der elf Vorsprünge gibt es nur mit Girokonto. Das hat etwa jeder fünfte Kunde. Nach dem Rabattjahr steigt der Orderpreis von 0,95 auf mindestens 9,95 Euro.", "Der Hälfte das Konto anbieten. Bleiben von 100 neuen Kontokunden weniger als 12 zusätzlich, nicht ausbauen."],
   ];
   s.addTable([["Entscheidung", "Warum", "Versuch und Grenze"].map(kopf),
     ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 14 } })))],
@@ -84,7 +84,7 @@ function folie2() {
     { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
   s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
-  s.addNotes("Alle drei Vorschläge sind Versuche mit einer Grenze, die vorher feststeht. Die Rechnung steht im Excel-Register im Blatt Rechnung und lässt sich dort mit internen Zahlen füllen. Vorschlag 1: 18 Orders im Jahr sind der Schnitt aus 33,8 Mio. Trades 2025 und 1,84 Mio. Depots. Annahmen sind, dass 50 von 100 Kunden nach dem Rabattjahr weiter handeln und 70 die spätere Aktie abholen. Neue Kunden zahlen im Eröffnungsmonat und zwölf Monate danach 0,95 Euro je Order. Wer im September 2026 anfing, zahlt erst ab Oktober 2027 mindestens 9,95 Euro. Zinsen, Spread und Werbekosten fehlen. Vorschlag 2: 25 Euro je Gespräch und 200 Euro je Umzug sind Annahmen. 1.800 Euro ist die höchste geförderte Einzahlung im Jahr. Vorschlag 3: 0,40 Mio. Girokonten bei 1,90 Mio. Kunden. 18 Orders zu 9,95 Euro sind rund 180 Euro im Jahr, 20 Euro Kosten je Girokonto sind eine Annahme. Im Blick behalten: Beschwerden, Kunden, die bei UpTrade ihre Aktien abgeben mussten, Gespräche, die zur Anlageberatung werden, Ausfälle beim Dispo.");
+  s.addNotes("Alle drei Vorschläge sind Versuche mit einer Grenze, die vorher feststeht. Die Rechnung steht im Excel-Register im Blatt Rechnung und lässt sich dort mit internen Zahlen füllen. Vorschlag 1: 18 Orders im Jahr sind der Schnitt aus 33,8 Mio. Trades 2025 und 1,84 Mio. Depots. Annahmen sind, dass 50 von 100 Kunden nach dem Rabattjahr weiter handeln und 70 die spätere Aktie abholen. Neue Kunden zahlen im Eröffnungsmonat und zwölf Monate danach 0,95 Euro je Order. Wer im September 2026 anfing, zahlt erst ab Oktober 2027 mindestens 9,95 Euro, dazu kommen Kosten des Handelsplatzes. Die Rechnung geht über fünf Jahre. Handeln nur 40 von 100 weiter, ist die sofortige Aktie dann noch nicht bezahlt. Ende Dezember 2026 kostete die Aktie rund 323 Euro. Zinsen, Spread und Werbekosten fehlen. Vorschlag 2: 25 Euro je Gespräch und 200 Euro je Umzug sind Annahmen. Trade Republic bietet Fachleute am Telefon in einer Vermögensverwaltung für 0,30 Prozent im Jahr an. Auf 1.800 Euro, die höchste geförderte Einzahlung, sind das 5,40 Euro. Bei der Consorsbank sind Umzüge ab Frühjahr 2027 möglich. Vorschlag 3: 0,40 Mio. Girokonten bei 1,90 Mio. Kunden. 18 Orders zu 9,95 Euro sind rund 180 Euro im Jahr, 20 Euro Kosten je Girokonto sind eine Annahme. Nimmt jeder fünfte das Angebot an, sind 12 von 100 Kontokunden 2,4 von 100 in der ganzen Gruppe. Dafür braucht es rund 6.800 Kunden je Gruppe. Im Blick behalten: Beschwerden, Kunden, die bei UpTrade ihre Aktien abgeben mussten, Gespräche, die zur Anlageberatung werden, Ausfälle beim Dispo.");
 }
 
 (async () => {

@@ -37,11 +37,13 @@ Grundlage ist das Hauptmenü von consorsbank.de, abgerufen am 29.12.2026. Ein Ei
 | A27 | Autoleasing | Leasing angeboten oder vermittelt wird |
 | A28 | Telefonische Betreuung | Kunden einen Menschen direkt anrufen können |
 
+A29 bis A32 kamen nachträglich dazu, siehe die Punkte 8 und 12 unten.
+
 ### Bewusst nicht gezählt
 - Gesetzlich vorgeschrieben: Kontowechsel, Basiskonto.
 - Aktionen, Bündel und Preismodelle: Topzins, Festgeld & Fonds, Top-Fonds des Monats, RISE Young Trading, Freunde werben.
 - Themenseiten ohne eigenes Produkt: Dividende, Gold, Nachhaltige Anlagen, Anlagetrends, Immobilien, Das kauften Kunden.
-- Teil eines anderen Eintrags: Aktienanleihen (A03), Modernisierung (A26).
+- Teil eines anderen Eintrags: Aktienanleihen (A03), Modernisierung (A26), Festgeld in Dollar (A18), Auslandsbörsen (A07).
 - Kurse, Wissen, Community, Formulare, Hilfeseiten.
 
 A13 steht nicht im Menü, sondern auf der Neuheiten-Seite der Bank. A28 steht dort unter Hilfe & Kontakt.
@@ -73,7 +75,7 @@ A13 steht nicht im Menü, sondern auf der Neuheiten-Seite der Bank. A28 steht do
 
 Diese Punkte standen am Anfang nicht fest. Sie sind hier notiert, damit man sieht, was nachträglich entschieden wurde.
 
-1. **A16 zählt nicht mit.** Das Altersvorsorgedepot startet erst 2027. Am Stichtag konnte es noch niemand nutzen, und die eigene Regel lautet, dass eine Ankündigung nicht zählt. Es steht als angekündigt im Register. Damit blieben 27 Angebote. Mit den beiden Nachträgen aus Punkt 8 sind es 29.
+1. **A16 zählt nicht mit.** Das Altersvorsorgedepot startet erst 2027. Am Stichtag konnte es noch niemand nutzen, und die eigene Regel lautet, dass eine Ankündigung nicht zählt. Es steht als angekündigt im Register. Damit blieben 27 Angebote. Mit den Nachträgen aus den Punkten 8 und 12 sind es 31.
 2. **A15 zählt bei der Consorsbank als teilweise.** Die eigene Beratung endete am 31.12.2020. Persönliche Beratung gibt es im selben Geschäftsbereich ab 250.000 Euro.
 3. **A17 und A18 sind keine Vorsprünge.** Scalable hat Tagesgeld und Festgeld ab September 2019 über Raisin vermittelt. Bei Krediten zählen vermittelte Angebote laut Tabelle, dieselbe Regel gilt darum hier. Aufgefallen ist das erst bei der zweiten Prüfung. Vorher waren es 14 frühere und 9 aufgeholte Vorsprünge, danach 13 und 8. Der Beginn von Festgeld bei der Consorsbank bleibt offen. Belegt ist es ab September 2022, die Geschäftsbedingungen von 2019 nennen aber schon ein Festgeldkonto.
 4. **B07 ist kein Neobroker-Erstling.** Die ING bot Sparpläne ab 1 Euro im Oktober 2020 an, vor Trade Republic und Scalable. Der Eintrag bleibt im Register, zählt aber nicht in der Gegenrichtung. Damit bleiben 10 Einträge.
@@ -84,3 +86,7 @@ Diese Punkte standen am Anfang nicht fest. Sie sind hier notiert, damit man sieh
 9. **Alle übrigen Angaben wurden ein zweites Mal geprüft.** Vorher waren es 86 von 165, jetzt sind es 158. Bei 14 Angaben haben sich Status, Datum, Sicherheit oder Notiz geändert, bei 15 weiteren nur die Quelle. Zwei Status sind anders. A05 bei Trade Republic ist teilweise, weil es dort zwei Private-Market-Fonds gibt. B10 bei comdirect ist unklar, weil sich die Quellen nicht prüfen ließen. An den Vorsprüngen ändert das nichts.
 10. **Abdeckung.** 99 Einträge aus dem Menü, den fünf Preisseiten, der Übersicht zum Wertpapierhandel und der Seite mit Neuheiten sind einzeln zugeordnet (`data/abdeckung.csv`). 59 gehören zu einem Angebot der Liste A, bei 40 steht der Grund, warum sie nicht zählen.
 11. **Karten zählen zusammen.** Debit- und Kreditkarte sind ein Angebot, so stand es von Anfang an in der Liste. Ob eine Karte mit Versicherungen allein ein Vorsprung wäre, wurde nicht geprüft.
+12. **Zwei weitere Angebote kamen nach der vierten Prüfung dazu.** Leerverkäufe (A31) stehen nur auf der Seite zu den deutschen Börsen, die Trading-API (A32) nur auf der Seite des ActiveTrader. A31 zählt, wenn Privatkunden Aktien verkaufen können, die sie nicht besitzen. A32 zählt, wenn Kunden Orders mit eigener Software über eine offizielle Schnittstelle aufgeben können. Beides hatte die Bank vor 2021. Bei A32 hat Scalable am 25. August 2026 nachgezogen, mit einer Kommandozeile und einem MCP-Server. Damit wurden aus 15 früheren Vorsprüngen 17, aus 8 aufgeholten 9 und aus 10 heutigen 11.
+13. **Die Abdeckung beruht jetzt auf der Sitemap der Bank.** In jeder Prüfung fehlte vorher noch ein Produkt. Darum sind nun alle 222 Seiten aus der Produkt-Sitemap von consorsbank.de zugeordnet, dazu die 99 Einträge aus Punkt 10 und neun Unterseiten. Von 330 Einträgen gehören 110 zu Liste A, bei 220 steht der Grund, warum sie nicht zählen. Angebote, die nur nach dem Login sichtbar sind, fehlen.
+14. **Auslandsbörsen zählen mit A07.** Trade Republic hat US-Börsen und andere Auslandsbörsen am selben Tag geöffnet, am 2. Juli 2026. Als eigener Eintrag wäre es ein weiterer Vorsprung, der an diesem Tag wegfiel.
+15. **B11 bei der Consorsbank ist jetzt nein statt unklar.** Zwei Übersichten vom Dezember 2026 nennen die Bank und fanden keine Verbindung zu KI-Assistenten. Von 173 Angaben sind damit 167 zweimal geprüft.

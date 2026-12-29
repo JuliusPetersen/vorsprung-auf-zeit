@@ -141,5 +141,11 @@ export function aktienrechnung({ kosten, orders, preis, bleiben, abholen }) {
   };
 }
 
+/** Customers needed per group to see a change from `anteil` by `unterschied` (both 0 to 1), 5 % error, 80 % power. */
+export function gruppengroesse(anteil, unterschied) {
+  const neu = anteil + unterschied;
+  return Math.ceil((1.959964 + 0.841621) ** 2 * (anteil * (1 - anteil) + neu * (1 - neu)) / unterschied ** 2);
+}
+
 /** How many of 100 have to react so that `kosten` per head pay off at `wert` per success. */
 export const grenze = (kosten, wert) => Math.ceil((kosten / wert) * 100 - 1e-9);
