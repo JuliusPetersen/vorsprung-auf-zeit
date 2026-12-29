@@ -227,8 +227,9 @@
   "id": "A10",
   "anbieter": "consorsbank",
   "werte": {
-   "notiz": "UpTrade, Prämie ab einer Aktie auf mehr als 100 Aktien.",
-   "geprueft": "ja"
+   "notiz": "UpTrade, Prämie ab einer Aktie. Zum Start gab es mehr als 100 passende Aktien, im Dezember 2026 mehr als 200.",
+   "geprueft": "ja",
+   "quelle_2": "https://www.consorsbank.de/web/Service/Neuheiten-fuer-Ihr-Banking-und-Trading"
   },
   "grund": "Mitteilung vom 21.9.2026 gelesen."
  },
@@ -889,11 +890,11 @@
    "datum": "2025-09-02",
    "sicherheit": "hoch",
    "geprueft": "ja",
-   "notiz": "Nur für Neukunden von 18 bis 30 Jahren, 0,95 Euro über Tradegate für fünf Jahre. Im Standardpreis kostet eine Order mindestens 9,95 Euro.",
+   "notiz": "Neukunden zahlen über Tradegate 0,95 Euro je Order, im Eröffnungsmonat und zwölf Monate danach. Mit RISE sind es für 18- bis 30-Jährige fünf Jahre. Danach kostet eine Order im Standardpreis mindestens 9,95 Euro.",
    "quelle": "https://www.consorsbank.de/content/dam/de-cb/b2c/content/pdf/ueber-uns/presse/pressemitteilungen-2025/pressemitteilung-rise-250908.pdf",
-   "quelle_2": "https://www.consorsbank.de/web/Wertpapierhandel/Preismodell"
+   "quelle_2": "https://www.consorsbank.de/web/Wertpapierhandel/Wertpapierdepot"
   },
-  "grund": "Gegenlesen: RISE übersehen. Gleiche Regel wie bei comdirect."
+  "grund": "Gegenlesen: RISE und die Aktion für alle Neukunden übersehen. Gleiche Regel wie bei comdirect."
  },
  {
   "id": "A25",
@@ -934,5 +935,155 @@
    "geprueft": "ja"
   },
   "grund": "Quelle gegengelesen."
+ },
+ {
+  "id": "A29",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Eigene Handelsplattform für CFDs. Ein Test vom 27.7.2020 führt sie schon.",
+   "quelle": "https://www.consorsbank.de/web/Wertpapierhandel/Depot-Software/cfd-handel",
+   "quelle_2": "https://www.boerse-online.de/nachrichten/aktien/zwoelf-cfd-broker-auf-herz-und-nieren-geprueft-wer-hat-das-beste-angebot-fuer-trader-20297717.html",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A29",
+  "anbieter": "trade_republic",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Zwei Tests nennen ausdrücklich keine CFDs, einer davon vom 30.11.2026.",
+   "quelle": "https://www.kagels-trading.de/trade-republic-nachteile/",
+   "quelle_2": "https://brokersandexchanges.com/reviews/trade-republic/",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A29",
+  "anbieter": "scalable",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "mittel",
+   "notiz": "Ein Test nennt ausdrücklich keine Optionen, Futures oder CFDs.",
+   "quelle": "https://brokersandexchanges.com/reviews/scalable-capital/",
+   "quelle_2": "",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A29",
+  "anbieter": "comdirect",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Eigenes CFD-Konto. Ein Test vom 27.7.2020 führt es schon.",
+   "quelle": "https://www.comdirect.de/wertpapierhandel/cfd-informationen.html",
+   "quelle_2": "https://www.boerse-online.de/nachrichten/aktien/zwoelf-cfd-broker-auf-herz-und-nieren-geprueft-wer-hat-das-beste-angebot-fuer-trader-20297717.html",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A29",
+  "anbieter": "ing",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "mittel",
+   "notiz": "Laut Test bietet die ING keine CFDs an, und in der Produktliste stehen keine.",
+   "quelle": "https://www.finanzen.net/ratgeber/broker/broker-im-test-ing-deutschland/",
+   "quelle_2": "https://www.ing.de/wertpapiere/",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A30",
+  "anbieter": "consorsbank",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Zehn Währungen. Im Pressearchiv steht schon am 17.12.2012 ein größeres Angebot an Fremdwährungskonten.",
+   "quelle": "https://www.consorsbank.de/web/Sparen-Anlegen/Anlegen/Fremdwaehrungskonto",
+   "quelle_2": "https://www.consorsbank.de/web/Ueber-uns/Presse/News-Archiv",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A30",
+  "anbieter": "trade_republic",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Laut Kundenvereinbarung von Dezember 2026 wird jeder Fremdwährungsbetrag in Euro umgerechnet.",
+   "quelle": "https://assets.traderepublic.com/assets/files/CA_DE-de.pdf",
+   "quelle_2": "https://usaktienhub.de/fx-gebuehren-vergleich",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A30",
+  "anbieter": "scalable",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "hoch",
+   "notiz": "Laut Hilfeseite gibt es kein Fremdwährungskonto, der Handel läuft nur in Euro.",
+   "quelle": "https://help.scalable.capital/en/account-opening-09f032ac/can-i-open-an-account-with-a-foreign-currency-629fd2f2",
+   "quelle_2": "https://usaktienhub.de/fx-gebuehren-vergleich",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A30",
+  "anbieter": "comdirect",
+  "werte": {
+   "status": "ja",
+   "datum": "",
+   "vor_2021": "",
+   "sicherheit": "hoch",
+   "notiz": "Währungsanlagekonto in zehn Währungen.",
+   "quelle": "https://www.comdirect.de/geldanlage/waehrungsanlagen.html",
+   "quelle_2": "https://www.broker-portal24.de/vergleiche/fremdwaehrungskonto-vergleich/",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
+ },
+ {
+  "id": "A30",
+  "anbieter": "ing",
+  "werte": {
+   "status": "nein",
+   "datum": "",
+   "vor_2021": "nein",
+   "sicherheit": "mittel",
+   "notiz": "Ein Vergleich vom Dezember 2026 schreibt, dass die ING kein Fremdwährungskonto hat.",
+   "quelle": "https://www.broker-portal24.de/vergleiche/fremdwaehrungskonto-vergleich/",
+   "quelle_2": "https://www.depot-vergleichen.de/fremdwaehrungskonten/",
+   "geprueft": "ja"
+  },
+  "grund": "Dritte Prüfung: Das Angebot steht nicht im Hauptmenü der Bank und fehlte deshalb in Liste A."
  }
 ]

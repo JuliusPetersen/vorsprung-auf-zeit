@@ -24,9 +24,7 @@ test("2026 lost the most leads of any year", () => {
 });
 
 test("direct bank and reverse numbers match", () => {
-  assert.equal(e.banken.comdirect.ja.length, 4);
-  assert.equal(e.banken.ing.ja.length, 4);
-  hat("haben comdirect und ING je vier auch");
+  hat(`Von den ${WORT[e.vorsprung_heute.length]} Angeboten hat comdirect ${WORT[e.banken.comdirect.ja.length]} auch, die ING ${WORT[e.banken.ing.ja.length]}`);
   assert.deepEqual(e.allein.map((i) => angebote.find((a) => a.id === i).name.replace(/ \(.*/, "")), ["UpTrade", "Überschuss-Sparen", "Autoleasing"]);
   hat(`Bei ${WORT[e.gezaehlt_b]} Angeboten waren die Neobroker vorn. ${gross(WORT[e.gegenrichtung.ja.length])}s davon`);
   assert.deepEqual(e.gegenrichtung.teilweise, ["B02"]);

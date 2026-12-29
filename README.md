@@ -6,10 +6,10 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 ## Ergebnis, Stand 29. Dezember 2026
 
-- Am 1. Januar 2021 hatte die Consorsbank mindestens 13 Angebote, die keiner der beiden Neobroker hatte. 8 davon sind aufgeholt. Mit drei neuen sind es heute 8.
+- Am 1. Januar 2021 hatte die Consorsbank mindestens 15 Angebote, die keiner der beiden Neobroker hatte. 8 davon sind aufgeholt. Mit drei neuen sind es heute 10.
 - 2026 sind drei Vorsprünge weggefallen. So viele waren es in keinem Jahr davor.
-- Von den 8 haben comdirect und ING je vier auch. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
-- Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen und eins teilweise.
+- Von den 10 hat comdirect sechs auch, die ING vier. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
+- Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen. Den Orderpreis von rund 1 Euro gibt es nur für Neukunden.
 
 ## Für wen
 
@@ -20,7 +20,7 @@ Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettb
 | Pfad | Inhalt |
 |---|---|
 | `data/codebuch.md` | Liste der Angebote und Regeln. Steht im ersten Commit, vor der Datensammlung. Abweichungen sind am Ende vermerkt |
-| `data/register.csv` | 155 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
+| `data/register.csv` | 165 Angaben zu fünf Anbietern mit Datum, Quelle und Sicherheit |
 | `data/meldungen.csv` | 24 weitere Starts und Ankündigungen |
 | `data/korrekturen.json` | Korrekturen nach dem Abgleich mit den Quellen, jede mit Grund |
 | `scripts/build_data.py` | rechnet aus den Tabellen `public/data.json` |
@@ -49,7 +49,7 @@ Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen i
 
 ## Wie die Belege entstanden sind
 
-Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 76 der 155 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 13 früheren und die 8 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Ein unabhängiger Prüflauf hat danach einen Fehler gefunden. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin, vorher standen hier 14 und 9.
+Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 86 der 165 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 15 früheren und die 10 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Zwei unabhängige Prüfläufe haben danach Fehler gefunden. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin. Und CFD-Handel und Fremdwährungskonto fehlten in der Liste, weil sie nicht im Hauptmenü der Bank stehen.
 
 ## Noch nicht geprüft
 

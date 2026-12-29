@@ -39,7 +39,7 @@ function folie1() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
   s.addText(`Von mindestens ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, mit ${e.neu.length} neuen sind es heute ${e.vorsprung_heute.length}`, { placeholder: "title" });
   // drawn as plain shapes: PowerPoint has no lane chart, and shapes also show up in mail and phone previews
-  const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.268;
+  const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.24;
   const x = (tag) => X0 + ((Date.parse(tag) - Date.parse(e.start)) / (Date.parse(e.stichtag) - Date.parse(e.start))) * (X1 - X0);
   for (let j = 2021; j <= 2026; j++) txt(s, String(j), { x: x(`${j}-01-01`), y: 1.98, w: 0.6, h: 0.24, fontSize: 11, color: C.text2, objectName: `Jahr ${j}` });
   d.spuren.forEach((sp, i) => {
@@ -54,16 +54,16 @@ function folie1() {
   }
   const punkte = [
     [String(e.vorsprung_heute.length), "Angebote haben heute weder Trade Republic noch Scalable. Sechs davon gehören zu Konto, Sparen und Kredit."],
-    [String(e.allein.length), `davon haben auch comdirect und ING nicht oder nur teilweise: ${e.allein.map((i) => name[i].replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " und $1")}.`],
-    ["2027", "will Trade Republic Kunden, die ihr Altersvorsorgedepot verwalten lassen, Fachleute am Telefon bieten. Die Produktseite der Consorsbank nennt so etwas nicht."],
+    [String(e.allein.length), `davon haben auch comdirect und ING nicht oder nur teilweise: ${e.allein.map((i) => name[i].replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " und $1")}. Leasing kommt von Arval, das auch zu BNP Paribas gehört.`],
+    ["2027", "will Trade Republic Kunden mit verwaltetem Altersvorsorgedepot Fachleute am Telefon bieten. Auf der Produktseite der Consorsbank steht dazu nichts."],
   ];
   punkte.forEach(([z, t], i) => {
-    const y = 1.62 + i * 1.72;
+    const y = [1.55, 3.08, 4.95][i];
     txt(s, z, { x: 8.95, y, w: 3.8, h: 0.62, fontSize: 36, bold: true, objectName: `Zahl ${i + 1}` });
     txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 1.08, fontSize: 14, objectName: `Aussage ${i + 1}` });
   });
-  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 27 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.", { placeholder: "quelle" });
-  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Mindestens heißt, dass vermittelte Angebote der Neobroker aus der Zeit davor übersehen sein können. Tagesgeld und Festgeld zählen nicht mit, weil Scalable beides seit September 2019 über Raisin vermittelt.");
+  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 29 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.", { placeholder: "quelle" });
+  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Mindestens heißt, dass vermittelte Angebote der Neobroker aus der Zeit davor übersehen sein können. Tagesgeld und Festgeld zählen nicht mit, weil Scalable beides seit September 2019 über Raisin vermittelt. CFD-Handel und Fremdwährungskonto stehen nicht im Hauptmenü der Bank und wurden nachgetragen.");
 }
 
 function folie2() {
@@ -71,9 +71,9 @@ function folie2() {
   s.addText("Vorschlag: UpTrade nach der Apple-Aktion prüfen, Fachleute zur Altersvorsorge ans Telefon holen", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["Nach der Apple-Aktion entscheiden, wie es mit UpTrade weitergeht", "Eine Apple-Aktie kostet knapp 300 Euro. Bei 1,5 Prozent Gebühr braucht ein Kunde dafür rund 20.000 Euro an Prämien. Spread und andere Orders nicht gerechnet.", "Wie viele neue Kunden starten einen zweiten UpTrade ohne Geschenk? Unter einem Viertel nicht wiederholen."],
-    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic hat das am 15. Dezember 2026 für Kunden der Vermögensverwaltung angekündigt. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welchen Anteil der Fragen darf der Service ohne Anlageberatung beantworten? Unter der Hälfte lassen oder Beratung anbieten."],
-    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben vergleichbare Depotkunden mit Girokonto länger? Unter fünf Prozentpunkten nach einem Jahr nicht weiter ausbauen."],
+    ["Nach der Apple-Aktion entscheiden, wie es mit UpTrade weitergeht", "Eine Apple-Aktie kostet rund 300 Euro. Nur über die Gebühr von 1,5 Prozent braucht es dafür rund 20.000 Euro Prämien je Kunde. Andere Einnahmen sind nicht gerechnet.", "Wie viele neue Kunden starten einen zweiten UpTrade ohne Geschenk? Unter einem Viertel nicht wiederholen."],
+    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic plant das für Kunden der Vermögensverwaltung. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welchen Anteil der Fragen darf der Service ohne Anlageberatung beantworten? Unter der Hälfte lassen oder Beratung anbieten."],
+    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben vergleichbare Depotkunden mit Girokonto länger? Unter fünf Prozentpunkten nach einem Jahr nicht ausbauen."],
   ];
   s.addTable([["Entscheidung", "Warum", "Vorher intern prüfen, Grenze als Annahme"].map(kopf),
     ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 15 } })))],
@@ -84,7 +84,7 @@ function folie2() {
     { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
   s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
-  s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte. Die Grenzwerte sind meine Annahmen und müssten vor der Messung festgelegt werden. Rechnung zu UpTrade: 300 Euro geteilt durch 1,5 Prozent sind 20.000 Euro Prämien. Der Wert der Aktie stammt aus Computerbild, die Gebühr von der Produktseite.");
+  s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte. Die Grenzwerte sind meine Annahmen und müssten vor der Messung festgelegt werden. Rechnung zu UpTrade: 300 Euro geteilt durch 1,5 Prozent sind 20.000 Euro Prämien. Dazu kommen der Spread, andere Orders und 9,95 Euro, wenn ein Kunde seine Aktien am Ende abgeben muss. Wie oft das passiert, ist von außen nicht zu sehen. Trade Republic hat die Betreuung am 15. Dezember 2026 angekündigt. Der Wert der Aktie stammt aus Computerbild, die Gebühr von der Produktseite.");
 }
 
 (async () => {
