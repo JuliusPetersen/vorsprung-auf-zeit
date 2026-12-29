@@ -97,9 +97,9 @@ def main():
     ue.insert_chart("F4", ch, {"description": "Säulen: Vorsprünge der Consorsbank am Ende der Jahre 2021 bis 2026"})
     hinweise = [
         "Ein Datum ist der erste Tag, an dem Privatkunden in Deutschland das Angebot nutzen konnten. Ist nur der Monat bekannt, steht der Monatserste.",
-        "1. Januar 2021 ist der Beginn der Messung. Die 14 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
+        "1. Januar 2021 ist der Beginn der Messung. Die 13 Vorsprünge von damals sind älter, darum ist ihre Dauer eine Mindestdauer.",
         "Vorsprung heißt, dass weder Trade Republic noch Scalable das Angebot hat. comdirect oder ING können es haben. Das zeigt das Blatt Register.",
-        "Festgeld ist ab September 2022 sicher belegt. Gab es das schon Anfang 2021, waren es 15 Vorsprünge und 10 davon sind aufgeholt.",
+        "Tagesgeld und Festgeld zählen nicht als Vorsprung, weil Scalable beides seit September 2019 über Raisin vermittelt.",
         "Unabhängige Arbeitsprobe von Julius Petersen, Stand 29.12.2026. Keine Verbindung zu den genannten Anbietern, keine Anlageberatung.",
     ]
     for r, t in enumerate(hinweise, 20):

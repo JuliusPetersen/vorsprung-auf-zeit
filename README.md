@@ -6,8 +6,8 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 ## Ergebnis, Stand 29. Dezember 2026
 
-- Am 1. Januar 2021 hatte die Consorsbank mindestens 14 Angebote, die keiner der beiden Neobroker hatte. 9 davon sind aufgeholt. Mit drei neuen sind es heute 8.
-- 2026 sind vier Vorsprünge weggefallen, Festgeld mitgezählt. So viele waren es in keinem Jahr davor.
+- Am 1. Januar 2021 hatte die Consorsbank mindestens 13 Angebote, die keiner der beiden Neobroker hatte. 8 davon sind aufgeholt. Mit drei neuen sind es heute 8.
+- 2026 sind drei Vorsprünge weggefallen. So viele waren es in keinem Jahr davor.
 - Von den 8 haben comdirect und ING je vier auch. Übrig bleiben UpTrade, Überschuss-Sparen und Autoleasing. UpTrade gibt es bei comdirect teilweise.
 - Von zehn Angeboten, mit denen die Neobroker vorn waren, hat die Consorsbank eins übernommen und eins teilweise.
 
@@ -49,7 +49,7 @@ Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen i
 
 ## Wie die Belege entstanden sind
 
-Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 76 der 155 Angaben wurden ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 14 früheren und die 8 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind.
+Claude, eine KI, hat die Belege in meinem Auftrag gesucht und eingetragen. 76 der 155 Angaben hat Claude ein zweites Mal mit der Quelle verglichen, darunter alle, an denen die 13 früheren und die 8 heutigen Vorsprünge hängen. Die Spalte `geprueft` im Register zeigt, welche das sind. Ein unabhängiger Prüflauf hat danach einen Fehler gefunden. Scalable vermittelt Tagesgeld und Festgeld schon seit 2019 über Raisin, vorher standen hier 14 und 9.
 
 ## Noch nicht geprüft
 

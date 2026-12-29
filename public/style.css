@@ -104,6 +104,7 @@ select, input[type=search], input[type=date] { font: inherit; font-size: 1rem; c
 .vorschlaege li { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: .7rem; align-content: start; }
 .pruefen { font-size: .97rem; color: var(--tinte-2); }
 .pruefen strong { color: var(--tinte); font-weight: 620; }
+.vorschlaege li div > * + * { margin-top: .6rem; }
 .dagegen { margin-top: 2.25rem; max-width: 46em; }
 .dagegen p { margin-top: .5rem; }
 .dateien { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem; }

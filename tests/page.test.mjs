@@ -11,7 +11,7 @@ const WORT = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben",
 const gross = (w) => w[0].toUpperCase() + w.slice(1);
 
 test("headline numbers in the text match the data", () => {
-  hat(`Von ${e.vorsprung_2021.length} Vorsprüngen der Consorsbank sind ${e.aufgeholt.length} aufgeholt`);
+  hat(`Von mindestens ${e.vorsprung_2021.length} Vorsprüngen der Consorsbank sind ${e.aufgeholt.length} aufgeholt`);
   hat(`${gross(WORT[e.neu.length])} neue sind dazugekommen, heute sind es ${e.vorsprung_heute.length}`);
   assert.equal(e.vorsprung_2021.length - e.aufgeholt.length + e.neu.length, e.vorsprung_heute.length);
 });
@@ -19,7 +19,7 @@ test("headline numbers in the text match the data", () => {
 test("2026 lost the most leads of any year", () => {
   const jahre = {};
   for (const s of spuren) if (s.bis) jahre[s.bis.slice(0, 4)] = (jahre[s.bis.slice(0, 4)] ?? 0) + 1;
-  hat(`2026 sind ${WORT[jahre[2026]]} Vorsprünge weggefallen, Festgeld mitgezählt`);
+  hat(`2026 sind ${WORT[jahre[2026]]} Vorsprünge weggefallen. So viele waren es in keinem Jahr davor`);
   for (const [j, n] of Object.entries(jahre)) if (j !== "2026") assert.ok(n < jahre[2026]);
 });
 

@@ -144,9 +144,10 @@
   "id": "A13",
   "anbieter": "trade_republic",
   "werte": {
-   "geprueft": "ja"
+   "geprueft": "ja",
+   "quelle_2": ""
   },
-  "grund": "Biallo vom 8.12.2026 gelesen."
+  "grund": "Biallo vom 8.12.2026 gelesen. Zweite Adresse nicht mehr erreichbar."
  },
  {
   "id": "A28",
@@ -176,7 +177,8 @@
   "id": "A13",
   "anbieter": "scalable",
   "werte": {
-   "geprueft": "ja"
+   "geprueft": "ja",
+   "notiz": "Laut Hilfeseite gibt es nur Einzelkonten. Ein Vergleichsportal nennt Gemeinschaftskonten, widerspricht sich aber auf derselben Seite."
   },
   "grund": "Hilfeseite gelesen."
  },
@@ -184,9 +186,16 @@
   "id": "A18",
   "anbieter": "scalable",
   "werte": {
+   "status": "ja",
+   "datum": "2019-09-20",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Festgeld vermittelt über Raisin seit September 2019. Eigenes Festgeld für 12 oder 24 Monate seit September 2026.",
+   "quelle": "https://www.it-finanzmagazin.de/scalable-capital-erweitert-angebot-um-tages-und-festgeld-von-raisin-95118/",
+   "quelle_2": "https://de.scalable.capital/newsroom/fixed-term",
    "geprueft": "ja"
   },
-  "grund": "Mitteilung vom 1.9.2026 gelesen."
+  "grund": "Vermitteltes Festgeld war übersehen. Vermittelte Angebote zählen bei allen Anbietern."
  },
  {
   "id": "A08",
@@ -564,12 +573,16 @@
   "id": "A17",
   "anbieter": "scalable",
   "werte": {
-   "notiz": "Zins auf Guthaben seit Februar 2023, zuerst nur mit PRIME+.",
-   "geprueft": "ja",
-   "quelle": "https://www.dasinvestment.com/scalable-zinsen-attacke-trade-republic/",
-   "quelle_2": "https://de.scalable.capital/zinsuebersicht"
+   "status": "ja",
+   "datum": "2019-09-20",
+   "vor_2021": "ja",
+   "sicherheit": "hoch",
+   "notiz": "Tagesgeld vermittelt über Raisin seit September 2019. Zins auf das Guthaben im Broker seit Februar 2023.",
+   "quelle": "https://www.it-finanzmagazin.de/scalable-capital-erweitert-angebot-um-tages-und-festgeld-von-raisin-95118/",
+   "quelle_2": "https://extraetf.com/de/news/scalable-capital-kooperiert-mit-raisin",
+   "geprueft": "ja"
   },
-  "grund": "Kürzer gefasst. Alte Adresse nicht mehr erreichbar. Alte Adresse nicht mehr erreichbar."
+  "grund": "Vermitteltes Tagesgeld war übersehen. Vermittelte Angebote zählen bei allen Anbietern."
  },
  {
   "id": "A21",

@@ -37,9 +37,9 @@ const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, color: C.tex
 
 function folie1() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText(`Von ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, mit ${e.neu.length} neuen sind es heute ${e.vorsprung_heute.length}`, { placeholder: "title" });
+  s.addText(`Von mindestens ${e.vorsprung_2021.length} Vorsprüngen gegenüber den Neobrokern sind ${e.aufgeholt.length} aufgeholt, mit ${e.neu.length} neuen sind es heute ${e.vorsprung_heute.length}`, { placeholder: "title" });
   // drawn as plain shapes: PowerPoint has no lane chart, and shapes also show up in mail and phone previews
-  const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.248;
+  const X0 = 2.75, X1 = 6.75, Y0 = 2.3, H = 0.268;
   const x = (tag) => X0 + ((Date.parse(tag) - Date.parse(e.start)) / (Date.parse(e.stichtag) - Date.parse(e.start))) * (X1 - X0);
   for (let j = 2021; j <= 2026; j++) txt(s, String(j), { x: x(`${j}-01-01`), y: 1.98, w: 0.6, h: 0.24, fontSize: 11, color: C.text2, objectName: `Jahr ${j}` });
   d.spuren.forEach((sp, i) => {
@@ -55,27 +55,27 @@ function folie1() {
   const punkte = [
     [String(e.vorsprung_heute.length), "Angebote haben heute weder Trade Republic noch Scalable. Sechs davon gehören zu Konto, Sparen und Kredit."],
     [String(e.allein.length), `davon haben auch comdirect und ING nicht oder nur teilweise: ${e.allein.map((i) => name[i].replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " und $1")}.`],
-    ["2027", "bietet Trade Republic im Altersvorsorgedepot Fachleute am Telefon und im Chat, für 0,30 Prozent im Jahr. Auf der Produktseite der Consorsbank steht dazu nichts."],
+    ["2027", "will Trade Republic Kunden, die ihr Altersvorsorgedepot verwalten lassen, Fachleute am Telefon bieten. Die Produktseite der Consorsbank nennt so etwas nicht."],
   ];
   punkte.forEach(([z, t], i) => {
     const y = 1.62 + i * 1.72;
     txt(s, z, { x: 8.95, y, w: 3.8, h: 0.62, fontSize: 36, bold: true, objectName: `Zahl ${i + 1}` });
-    txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 0.95, fontSize: 14, objectName: `Aussage ${i + 1}` });
+    txt(s, t, { x: 8.95, y: y + 0.63, w: 3.8, h: 1.08, fontSize: 14, objectName: `Aussage ${i + 1}` });
   });
-  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 27 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist. Festgeld ist der zehnte aufgeholte Balken. Es zählt nicht zu den 14, weil sein Beginn vor 2021 nicht sicher belegt ist.", { placeholder: "quelle" });
-  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Festgeld ist erst ab September 2022 sicher belegt. Gab es das schon Anfang 2021, waren es 15 Vorsprünge und 10 davon sind aufgeholt. Der Vorsprung bei Festgeld zählt bei den vier Verlusten 2026 mit.");
+  s.addText("Arbeitsprobe von Julius Petersen aus öffentlichen Quellen, 27 Angebote, Stand 29.12.2026. Verglichen wird, ob es ein Angebot gibt, nicht wie gut es ist.", { placeholder: "quelle" });
+  s.addNotes("Beginn der Messung ist der 1. Januar 2021. Mindestens heißt, dass vermittelte Angebote der Neobroker aus der Zeit davor übersehen sein können. Tagesgeld und Festgeld zählen nicht mit, weil Scalable beides seit September 2019 über Raisin vermittelt.");
 }
 
 function folie2() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText("Vorschlag: UpTrade nach vorn stellen und Fachleute für die Altersvorsorge ans Telefon holen", { placeholder: "title" });
+  s.addText("Vorschlag: UpTrade nach der Apple-Aktion prüfen, Fachleute zur Altersvorsorge ans Telefon holen", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["UpTrade in die erste Reihe stellen", "Einziges Angebot für Anleger, das ich in dieser Form bei keinem der vier Wettbewerber gefunden habe.", "Wie viele Kunden halten mindestens eine der mehr als 100 passenden Aktien? Wie viele haben UpTrade seit September genutzt?"],
-    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic hat das am 15. Dezember 2026 für 0,30 Prozent im Jahr angekündigt. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welche Fragen kommen heute am Telefon an, und welche darf der Service ohne Anlageberatung beantworten?"],
-    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben Depotkunden mit Girokonto länger, und handeln sie mehr?"],
+    ["Nach der Apple-Aktion entscheiden, wie es mit UpTrade weitergeht", "Eine Apple-Aktie kostet knapp 300 Euro. Bei 1,5 Prozent Gebühr braucht ein Kunde dafür rund 20.000 Euro an Prämien. Spread und andere Orders nicht gerechnet.", "Wie viele neue Kunden starten einen zweiten UpTrade ohne Geschenk? Unter einem Viertel nicht wiederholen."],
+    ["Fachleute für das Altersvorsorgedepot ans Telefon holen", "Trade Republic hat das am 15. Dezember 2026 für Kunden der Vermögensverwaltung angekündigt. Auf der Produktseite der Consorsbank steht dazu nichts.", "Welchen Anteil der Fragen darf der Service ohne Anlageberatung beantworten? Unter der Hälfte lassen oder Beratung anbieten."],
+    ["Konto und Kredit daran messen, ob Kunden bleiben", "Dispo, Ratenkredit und Baufinanzierung haben comdirect und ING auch. Einen höheren Orderpreis erklären sie kaum.", "Bleiben vergleichbare Depotkunden mit Girokonto länger? Unter fünf Prozentpunkten nach einem Jahr nicht weiter ausbauen."],
   ];
-  s.addTable([["Entscheidung", "Warum", "Vorher intern prüfen"].map(kopf),
+  s.addTable([["Entscheidung", "Warum", "Vorher intern prüfen, Grenze als Annahme"].map(kopf),
     ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 15 } })))],
   { x: 0.6, y: 1.65, w: 12.1, colW: [3.3, 4.5, 4.3], rowH: [0.45, 1.0, 1.3, 0.75], margin: [0.1, 0.14, 0.1, 0.14], valign: "top", border: { type: "solid", pt: 0.75, color: "C9D5E6" }, objectName: "Entscheidungen" });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 5.45, w: 12.1, h: 1.15, fill: { color: C.background2 }, objectName: "Fläche Gegenargument" });
@@ -84,7 +84,7 @@ function folie2() {
     { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
   s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
-  s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte.");
+  s.addNotes("Die drei Vorschläge sind Annahmen von außen. Jede Zeile nennt die interne Zahl, die vor einer Entscheidung vorliegen sollte. Die Grenzwerte sind meine Annahmen und müssten vor der Messung festgelegt werden. Rechnung zu UpTrade: 300 Euro geteilt durch 1,5 Prozent sind 20.000 Euro Prämien. Der Wert der Aktie stammt aus Computerbild, die Gebühr von der Produktseite.");
 }
 
 (async () => {
