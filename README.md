@@ -15,7 +15,7 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettbewerb schreiben muss. Heute heißt das, Pressemeldungen und Vergleichsseiten einzeln zu lesen. Die zeigen den Stand, aber nicht die Zeit. Hier wählt man das Datum der letzten Sitzung und kopiert den Absatz mit Quellen. Woran ich den Nutzen messen würde: Zeit bis zum fertigen Absatz und Zahl der Korrekturen durch die Fachabteilung.
 
-## Aufbau
+## Dateien und Skripte
 
 | Pfad | Inhalt |
 |---|---|
@@ -40,7 +40,7 @@ npm test
 
 Die Tests vergleichen die Rechnung im Browser mit der in Python und die Zahlen im Text der Seite mit den Daten. `tests/check_xlsx.py` rechnet die Excel-Datei mit einer zweiten Software nach.
 
-## Entscheidungen
+## Entscheidungen beim Messen
 
 - **Datum statt Punkte.** Ein Funktionsvergleich mit Punkten zeigt, wer heute mehr hat. Für die Strategie ist wichtiger, wie schnell ein Vorsprung verschwindet.
 - **Teilweise zählt nicht als gleichgezogen.** Sonst sähe die Consorsbank schlechter aus, als sie ist.
@@ -55,6 +55,6 @@ Niemand aus einer Bank hat die Seite bisher benutzt. Offen ist, ob Personal Inve
 
 Curinos (Digital Banking Analyzer) und Corporate Insight (Broker Monitor) vergleichen Funktionen von Banken und Brokern, vor allem in den USA. Finanztest und justETF vergleichen Depots für Anleger. In 23 Suchen am 29. Dezember 2026 habe ich nichts gefunden, das zeigt, wie lange ein Vorsprung einer deutschen Direktbank gehalten hat.
 
-## Technik
+## Womit gebaut
 
 HTML, CSS und JavaScript ohne Framework, Cloudflare Workers als Hosting. Gebaut mit Claude Code. Schrift Archivo unter der SIL Open Font License, siehe `public/fonts/OFL.txt`.
