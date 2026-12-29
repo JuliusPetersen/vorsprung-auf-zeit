@@ -3,7 +3,7 @@
 A 403 or 429 is reported and left alone: the page blocks scripts, it has to be opened by hand.
 Usage: python3 scripts/check_links.py
 """
-import csv, json, pathlib, subprocess
+import csv, json, pathlib, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -12,6 +12,7 @@ urls = set()
 for name, cols in (("register.csv", ("quelle", "quelle_2")), ("meldungen.csv", ("quelle",))):
     for r in csv.DictReader(open(ROOT / "data" / name)):
         urls |= {r[c] for c in cols if r.get(c)}
+urls |= {u.replace("&amp;", "&") for u in re.findall(r'href="(https?://[^"]+)"', (ROOT / "public" / "index.html").read_text())}
 seen = json.loads(CACHE.read_text()) if CACHE.exists() else {}
 
 
