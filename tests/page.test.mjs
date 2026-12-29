@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aktienrechnung, datumText, grenze, gruppengroesse, mitGebuehr, rueckruf } from "../public/logic.js";
+import { aktienrechnung, aufgerundet, datumText, grenze, gruppengroesse, mitGebuehr, rueckruf } from "../public/logic.js";
 
 const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
 const { ergebnis: e, register, spuren, angebote, meldungen, plan } = JSON.parse(lies("data.json"));
@@ -66,8 +66,7 @@ test("limits in the proposals come from the same calculation", () => {
   hat("Bei 10 Orders bringt keine der beiden Varianten in fünf Jahren Geld");
   hat(`bringt rund ${Math.round((mitGebuehr(vorgabe.orders) * vorgabe.preis) / 10) * 10} Euro Gebühren im Jahr`);
   hat(`Ist ein Umzug nur 100 Euro wert, sind es ${grenze(25, 100)}`);
-  assert.equal(Math.round(gruppengroesse(0.5, 0.024) / 100) * 100, 6800);
-  assert.equal(Math.round(gruppengroesse(0.5, 0.085) / 100) * 100, 500);
+  hat(`Beim Girokonto sind es rund ${aufgerundet(gruppengroesse(0.5, 0.024)).toLocaleString("de-DE")} je Gruppe`);
   hat(`müssen 100 Gespräche mindestens ${grenze(25, 150)} zusätzliche Umzüge bringen`);
   hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, mitGebuehr(vorgabe.orders) * vorgabe.preis)} zusätzlich bleiben`);
 });
@@ -89,7 +88,7 @@ test("callback calculator on the page starts with the numbers in the text", () =
   const v = Object.fromEntries(["kosten", "wert", "fertig", "annahme"].map((k) => [k, Number(html.match(new RegExp(`id="t-${k}"[^>]*value="([^"]+)"`))[1])]));
   const r = rueckruf(v);
   hat(`Kostet ein Gespräch ${v.kosten} Euro und ist ein Umzug der Bank ${v.wert} Euro wert, müssen 100 Gespräche mindestens ${r.noetig}`);
-  hat(`braucht es rund ${Math.round(r.gruppe / 100) * 100} Kunden je Gruppe`);
+  hat(`braucht es rund ${aufgerundet(r.gruppe)} Kunden je Gruppe`);
 });
 
 test("coverage table: every entry is mapped or has a reason, and the counts in the text are right", () => {

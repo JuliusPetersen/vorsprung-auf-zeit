@@ -15,7 +15,7 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 Drei Versuche, jeder mit einer Zahl, an der er gemessen wird, und einer Grenze, die vorher feststeht.
 
-1. Einen Rückruf für Kunden, die einen alten Riester-Vertrag umziehen. Nur dieser Versuch gibt noch 2027 eine Antwort.
+1. Einen Rückruf für Kunden, die einen alten Riester-Vertrag mitbringen wollen, bevor sie den neuen abschließen. Nur dieser Versuch gibt noch 2027 eine Antwort.
 2. Das Girokonto in dem Monat anbieten, in dem der Orderpreis steigt.
 3. Die Apple-Aktie zu UpTrade erst nach 13 Monaten buchen, wenn neue Kunden den vollen Orderpreis zahlen.
 

@@ -64,6 +64,10 @@ test("callback: limit and group size, and when it cannot pay off", () => {
   assert.equal(L.rueckruf({ ...vorgabe, kosten: 0 }).gruppe, null);
 });
 
+test("group sizes are rounded up", () => {
+  assert.deepEqual([64, 244, 536, 1000, 6806].map(L.aufgerundet), [64, 250, 550, 1000, 6900]);
+});
+
 test("free share: default case, checked by hand", () => {
   const r = L.aktienrechnung({ kosten: 300, orders: 18, preis: 9.95, bleiben: 50, abholen: 70 });
   // 17 of 18 orders carry a fee (one free trade): nothing for 13 months, afterwards 0.5 x 17 / 12 x 9.95 = 7.0479 a month

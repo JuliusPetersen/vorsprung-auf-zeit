@@ -1,5 +1,5 @@
 import {
-  NAMEN, BLOECKE, absatz, aktienrechnung, bewegungen, lage, rueckruf, eintragsfehler, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
+  NAMEN, BLOECKE, absatz, aktienrechnung, aufgerundet, bewegungen, lage, rueckruf, eintragsfehler, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
 } from "./logic.js";
 
 const $ = (s) => document.querySelector(s);
@@ -184,9 +184,9 @@ function start(data) {
         : !r.moeglich ? "Mit diesen Zahlen lohnt sich ein Rückruf nicht."
           : `100 Gespräche müssen mindestens ${r.noetig} zusätzliche Umzüge bringen.`;
       $("#t-satz2").textContent = !gut ? ""
-        : !r.moeglich ? "Es müssten mehr Umzüge dazukommen, als heute überhaupt abgebrochen werden."
+        : !r.moeglich ? "Es müssten mehr Umzüge dazukommen, als überhaupt noch möglich sind."
           : r.gruppe === null ? "Nimmt niemand den Rückruf an oder kostet er nichts, gibt es nichts zu messen."
-            : `Um das zu erkennen, braucht der Versuch rund ${(r.gruppe < 100 ? r.gruppe : Math.round(r.gruppe / 100) * 100).toLocaleString("de-DE")} Kunden je Gruppe.`;
+            : `Um das zu erkennen, braucht der Versuch rund ${aufgerundet(r.gruppe).toLocaleString("de-DE")} Kunden je Gruppe.`;
     };
     for (const f of Object.values(felder)) f.addEventListener("input", zeige);
     zeige();

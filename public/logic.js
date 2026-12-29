@@ -121,6 +121,9 @@ export const RABATTMONATE = 13;
  * kosten: euros per share, orders: per customer and year, preis: fee per order after the discount,
  * bleiben: of 100 new customers, how many keep trading, abholen: how many collect the share if it is booked after the discount.
  */
+// group sizes are rounded up, otherwise the test would be weaker than stated
+export const aufgerundet = (n) => { const stufe = n < 100 ? 1 : n < 1000 ? 50 : 100; return Math.ceil(n / stufe) * stufe; };
+
 // the bank gives one order without a fee after the 10th, 100th and 250th order of a calendar year
 export const mitGebuehr = (orders) => orders - [10, 100, 250].filter((n) => orders > n).length;
 

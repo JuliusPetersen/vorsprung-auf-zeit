@@ -102,12 +102,12 @@ def rueckruf(ws, F):
     """Same maths as rueckruf() in public/logic.js."""
     ws.set_column(0, 0, 66, F["text"]); ws.set_column(1, 1, 22, F["text"]); ws.set_column(2, 2, 78, F["text"])
     ws.write(0, 0, "Wann lohnt sich ein Rückruf beim Riester-Umzug?", F["titel"])
-    ws.write(1, 0, "Gelbe Felder sind Eingaben. Alle vier sind Annahmen, denn öffentlich ist keine davon.", F["klein"])
+    ws.write(1, 0, "Gelbe Felder sind Eingaben. Die vorgegebenen Zahlen sind Annahmen, die echten kennt nur die Bank.", F["klein"])
     ws.write_row(3, 0, ["Eingaben", "Wert", "Herkunft"], F["kopf"])
     for r, (t, w, q) in enumerate([
         ("Kosten je Gespräch in Euro", 25, "Annahme. Eine halbe Stunde, wenn die Stunde 50 Euro kostet."),
-        ("Wert eines Umzugs für die Bank in Euro", 150, "Annahme. So viel zahlt Scalable im Höchstfall, wenn es die Gebühr des alten Anbieters übernimmt. Für die Consorsbank kann ein Umzug weniger wert sein, denn sie nimmt dafür nichts."),
-        ("Von 100 Umzügen werden heute fertig", 50, "Annahme."),
+        ("Wert eines Umzugs für die Bank in Euro", 150, "Annahme. So hoch darf die Gebühr des alten Anbieters sein, die Scalable übernimmt. Für die Consorsbank kann ein Umzug weniger wert sein, denn sie nimmt dafür nichts."),
+        ("Von 100 Interessierten ziehen ohne Rückruf um", 50, "Annahme. Gemeint sind Kunden, die einen Riester-Vertrag mitbringen wollen. Der Anteil kann deutlich niedriger sein."),
         ("Von 100 Kunden nehmen den Rückruf an", 50, "Annahme."),
     ], 4):
         ws.write(r, 0, t, F["text"]); ws.write_number(r, 1, w, F["ein"]); ws.write(r, 2, q, F["klein"])
