@@ -1,4 +1,4 @@
-"""Builds public/data.json from the three CSV files and computes the headline numbers.
+"""Builds public/data.json from the CSV files in data/ and computes the headline numbers.
 
 Usage: python3 scripts/build_data.py
 """
@@ -92,6 +92,7 @@ def main():
         "ergebnis": ergebnis, "spuren": spuren, "angebote": angebote,
         "register": [{k: v for k, v in r.items() if v} for r in register],
         "meldungen": [{k: v for k, v in m.items() if v} for m in meldungen],
+        "plan": {"phasen": read("versuche.csv"), "schritte": read("termine.csv")},
     }
     (ROOT / "public" / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(json.dumps(ergebnis, ensure_ascii=False, indent=1))

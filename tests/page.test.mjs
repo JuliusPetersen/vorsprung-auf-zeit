@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { aktienrechnung, grenze, gruppengroesse } from "../public/logic.js";
+import { aktienrechnung, datumText, grenze, gruppengroesse, rueckruf } from "../public/logic.js";
 
 const lies = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
-const { ergebnis: e, register, spuren, angebote, meldungen } = JSON.parse(lies("data.json"));
+const { ergebnis: e, register, spuren, angebote, meldungen, plan } = JSON.parse(lies("data.json"));
 const html = lies("index.html");
 const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const csv = (p) => readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8").trim().split(/\r?\n/).slice(1)
@@ -69,6 +69,26 @@ test("limits in the proposals come from the same calculation", () => {
   assert.equal(Math.round(gruppengroesse(0.5, 0.065) / 100) * 100, 900);
   hat(`müssen 100 Gespräche mindestens ${grenze(25, 200)} zusätzliche Umzüge bringen`);
   hat(`müssen von 100 neuen Kontokunden mindestens ${grenze(20, vorgabe.orders * vorgabe.preis)} zusätzlich bleiben`);
+});
+
+test("schedule: only the callback is decided in 2027, and steps match the phases", () => {
+  const ende = Object.fromEntries(plan.phasen.filter((p) => p.phase === "entscheidung").map((p) => [p.versuch, p.von]));
+  assert.deepEqual(Object.keys(ende).filter((v) => ende[v].startsWith("2027")), ["1"]);
+  hat("Nur der Rückruf gibt noch 2027 eine Antwort");
+  const letzte = (v) => plan.schritte.filter((s) => s.versuch === v && /^Über/.test(s.schritt)).at(-1).bis;
+  for (const v of ["1", "2", "3"]) assert.equal(letzte(v), ende[v]);
+  // the old contract ends with three months' notice to the end of a quarter
+  assert.equal(plan.phasen.find((p) => p.versuch === "1" && p.phase === "versuch").bis, "2027-09-30");
+  hat("Umzüge, deren Kündigung bis zum 30. September beim alten Anbieter liegt");
+  for (const s of plan.schritte) assert.ok(![0, 6].includes(new Date(s.bis).getUTCDay()), `Wochenende: ${datumText(s.bis)}`);
+  assert.deepEqual(plan.schritte.map((s) => s.bis), plan.schritte.map((s) => s.bis).sort());
+});
+
+test("callback calculator on the page starts with the numbers in the text", () => {
+  const v = Object.fromEntries(["kosten", "wert", "fertig", "annahme"].map((k) => [k, Number(html.match(new RegExp(`id="t-${k}"[^>]*value="([^"]+)"`))[1])]));
+  const r = rueckruf(v);
+  hat(`Kostet ein Gespräch ${v.kosten} Euro und ist ein Umzug der Bank ${v.wert} Euro wert, müssen 100 Gespräche mindestens ${r.noetig}`);
+  hat(`braucht es rund ${Math.round(r.gruppe / 100) * 100} Kunden je Gruppe`);
 });
 
 test("coverage table: every entry is mapped or has a reason, and the counts in the text are right", () => {

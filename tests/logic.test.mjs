@@ -54,6 +54,16 @@ test("lead count before and after matches the lost and new leads in between", ()
   }
 });
 
+test("callback: limit and group size, and when it cannot pay off", () => {
+  const vorgabe = { kosten: 25, wert: 200, fertig: 50, annahme: 50 };
+  assert.deepEqual(L.rueckruf(vorgabe), { noetig: 13, gruppe: 922, moeglich: true }); // 25 / 200 = 12.5 of 100
+  assert.equal(L.rueckruf({ ...vorgabe, wert: 100 }).noetig, 25);
+  assert.equal(L.rueckruf({ ...vorgabe, fertig: 90 }).moeglich, false); // only 10 of 100 are lost today
+  assert.equal(L.rueckruf({ ...vorgabe, wert: 0 }).moeglich, false);
+  assert.equal(L.rueckruf({ ...vorgabe, annahme: 0 }).gruppe, null);
+  assert.equal(L.rueckruf({ ...vorgabe, kosten: 0 }).gruppe, null);
+});
+
 test("free share: default case, checked by hand", () => {
   const r = L.aktienrechnung({ kosten: 300, orders: 18, preis: 9.95, bleiben: 50, abholen: 70 });
   // 1.5 orders a month: no order fee for 13 months, afterwards 0.5 x 1.5 x 9.95 = 7.4625 a month

@@ -15,11 +15,11 @@ Eine Arbeitsprobe von [Julius Petersen](https://www.linkedin.com/in/julius-peter
 
 Drei Versuche, jeder mit einer Zahl, an der er gemessen wird, und einer Grenze, die vorher feststeht.
 
-1. Die Apple-Aktie zu UpTrade erst nach 13 Monaten buchen, wenn neue Kunden den vollen Orderpreis zahlen.
-2. Fachleute am Telefon zum Altersvorsorgedepot zuerst für Kunden, die einen Riester-Vertrag umziehen.
-3. Das Girokonto in dem Monat anbieten, in dem der Orderpreis steigt.
+1. Einen Rückruf für Kunden, die einen alten Riester-Vertrag umziehen. Nur dieser Versuch gibt noch 2027 eine Antwort.
+2. Das Girokonto in dem Monat anbieten, in dem der Orderpreis steigt.
+3. Die Apple-Aktie zu UpTrade erst nach 13 Monaten buchen, wenn neue Kunden den vollen Orderpreis zahlen.
 
-Die Beträge ohne öffentliche Quelle sind Annahmen und so genannt. Auf der Seite und im Excel-Blatt Rechnung lassen sie sich austauschen. Die Grenze im ersten Vorschlag hängt stark davon ab, wie viele Kunden nach dem Rabattjahr weiter handeln. Diese Zahl kennt nur die Bank.
+Die Beträge ohne öffentliche Quelle sind Annahmen und so genannt. Auf der Seite und in den Excel-Blättern Rückruf und Rechnung lassen sie sich austauschen. Die Grenze bei der Apple-Aktie hängt stark davon ab, wie viele Kunden nach dem Rabattjahr weiter handeln. Diese Zahl kennt nur die Bank.
 
 ## Für wen
 
@@ -35,7 +35,8 @@ Für jemanden im CEO Office, der vor einer Vorstandssitzung den Absatz zum Wettb
 | `data/korrekturen.json` | Korrekturen nach dem Abgleich mit den Quellen, jede mit Grund |
 | `data/abdeckung.csv` | 330 Einträge aus Menü, Preisseiten und Sitemap der Consorsbank, jeder einem Angebot zugeordnet oder mit Grund weggelassen |
 | `scripts/build_data.py` | rechnet aus den Tabellen `public/data.json` |
-| `scripts/build_xlsx.py`, `scripts/build_pptx.cjs` | Excel mit Formeln und zwei Folien aus denselben Daten |
+| `scripts/build_xlsx.py`, `scripts/build_pptx.cjs` | Excel mit Formeln und drei Folien aus denselben Daten |
+| `data/versuche.csv`, `data/termine.csv` | Zeitplan der drei Vorschläge und die einzelnen Schritte |
 | `scripts/check_links.py` | prüft alle Links |
 | `public/logic.js` | Rechenlogik ohne Oberfläche, darum testbar |
 

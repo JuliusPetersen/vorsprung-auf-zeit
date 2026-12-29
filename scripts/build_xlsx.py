@@ -18,16 +18,25 @@ def erster_tag(d):
     return date(int(j), int(m), int(t))
 
 
+GRUPPE = '=IF({d}>0,ROUNDUP((1.959964+0.841621)^2*({p}/100*(1-{p}/100)+({p}+{d})/100*(1-({p}+{d})/100))/({d}/100)^2,0),"keine")'
+FAUST = "Übliche Faustformel für zwei Anteile, 5 Prozent Irrtum, 80 Prozent Wahrscheinlichkeit, den Unterschied zu erkennen."
+
+
+def gruppe(p, d):
+    q = p + d
+    return math.ceil((1.959964 + 0.841621) ** 2 * (p * (1 - p) + q * (1 - q)) / d ** 2)
+
+
 def rechnung(ws, F):
-    """The three limits from the proposals. Same maths as aktienrechnung() and grenze() in public/logic.js."""
+    """Limits for the free share and the current account. Same maths as aktienrechnung() and grenze() in public/logic.js."""
     ws.set_column(0, 0, 66, F["text"])
     ws.set_column(1, 2, 22, F["text"])
     ws.set_column(3, 3, 70, F["text"])
     auf = lambda x: math.ceil(x - 1e-9)
-    ws.write(0, 0, "Rechnung zu den drei Vorschlägen", F["titel"])
+    ws.write(0, 0, "Rechnung zu Apple-Aktie und Girokonto", F["titel"])
     ws.write(1, 0, "Gelbe Felder sind Eingaben. Eigene Zahlen einsetzen, der Rest rechnet sich neu.", F["klein"])
 
-    ws.write_row(3, 0, ["1. Apple-Aktie sofort oder erst nach dem Rabattjahr", "Wert", "", "Herkunft"], F["kopf"])
+    ws.write_row(3, 0, ["Apple-Aktie sofort oder erst nach dem Rabattjahr", "Wert", "", "Herkunft"], F["kopf"])
     k, o, p0, m0, p1, bl, ho = 300, 18, 0, 13, 9.95, 50, 70
     for r, (t, w, q) in enumerate([
         ("Kosten je Aktie in Euro", k, "Öffentlich. Kurs der Apple-Aktie beim Start der Aktion laut Computerbild, knapp 300 Euro. Ende Dezember 2026 rund 323 Euro."),
@@ -60,38 +69,84 @@ def rechnung(ws, F):
     ws.write(19, 0, "Grenze: So viel Prozent der Depots reichen, damit die spätere Aktie gleich viel bringt", F["fett"])
     ws.write_formula(19, 1, '=IF(C18>0,MAX(0,ROUNDUP(ROUND(B18/C18*100,6),0)),"keine")', F["erg"], auf(fuenf(k) / fuenf(k2) * 100))
 
-    ws.write_row(21, 0, ["2. Fachleute am Telefon für Riester-Umzüge", "Wert", "", "Herkunft"], F["kopf"])
-    ws.write(22, 0, "Kosten je Gespräch in Euro", F["text"]); ws.write_number(22, 1, 25, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
-    ws.write(23, 0, "Wert eines Umzugs für die Bank in Euro", F["text"]); ws.write_number(23, 1, 200, F["ein"]); ws.write(23, 3, "Annahme, kann zu hoch sein. Für den Umzug nimmt die Bank nichts. Verdienen kann sie vor allem an anderen Geschäften dieser Kunden.", F["klein"])
-    ws.write(24, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
-    ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(25 / 200 * 100))
+    ws.write_row(21, 0, ["Girokonto, wenn der Orderpreis steigt", "Wert", "", "Herkunft"], F["kopf"])
+    ws.write(22, 0, "Kosten je Girokonto im Jahr in Euro", F["text"]); ws.write_number(22, 1, 20, F["ein"]); ws.write(22, 3, "Annahme.", F["klein"])
+    ws.write(23, 0, "Gebühren eines Kunden, der weiter handelt, im Jahr in Euro", F["text"])
+    ws.write_formula(23, 1, "=B6*B9", F["geld"], o * p1); ws.write(23, 3, "Orders mal Gebühr aus der Rechnung zur Apple-Aktie.", F["klein"])
+    ws.write(24, 0, "Grenze: So viele von 100 neuen Kontokunden müssen zusätzlich bleiben", F["fett"])
+    ws.write_formula(24, 1, '=IF(B24>0,ROUNDUP(ROUND(B23/B24*100,6),0),"keine")', F["erg"], auf(20 / (o * p1) * 100))
+    ws.write(25, 0, "Von 100 Kunden handeln ohne Angebot weiter", F["text"]); ws.write_number(25, 1, 50, F["ein"]); ws.write(25, 3, "Annahme.", F["klein"])
+    ws.write(26, 0, "Von 100 Kunden nehmen das Girokonto an", F["text"]); ws.write_number(26, 1, 20, F["ein"]); ws.write(26, 3, "Annahme.", F["klein"])
+    ws.write(27, 0, "Unterschied in der ganzen Gruppe, Kunden von 100", F["text"])
+    ws.write_formula(27, 1, "=B27/100*B25", F["geld"], 2.4)
+    ws.write(28, 0, "Kunden je Gruppe", F["fett"])
+    ws.write_formula(28, 1, GRUPPE.format(p="B26", d="B28"), F["erg"], gruppe(0.5, 0.024))
+    ws.write(28, 3, FAUST, F["klein"])
 
-    ws.write_row(26, 0, ["3. Girokonto, wenn der Orderpreis steigt", "Wert", "", "Herkunft"], F["kopf"])
-    ws.write(27, 0, "Kosten je Girokonto im Jahr in Euro", F["text"]); ws.write_number(27, 1, 20, F["ein"]); ws.write(27, 3, "Annahme.", F["klein"])
-    ws.write(28, 0, "Gebühren eines Kunden, der weiter handelt, im Jahr in Euro", F["text"])
-    ws.write_formula(28, 1, "=B6*B9", F["geld"], o * p1); ws.write(28, 3, "Orders mal Gebühr aus Teil 1.", F["klein"])
-    ws.write(29, 0, "Grenze: So viele von 100 neuen Kontokunden müssen zusätzlich bleiben", F["fett"])
-    ws.write_formula(29, 1, '=IF(B29>0,ROUNDUP(ROUND(B28/B29*100,6),0),"keine")', F["erg"], auf(20 / (o * p1) * 100))
-
-    ws.write_row(31, 0, ["Wie die Grenze aus Teil 1 davon abhängt, wie viele bleiben", "Grenze in Prozent", "", "Lesehilfe"], F["kopf"])
-    for r, b in enumerate((40, 50, 60, 70), 32):
+    ws.write_row(30, 0, ["Wie die Grenze bei der Apple-Aktie davon abhängt, wie viele bleiben", "Grenze in Prozent", "", "Lesehilfe"], F["kopf"])
+    for r, b in enumerate((40, 50, 60, 70), 31):
         z, m = r + 1, f"$B$6/12*$B$9*(60-$B$8)"
         d5 = b / 100 * o / 12 * p1 * (60 - m0)
         s5, p5 = rab + d5 - k, rab + d5 - k * max(b, ho) / 100
         ws.write_number(r, 0, b, F["ein"])
         ws.write_formula(r, 1, f'=IF($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100>0,MAX(0,ROUNDUP(ROUND(($B$15+A{z}/100*{m}-$B$5)/($B$15+A{z}/100*{m}-$B$5*MAX(A{z},$B$11)/100)*100,6),0)),"keine")', F["erg"], max(0, auf(s5 / p5 * 100)))
-    ws.write(32, 3, "Links steht, wie viele von 100 Kunden nach dem Rabattjahr weiter handeln. 0 heißt, dass die sofortige Aktie nach fünf Jahren noch nicht bezahlt ist.", F["klein"])
+    ws.write(31, 3, "Links steht, wie viele von 100 Kunden nach dem Rabattjahr weiter handeln. 0 heißt, dass die sofortige Aktie nach fünf Jahren noch nicht bezahlt ist.", F["klein"])
+    ws.write(36, 0, "Erträge aus UpTrade, Zinsen, Spread, Werbekosten und Steuern fehlen in beiden Rechnungen.", F["klein"])
 
-    ws.write_row(37, 0, ["Wie groß die Gruppen in Teil 3 sein müssten", "Wert", "", "Herkunft"], F["kopf"])
-    ws.write(38, 0, "Von 100 Kunden handeln ohne Angebot weiter", F["text"]); ws.write_number(38, 1, 50, F["ein"]); ws.write(38, 3, "Annahme.", F["klein"])
-    ws.write(39, 0, "Von 100 Kunden nehmen das Girokonto an", F["text"]); ws.write_number(39, 1, 20, F["ein"]); ws.write(39, 3, "Annahme.", F["klein"])
-    ws.write(40, 0, "Unterschied in der ganzen Gruppe, Kunden von 100", F["text"])
-    ws.write_formula(40, 1, "=B40/100*B30", F["geld"], 2.4)
-    ws.write(41, 0, "Kunden je Gruppe", F["fett"])
-    q = 0.524
-    ws.write_formula(41, 1, '=IF(B41>0,ROUNDUP((1.959964+0.841621)^2*(B39/100*(1-B39/100)+(B39+B41)/100*(1-(B39+B41)/100))/(B41/100)^2,0),"keine")', F["erg"], math.ceil((1.959964 + 0.841621) ** 2 * (0.25 + q * (1 - q)) / 0.024 ** 2))
-    ws.write(41, 3, "Übliche Faustformel für zwei Anteile, 5 Prozent Irrtum, 80 Prozent Wahrscheinlichkeit, den Unterschied zu erkennen.", F["klein"])
-    ws.write(43, 0, "Erträge aus UpTrade, Zinsen, Spread, Werbekosten und Steuern fehlen in allen drei Rechnungen.", F["klein"])
+
+def rueckruf(ws, F):
+    """Same maths as rueckruf() in public/logic.js."""
+    ws.set_column(0, 0, 66, F["text"]); ws.set_column(1, 1, 22, F["text"]); ws.set_column(2, 2, 78, F["text"])
+    ws.write(0, 0, "Wann lohnt sich ein Rückruf beim Riester-Umzug?", F["titel"])
+    ws.write(1, 0, "Gelbe Felder sind Eingaben. Alle vier sind Annahmen, denn öffentlich ist keine davon.", F["klein"])
+    ws.write_row(3, 0, ["Eingaben", "Wert", "Herkunft"], F["kopf"])
+    for r, (t, w, q) in enumerate([
+        ("Kosten je Gespräch in Euro", 25, "Annahme. Eine halbe Stunde, wenn die Stunde 50 Euro kostet."),
+        ("Wert eines Umzugs für die Bank in Euro", 200, "Annahme, kann zu hoch sein. Für den Umzug nimmt die Bank nichts. Zum Vergleich, für einen neuen Kunden mit UpTrade gab sie zuletzt eine Aktie für rund 300 Euro aus."),
+        ("Von 100 Umzügen werden heute fertig", 50, "Annahme."),
+        ("Von 100 Kunden nehmen den Rückruf an", 50, "Annahme."),
+    ], 4):
+        ws.write(r, 0, t, F["text"]); ws.write_number(r, 1, w, F["ein"]); ws.write(r, 2, q, F["klein"])
+    ws.write_row(9, 0, ["Ergebnis", "Wert", ""], F["kopf"])
+    ws.write(10, 0, "Grenze: So viele zusätzliche Umzüge müssen 100 Gespräche bringen", F["fett"])
+    ws.write_formula(10, 1, '=IF(B6>0,ROUNDUP(ROUND(B5/B6*100,6),0),"keine")', F["erg"], 13)
+    ws.write(11, 0, "Unterschied in der ganzen Gruppe, Umzüge von 100", F["text"])
+    ws.write_formula(11, 1, "=B8/100*B11", F["geld"], 6.5)
+    ws.write(12, 0, "Kunden je Gruppe", F["fett"])
+    ws.write_formula(12, 1, '=IF(B11>100-B7,"lohnt sich nicht",' + GRUPPE.format(p="B7", d="B12")[1:] + ")", F["erg"], gruppe(0.5, 0.065))
+    ws.write(12, 2, FAUST, F["klein"])
+    ws.write_row(14, 0, ["Wert eines Umzugs in Euro", "Nötige Umzüge je 100 Gespräche", "Lesehilfe"], F["kopf"])
+    for r, w in enumerate((100, 150, 200, 300), 15):
+        ws.write_number(r, 0, w, F["ein"])
+        ws.write_formula(r, 1, f'=IF(A{r+1}>0,ROUNDUP(ROUND($B$5/A{r+1}*100,6),0),"keine")', F["erg"], math.ceil(2500 / w - 1e-9))
+    ws.write(15, 2, "Je weniger ein Umzug der Bank bringt, desto mehr muss ein Gespräch bewirken.", F["klein"])
+
+
+def termine(wb, ws, F, plan):
+    """Who has to do what by when. The status column follows the date in B3."""
+    for c, b in enumerate((6, 34, 70, 24, 13, 11, 26)):
+        ws.set_column(c, c, b, F["text"])
+    ws.write(0, 0, "Termine zu den drei Vorschlägen", F["titel"])
+    ws.write(1, 0, "Datum in Spalte E und erledigt in Spalte F ändern, die letzte Spalte rechnet sich neu.", F["klein"])
+    ws.write(2, 0, "Heute", F["fett"]); heute = date(2027, 7, 1)
+    ws.write_datetime(2, 1, datetime(2027, 7, 1), F["eintag"]); ws.write(2, 2, "Auf den 1. Juli 2027 gestellt. Mit dem heutigen Datum überschreiben.", F["klein"])
+    ws.write_row(4, 0, ["Nr.", "Vorschlag", "Schritt", "Wer", "Bis", "Erledigt", "Stand"], F["kopf"])
+    name = {p["versuch"]: p["name"] for p in plan["phasen"]}
+    n = len(plan["schritte"])
+    for r, s in enumerate(plan["schritte"], 5):
+        d = date.fromisoformat(s["bis"]); z = r + 1
+        ws.write_number(r, 0, int(s["nr"]), F["zahl"]); ws.write(r, 1, name[s["versuch"]], F["text"]); ws.write(r, 2, s["schritt"], F["text"]); ws.write(r, 3, s["wer"], F["text"])
+        ws.write_datetime(r, 4, datetime(d.year, d.month, d.day), F["eintag"]); ws.write(r, 5, "nein", F["ein"])
+        ws.write_formula(r, 6, f'=IF(F{z}="ja","erledigt",IF(E{z}<$B$3,"überfällig",IF(E{z}<=$B$3+14,"in den nächsten 14 Tagen","später")))', F["text"], "in den nächsten 14 Tagen" if (d - heute).days <= 14 else "später")
+    ende = 5 + n
+    ws.data_validation(5, 5, ende - 1, 5, {"validate": "list", "source": ["ja", "nein"]})
+    ws.conditional_format(5, 6, ende - 1, 6, {"type": "cell", "criteria": "==", "value": '"überfällig"', "format": wb.add_format({"bg_color": "#FBE0E4", "font_color": "#9C1528"})})
+    ws.conditional_format(5, 6, ende - 1, 6, {"type": "cell", "criteria": "==", "value": '"in den nächsten 14 Tagen"', "format": wb.add_format({"bg_color": "#DCE9FB"})})
+    ws.write(ende + 1, 2, "Offen und überfällig", F["fett"]); ws.write_formula(ende + 1, 6, f'=COUNTIF(G6:G{ende},"überfällig")', F["zahl"], 0)
+    ws.write(ende + 2, 2, "In den nächsten 14 Tagen fällig", F["fett"])
+    ws.write_formula(ende + 2, 6, f'=COUNTIF(G6:G{ende},"in den nächsten 14 Tagen")', F["zahl"], sum(1 for s in plan["schritte"] if (date.fromisoformat(s["bis"]) - heute).days <= 14))
+    ws.write(ende + 4, 0, "Termine und Teams sind mein Vorschlag von außen. Beim Riester-Umzug zählt der 30. September 2027, weil der alte Vertrag mit drei Monaten Frist zum Quartalsende endet.", F["klein_ohne"])
+    ws.freeze_panes(5, 0)
 
 
 def main():
@@ -112,8 +167,8 @@ def main():
     link, klein = f(font_color="#1558B0", underline=1), f(font_color="#4A5873", text_wrap=True)
     blau = f(bg_color="#DCE9FB")
 
-    ue, vo, ra, re_, me, ab = (wb.add_worksheet(n) for n in ("Überblick", "Vorsprünge", "Rechnung", "Register", "Meldungen", "Abdeckung"))
-    for ws in (ue, vo, ra, re_, me, ab):
+    ue, vo, te, ru, ra, re_, me, ab = (wb.add_worksheet(n) for n in ("Überblick", "Vorsprünge", "Termine", "Rückruf", "Rechnung", "Register", "Meldungen", "Abdeckung"))
+    for ws in (ue, vo, te, ru, ra, re_, me, ab):
         ws.hide_gridlines(2)
 
     # leads, the sheet all formulas read from
@@ -184,9 +239,12 @@ def main():
         ue.merge_range(r, 0, r, 3, t, klein)
         ue.set_row(r, 28)
 
-    rechnung(ra, dict(titel=titel, text=text, fett=fett, kopf=kopf, klein=klein, zahl=zahl,
+    F = dict(titel=titel, text=text, fett=fett, kopf=kopf, klein=klein, zahl=zahl,
                       ein=f(num_format="0.##", align="left", font_color="#0000FF", bg_color="#FFF9DB", border=1, border_color="#C9D5E6"),
-                      geld=f(num_format="#,##0.00", align="left"), erg=f(bold=True, num_format="#,##0", align="left")))
+                      geld=f(num_format="#,##0.00", align="left"), erg=f(bold=True, num_format="#,##0", align="left"), eintag=eingabe, klein_ohne=f(font_color="#4A5873"))
+    rechnung(ra, F)
+    rueckruf(ru, F)
+    termine(wb, te, F, d["plan"])
 
     # register
     spalten = [("Nr.", 6), ("Angebot", 32), ("Anbieter", 15), ("Status", 12), ("Seit", 13), ("Schon vor 2021", 12), ("Sicherheit", 11), ("Notiz", 70), ("Quelle", 46), ("Zweite Quelle", 46), ("Zweimal geprüft", 11)]
@@ -225,7 +283,7 @@ def main():
             ab.write_string(r, c, w, umbruch if c == 4 else text)
     ab.autofilter(0, 0, len(eintraege), 4)
     ab.freeze_panes(1, 0)
-    for ws in (ue, vo, ra, re_, me, ab):
+    for ws in (ue, vo, te, ru, ra, re_, me, ab):
         ws.set_landscape(); ws.set_paper(9); ws.fit_to_pages(1, 0)
     wb.close()
     print(ZIEL.name, ZIEL.stat().st_size)

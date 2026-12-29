@@ -1,5 +1,5 @@
 import {
-  NAMEN, BLOECKE, absatz, aktienrechnung, bewegungen, eintragsfehler, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
+  NAMEN, BLOECKE, absatz, aktienrechnung, bewegungen, lage, rueckruf, eintragsfehler, datumText, ersterTag, istDatum, kurzfassung, monatText, reglertag, vorsprungAm,
 } from "./logic.js";
 
 const $ = (s) => document.querySelector(s);
@@ -32,6 +32,8 @@ function start(data) {
   zeichneTabelle($("#restliste tbody"), ergebnis.vorsprung_heute, ["trade_republic", "scalable", "comdirect", "ing"]);
   zeichneGegenrichtung();
   verdrahteRegister();
+  zeichnePlan();
+  verdrahteRueckruf();
   verdrahteRechnung();
   verdrahteSitzung();
 
@@ -146,6 +148,48 @@ function start(data) {
     $("#f-text").dispatchEvent(new Event("input"));
     $("#register").scrollIntoView();
     $("#f-text").focus({ preventScroll: true });
+  }
+
+  // ---- schedule of the three tests ----
+  function zeichnePlan() {
+    const von = "2027-07-01", bis = "2029-01-01";
+    const PHASE = { vorbereiten: "Vorbereiten", versuch: "Versuch läuft", nachsehen: "Geld angekommen?", entscheidung: "Entscheidung" };
+    const skala = el("div", { class: "skala", "aria-hidden": "true" });
+    for (const [tag, text] of [["2027-07-01", "Juli 2027"], ["2028-01-01", "2028"], ["2028-07-01", "Juli"]]) skala.append(el("span", { style: `left:${lage(tag, von, bis)}%` }, text));
+    const liste = el("ol", {});
+    for (const nr of ["1", "2", "3"]) {
+      const phasen = data.plan.phasen.filter((p) => p.versuch === nr);
+      const ende = phasen.find((p) => p.phase === "entscheidung");
+      const spur = el("div", { class: "planspur", "aria-hidden": "true" });
+      for (const p of phasen) {
+        const a = lage(p.von, von, bis);
+        spur.append(p === ende
+          ? el("i", { class: "p-entscheidung", style: `left:${a}%` })
+          : el("i", { class: `p-${p.phase}`, style: `left:${a}%;width:${lage(p.bis, von, bis) - a}%` }));
+      }
+      liste.append(el("li", {}, el("span", { class: "planname" }, phasen[0].name), spur, el("span", { class: "planende" }, monatText(ende.von))));
+    }
+    const legende = el("ul", { class: "legende" }, ...Object.entries(PHASE).map(([k, t]) => el("li", {}, el("i", { class: `p-${k}` }), t)));
+    $("#plan").replaceChildren(legende, skala, liste);
+  }
+
+  // ---- callback calculator ----
+  function verdrahteRueckruf() {
+    const felder = Object.fromEntries(["kosten", "wert", "fertig", "annahme"].map((k) => [k, $(`#t-${k}`)]));
+    const zeige = () => {
+      const werte = Object.fromEntries(Object.entries(felder).map(([k, f]) => [k, f.valueAsNumber]));
+      const gut = Object.entries(felder).every(([k, f]) => Number.isFinite(werte[k]) && werte[k] >= Number(f.min) && werte[k] <= Number(f.max));
+      const r = gut ? rueckruf(werte) : null;
+      $("#t-satz1").textContent = !gut ? "Bitte alle vier Felder ausfüllen, die Anteile mit Zahlen von 0 bis 100."
+        : !r.moeglich ? "Mit diesen Zahlen lohnt sich ein Rückruf nicht."
+          : `100 Gespräche müssen mindestens ${r.noetig} zusätzliche Umzüge bringen.`;
+      $("#t-satz2").textContent = !gut ? ""
+        : !r.moeglich ? "Es müssten mehr Umzüge dazukommen, als heute überhaupt abgebrochen werden."
+          : r.gruppe === null ? "Nimmt niemand den Rückruf an oder kostet er nichts, gibt es nichts zu messen."
+            : `Um das zu erkennen, braucht der Versuch rund ${(r.gruppe < 100 ? r.gruppe : Math.round(r.gruppe / 100) * 100).toLocaleString("de-DE")} Kunden je Gruppe.`;
+    };
+    for (const f of Object.values(felder)) f.addEventListener("input", zeige);
+    zeige();
   }
 
   // ---- free share calculator ----

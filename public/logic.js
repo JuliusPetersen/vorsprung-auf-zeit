@@ -145,5 +145,19 @@ export function gruppengroesse(anteil, unterschied) {
   return Math.ceil((1.959964 + 0.841621) ** 2 * (anteil * (1 - anteil) + neu * (1 - neu)) / unterschied ** 2);
 }
 
+/**
+ * The call offer for customers who move an old Riester contract. kosten: euros per call, wert: euros per finished move,
+ * fertig: of 100 started moves, how many are finished today, annahme: of 100 customers, how many take the call.
+ */
+export function rueckruf({ kosten, wert, fertig, annahme }) {
+  const noetig = wert > 0 ? grenze(kosten, wert) : null;
+  if (noetig === null || noetig > 100 - fertig) return { noetig, gruppe: null, moeglich: false };
+  const unterschied = (noetig / 100) * (annahme / 100);
+  return { noetig, gruppe: unterschied > 0 ? gruppengroesse(fertig / 100, unterschied) : null, moeglich: true };
+}
+
+/** Where a day sits between two days, 0 to 100. */
+export const lage = (tag, von, bis) => ((Date.parse(tag) - Date.parse(von)) / (Date.parse(bis) - Date.parse(von))) * 100;
+
 /** How many of 100 have to react so that `kosten` per head pay off at `wert` per success. */
 export const grenze = (kosten, wert) => Math.ceil((kosten / wert) * 100 - 1e-9);

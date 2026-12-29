@@ -1,4 +1,4 @@
-// Two slides for a board meeting, built from public/data.json. Usage: node scripts/build_pptx.cjs <apply_theme.js> [out.pptx] [2,1]
+// Three slides for a board meeting, built from public/data.json. Usage: node scripts/build_pptx.cjs <apply_theme.js> [out.pptx] [2,3,1]
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -6,7 +6,7 @@ const { applyTheme } = require(path.resolve(process.argv[2]));
 
 const ROOT = path.join(__dirname, "..");
 const ZIEL = process.argv[3] || path.join(ROOT, "public/downloads/entscheidungsvorlage.pptx");
-const FOLGE = (process.argv[4] || "1,2").split(",");
+const FOLGE = (process.argv[4] || "1,2,3").split(",");
 const d = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data.json")));
 const name = Object.fromEntries(d.angebote.map((a) => [a.id, a.name]));
 const e = d.ergebnis;
@@ -68,12 +68,12 @@ function folie1() {
 
 function folie2() {
   const s = pres.addSlide({ masterName: "Titel und Inhalt" });
-  s.addText("Vorschlag: die Apple-Aktie erst nach 13 Monaten buchen, Fachleute am Telefon zuerst für Riester-Umzüge", { placeholder: "title" });
+  s.addText("Mit einem Rückruf für Riester-Umzüge anfangen, danach das Girokonto und die Apple-Aktie testen", { placeholder: "title" });
   const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
   const zeilen = [
-    ["Apple-Aktie erst buchen, wenn Kunden bleiben", "Eine Aktie kostete zum Start rund 300 Euro. Bei 18 Orders im Jahr und wenn die Hälfte der Kunden nach dem Rabattjahr weiter handelt, ist sie nach 54 Monaten bezahlt, bei späterer Buchung nach 42.", "Bei der nächsten Aktion beide Varianten per Zufall zeigen. Bringt die spätere Aktie weniger als 37 Prozent so viele Depots, bleibt es bei der sofortigen. Handeln 60 Prozent weiter, liegt die Grenze bei 58."],
-    ["Fachleute am Telefon zuerst für Riester-Umzüge", "Nach dem Umzug geht es nicht zurück in die alte Förderung, da hilft ein Gespräch. Für den Umzug nimmt die Bank nichts. Verdienen kann sie vor allem an anderen Geschäften.", "Der Hälfte einen Rückruf anbieten. Bringen 100 Gespräche weniger als 13 zusätzliche Umzüge, wieder lassen. Dabei ist ein Umzug mit 200 Euro bewertet, das ist eine Annahme."],
-    ["Girokonto anbieten, wenn der Orderpreis steigt", "Drei der elf Vorsprünge gibt es nur mit Girokonto. Das hat etwa jeder fünfte Kunde. Nach dem Rabattjahr steigt der Preis je Order über Tradegate von 0,95 auf mindestens 10,90 Euro.", "Der Hälfte das Konto anbieten. Bleiben von 100 neuen Kontokunden weniger als 12 zusätzlich, nicht ausbauen."],
+    ["Rückruf für Riester-Umzüge", "Der alte Vertrag endet mit drei Monaten Frist zum Quartalsende, der alte Anbieter darf 150 Euro verlangen, und zurück in die alte Förderung geht es nicht. Da hilft ein Gespräch.", "Der Hälfte einen Rückruf anbieten. Bringen 100 Gespräche weniger als 13 zusätzliche Umzüge, wieder lassen. Angenommen sind 25 Euro je Gespräch und 200 Euro Wert je Umzug."],
+    ["Girokonto, wenn der Orderpreis steigt", "Drei der elf Vorsprünge gibt es nur mit Girokonto, und das hat etwa jeder fünfte Kunde. Nach dem Rabattjahr steigt der Preis je Order über Tradegate von 0,95 auf mindestens 10,90 Euro.", "Der Hälfte das Konto anbieten. Bleiben von 100 neuen Kontokunden weniger als 12 zusätzlich, nicht ausbauen. Angenommen sind 20 Euro Kosten je Konto im Jahr."],
+    ["Apple-Aktie erst nach 13 Monaten", "Bei 18 Orders im Jahr und wenn die Hälfte der Kunden weiter handelt, ist die Aktie nach 54 Monaten bezahlt, bei späterer Buchung nach 42.", "Beide Varianten per Zufall zeigen. Bringt die spätere Aktie weniger als 37 Prozent so viele Depots, bleibt es bei der sofortigen. Handeln 60 Prozent weiter, sind es 58."],
   ];
   s.addTable([["Entscheidung", "Warum", "Versuch und Grenze"].map(kopf),
     ...zeilen.map((z) => z.map((t, i) => ({ text: t, options: { bold: i === 0, color: C.text1, fontSize: 14 } })))],
@@ -83,12 +83,43 @@ function folie2() {
     { text: "Was dagegen spricht  ", options: { bold: true } },
     { text: "Ein aufgeholter Vorsprung ist nicht wertlos. Bei neuen Finanzprodukten von Investmentbanken behielten die Erfinder trotz schneller Nachahmer mehr Marktanteil (Tufano 1989). Ob das bei Brokern gilt, ist offen. Das Premium-Programm der Bank setzt auf Kundenerlebnisse, und die misst das Register nicht." },
   ], { x: 0.85, y: 5.6, w: 11.6, h: 0.88, fontSize: 14, valign: "middle", objectName: "Gegenargument" });
-  s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 29.12.2026.", { placeholder: "quelle" });
-  s.addNotes("Alle drei Vorschläge sind Versuche mit einer Grenze, die vorher feststeht. Die Rechnung steht im Excel-Register im Blatt Rechnung und lässt sich dort mit internen Zahlen füllen. Vorschlag 1: 18 Orders im Jahr sind der Schnitt aus 33,8 Mio. Trades 2025 und 1,84 Mio. Depots. Annahmen sind, dass 50 von 100 Kunden nach dem Rabattjahr weiter handeln und 70 die spätere Aktie abholen. Neue Kunden zahlen im Eröffnungsmonat und zwölf Monate danach keine Ordergebühr, nur 0,95 Euro für den Handelsplatz. Wer im September 2026 anfing, zahlt erst ab Oktober 2027 mindestens 9,95 Euro Ordergebühr. An UpTrade selbst nimmt die Bank 1,5 Prozent der Prämie und 9,95 Euro, wenn Kunden Aktien abgeben müssen. Dazu kommt eine Marge des Market Makers BNP Paribas Financial Markets, also aus dem eigenen Konzern. Ihre Höhe habe ich nicht gefunden. Diese Erträge fehlen in der Rechnung. Bei 10 statt 18 Orders im Jahr bringt mit diesen Annahmen keine der beiden Varianten in fünf Jahren Geld. Die Rechnung geht über fünf Jahre. Handeln nur 40 von 100 weiter, ist die sofortige Aktie dann noch nicht bezahlt. Ende Dezember 2026 kostete die Aktie rund 323 Euro. Zinsen, Spread und Werbekosten fehlen. Vorschlag 2: 25 Euro je Gespräch und 200 Euro je Umzug sind Annahmen. Trade Republic bietet Fachleute am Telefon in einer Vermögensverwaltung für 0,30 Prozent im Jahr an. Auf 1.800 Euro, die höchste geförderte Einzahlung, sind das 5,40 Euro. Bei der Consorsbank sind Umzüge ab Frühjahr 2027 möglich. Vorschlag 3: 0,40 Mio. Girokonten bei 1,90 Mio. Kunden. 18 Orders zu 9,95 Euro sind rund 180 Euro im Jahr, 20 Euro Kosten je Girokonto sind eine Annahme. Nimmt jeder fünfte das Angebot an, sind 12 von 100 Kontokunden 2,4 von 100 in der ganzen Gruppe. Dafür braucht es rund 6.800 Kunden je Gruppe. Die 200 Euro je Umzug können zu hoch sein, weil die Bank im Standarddepot die laufenden Kosten der ETFs erstattet. Im Blick behalten: Beschwerden, Kunden, die bei UpTrade ihre Aktien abgeben mussten, Gespräche, die zur Anlageberatung werden, Ausfälle beim Dispo.");
+  s.addText("Arbeitsprobe von Julius Petersen. Vorschläge von außen ohne interne Zahlen, keine Verbindung zu den genannten Anbietern, keine Anlageberatung. Stand 30.12.2026.", { placeholder: "quelle" });
+  s.addNotes("Alle drei Vorschläge sind Versuche mit einer Grenze, die vorher feststeht. Die Rechnungen stehen im Excel-Register in den Blättern Rückruf und Rechnung und lassen sich dort mit internen Zahlen füllen. Vorschlag 1: 25 Euro je Gespräch und 200 Euro je Umzug sind Annahmen. Ist ein Umzug nur 100 Euro wert, müssen 100 Gespräche 25 zusätzliche Umzüge bringen. Die 200 Euro können zu hoch sein, weil die Bank für den Umzug nichts nimmt und im Standarddepot die laufenden Kosten der ETFs erstattet. Zum Vergleich, für einen neuen Kunden mit UpTrade gab sie zuletzt eine Aktie für rund 300 Euro aus. Umzüge zur Consorsbank sind ab Frühjahr 2027 möglich. Trade Republic hat am 15. Dezember 2026 Fachleute am Telefon angekündigt, für Kunden mit verwaltetem Depot zu 0,30 Prozent im Jahr. Vorschlag 2: 0,40 Mio. Girokonten bei 1,90 Mio. Kunden. 18 Orders zu 9,95 Euro sind rund 180 Euro im Jahr. Nimmt jeder fünfte das Angebot an, sind 12 von 100 Kontokunden 2,4 von 100 in der ganzen Gruppe. Dafür braucht es rund 6.800 Kunden je Gruppe. Vorschlag 3: 18 Orders im Jahr sind der Schnitt aus 33,8 Mio. Trades 2025 und 1,84 Mio. Depots. Annahmen sind, dass 50 von 100 Kunden nach dem Rabattjahr weiter handeln und 70 die spätere Aktie abholen. Neue Kunden zahlen im Eröffnungsmonat und zwölf Monate danach keine Ordergebühr, nur 0,95 Euro für den Handelsplatz. An UpTrade selbst nimmt die Bank 1,5 Prozent der Prämie und 9,95 Euro, wenn Kunden Aktien abgeben müssen. Dazu kommt eine Marge des Market Makers BNP Paribas Financial Markets, also aus dem eigenen Konzern. Ihre Höhe habe ich nicht gefunden. Diese Erträge fehlen in der Rechnung. Sie geht über fünf Jahre. Bei 10 statt 18 Orders im Jahr bringt mit diesen Annahmen keine der beiden Varianten Geld. Handeln nur 40 von 100 weiter, ist die sofortige Aktie nach fünf Jahren noch nicht bezahlt. Ende Dezember 2026 kostete die Aktie rund 323 Euro. Zinsen, Spread und Werbekosten fehlen. Im Blick behalten: Gespräche, die zur Anlageberatung werden, Kunden, für die der alte Vertrag besser ist, Ausfälle beim Dispo, Beschwerden.");
+}
+
+function folie3() {
+  const s = pres.addSlide({ masterName: "Titel und Inhalt" });
+  s.addText("Nur der Rückruf gibt noch 2027 eine Antwort, das Angebot für das Girokonto muss trotzdem bis Ende September stehen", { placeholder: "title" });
+  const VON = Date.parse("2027-07-01"), BIS = Date.parse("2029-01-01"), X0 = 4.35, X1 = 10.9, Y0 = 2.2, H = 0.46;
+  const x = (tag) => X0 + ((Date.parse(tag) - VON) / (BIS - VON)) * (X1 - X0);
+  const FARBE = { vorbereiten: C.accent2, versuch: C.accent1, nachsehen: C.background2 };
+  const legende = [["vorbereiten", "Vorbereiten"], ["versuch", "Versuch läuft"], ["nachsehen", "Geld angekommen?"]];
+  legende.forEach(([k, t], i) => {
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6 + i * 1.95, y: 1.66, w: 0.28, h: 0.14, fill: { color: FARBE[k] }, ...(k === "nachsehen" && { line: { color: THEME.colors.accent2, width: 1 } }), objectName: `Legende ${t}` });
+    txt(s, t, { x: 0.98 + i * 1.95, y: 1.59, w: 1.6, h: 0.28, fontSize: 12, color: C.text2, valign: "middle", objectName: `Legendentext ${t}` });
+  });
+  s.addShape(pres.shapes.OVAL, { x: 6.72, y: 1.65, w: 0.17, h: 0.17, fill: { color: C.accent3 }, objectName: "Legende Entscheidung" });
+  txt(s, "Entscheidung", { x: 7.0, y: 1.59, w: 1.6, h: 0.28, fontSize: 12, color: C.text2, valign: "middle", objectName: "Legendentext Entscheidung" });
+  for (const [tag, t] of [["2027-07-01", "Juli 2027"], ["2028-01-01", "Januar 2028"], ["2028-07-01", "Juli 2028"]]) txt(s, t, { x: x(tag), y: 1.92, w: 1.3, h: 0.24, fontSize: 11, color: C.text2, objectName: `Zeit ${t}` });
+  ["1", "2", "3"].forEach((nr, i) => {
+    const phasen = d.plan.phasen.filter((p) => p.versuch === nr), y = Y0 + i * H, ende = phasen.find((p) => p.phase === "entscheidung");
+    const wann = `${{ 10: "Oktober", 12: "Dezember" }[Number(ende.von.slice(5, 7))]} ${ende.von.slice(0, 4)}`;
+    txt(s, phasen[0].name, { x: 0.6, y, w: 3.65, h: H, valign: "middle", bold: i === 0, objectName: `Versuch ${nr}` });
+    for (const p of phasen) if (p !== ende) s.addShape(pres.shapes.RECTANGLE, { x: x(p.von), y: y + 0.13, w: x(p.bis) - x(p.von), h: 0.2, fill: { color: FARBE[p.phase] }, ...(p.phase === "nachsehen" && { line: { color: THEME.colors.accent2, width: 1 } }), objectName: `Phase ${nr} ${p.phase}`, altText: `${p.name}, ${p.phase}, ${p.von} bis ${p.bis}` });
+    s.addShape(pres.shapes.OVAL, { x: x(ende.von) - 0.13, y: y + 0.1, w: 0.26, h: 0.26, fill: { color: C.accent3 }, line: { color: C.background1, width: 1.5 }, objectName: `Entscheidung ${nr}`, altText: `Entscheidung im ${wann}` });
+    txt(s, wann, { x: 11.15, y, w: 1.6, h: H, valign: "middle", bold: i === 0, objectName: `Entscheidung wann ${nr}` });
+  });
+  const zeige = ["1", "2", "4", "7", "8", "9"].map((n) => d.plan.schritte.find((z) => z.nr === n));
+  const kopf = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 14 } });
+  const datum = (t) => `${Number(t.slice(8))}.${Number(t.slice(5, 7))}.${t.slice(0, 4)}`;
+  s.addTable([["Bis", "Schritt", "Wer"].map(kopf), ...zeige.map((z) => [datum(z.bis), z.schritt, z.wer].map((t) => ({ text: t, options: { color: C.text1, fontSize: 14, bold: z.wer === "Vorstand" } })))],
+    { x: 0.6, y: 3.82, w: 12.1, colW: [1.4, 8.1, 2.6], rowH: 0.36, margin: [0.05, 0.14, 0.05, 0.14], valign: "middle", border: { type: "solid", pt: 0.75, color: "C9D5E6" }, objectName: "Nächste Schritte" });
+  s.addText("Arbeitsprobe von Julius Petersen. Termine und Teams sind ein Vorschlag von außen. Alle zwölf Schritte stehen im Excel-Register im Blatt Termine. Stand 30.12.2026.", { placeholder: "quelle" });
+  s.addNotes("Beim Riester-Umzug zählt der 30. September 2027. Der alte Vertrag lässt sich mit drei Monaten Frist zum Quartalsende kündigen, das Geld kommt dann zum Jahresende. Im Oktober steht fest, wie viele Umzüge rechtzeitig angestoßen sind, im Januar, bei wie vielen das Geld angekommen ist. Kommen bis dahin nicht genug Kunden zusammen, rund 900 je Gruppe, läuft der Versuch bis zum 31. Dezember weiter. Beim Girokonto zahlen die ersten Kunden der Apple-Aktion vom September 2026 ab Oktober 2027 die volle Ordergebühr. Ob sie zwölf Monate später noch handeln, sieht man im Oktober 2028. Bei der Apple-Aktie ist angenommen, dass es im September 2027 wieder eine Aktion gibt.");
 }
 
 (async () => {
-  for (const f of FOLGE) (f === "1" ? folie1 : folie2)();
+  for (const f of FOLGE) ({ 1: folie1, 2: folie2, 3: folie3 })[f]();
   await pres.writeFile({ fileName: ZIEL });
   await applyTheme(ZIEL, THEME);
   console.log(path.basename(ZIEL), fs.statSync(ZIEL).size);
